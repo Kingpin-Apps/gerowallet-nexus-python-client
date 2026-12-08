@@ -1,5 +1,5 @@
 [project]
-name = "gerowallet-nexus-client"
+name = "gerowallet-nexus-python-client"
 version = "0.1.0"
 description = "A client library for accessing the GeroWallet Nexus API (Cardano)"
 readme = "README.md"
@@ -29,10 +29,10 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/Kingpin-Apps/gerowallet-nexus-client"
-Source = "https://github.com/Kingpin-Apps/gerowallet-nexus-client"
-Issues = "https://github.com/Kingpin-Apps/gerowallet-nexus-client/issues"
-Changelog = "https://github.com/Kingpin-Apps/gerowallet-nexus-client/blob/main/CHANGELOG.md"
+Homepage = "https://github.com/Kingpin-Apps/gerowallet-nexus-python-client"
+Source = "https://github.com/Kingpin-Apps/gerowallet-nexus-python-client"
+Issues = "https://github.com/Kingpin-Apps/gerowallet-nexus-python-client/issues"
+Changelog = "https://github.com/Kingpin-Apps/gerowallet-nexus-python-client/blob/main/CHANGELOG.md"
 
 [dependency-groups]
 dev = [
@@ -63,6 +63,7 @@ default-groups = ["dev"]
 
 [tool.uv.build-backend]
 # The package sits at the repository root rather than under src/.
+module-name = "gerowallet_nexus_client"
 module-root = ""
 
 [tool.pytest.ini_options]

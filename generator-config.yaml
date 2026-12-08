@@ -1,5 +1,5 @@
 package_name_override: gerowallet_nexus_client
-project_name_override: gerowallet-nexus-client
+project_name_override: gerowallet-nexus-python-client
 content_type_overrides:
   '*/*': application/json
   application/cbor: application/octet-stream

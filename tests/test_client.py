@@ -59,7 +59,7 @@ def nexus(server: FakeNexus) -> AuthenticatedClient:
 
 
 def test_version_matches_the_package_metadata() -> None:
-    assert importlib.metadata.version("gerowallet-nexus-client") == gerowallet_nexus_client.__version__
+    assert importlib.metadata.version("gerowallet-nexus-python-client") == gerowallet_nexus_client.__version__
 
 
 @pytest.mark.parametrize("name", MODULES)

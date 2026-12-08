@@ -428,7 +428,7 @@ wheels = [
 ]
 
 [[package]]
-name = "gerowallet-nexus-client"
+name = "gerowallet-nexus-python-client"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
