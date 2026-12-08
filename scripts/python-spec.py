@@ -3,13 +3,11 @@
 
     python3 scripts/python-spec.py openapi.json build/openapi-python.json
 
-openapi.json is the same document swift-nexus-api bundles. Two parts of it trip
-openapi-python-client 0.30.
+Two parts of openapi.json trip openapi-python-client 0.30.
 
 1. Nexus answers ``null`` for many optional fields the document declares
    non-nullable (``nonce_vrf`` on a block, ``inlineDatum`` and
-   ``referenceScript`` on a UTxO). Swift's decoder reads ``null`` as absent, but
-   the generated Python calls ``from_dict(None)`` and fails. Every optional
+   ``referenceScript`` on a UTxO). The generated Python calls ``from_dict(None)`` and fails. Every optional
    property of every schema is made nullable, so ``null`` reads as ``None``.
 
 2. ``POST /api/transactions/submit`` takes the

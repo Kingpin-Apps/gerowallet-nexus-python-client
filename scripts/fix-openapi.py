@@ -8,14 +8,14 @@ Defaults: ``scripts/upstream-openapi.json`` in, and
 ``openapi.json`` out. Python 3 stdlib only. Running it
 again on the same input gives the same output.
 
-Nexus publishes its document from Springdoc. swift-openapi-generator rejects
-or mis-reads a few parts of it:
+Nexus publishes its document from Springdoc. OpenAPI generators reject or
+mis-read a few parts of it:
 
 1. A parameter with no ``schema`` (``api_key`` on the Midnight indexer GraphQL
    route) is rejected. It gets ``type: string``.
 
-2. Two root tags share the name ``Cardano · Assets``. OpenAPIKit requires
-   unique tag names, so the duplicates are merged and their descriptions
+2. Two root tags share the name ``Cardano · Assets``. Tag names must be
+   unique, so the duplicates are merged and their descriptions
    joined.
 
 3. A path parameter in the URL template but missing from ``parameters``
@@ -23,9 +23,8 @@ or mis-reads a few parts of it:
    required string.
 
 4. Most success responses are declared under the ``*/*`` media type, because
-   the controllers do not set ``produces``. swift-openapi-generator cannot
-   attach a schema to a wildcard, so the body would be an untyped
-   ``HTTPBody``. Success responses with a structured schema (object, array,
+   the controllers do not set ``produces``. A generator cannot attach a
+   schema to a wildcard, so the body would be untyped. Success responses with a structured schema (object, array,
    ``$ref``, number) are moved to ``application/json``. Plain ``string``
    bodies keep their media types.
 
