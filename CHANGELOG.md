@@ -1,3 +1,9 @@
+## v0.1.1 (2026-12-08)
+
+### Docs
+
+- drop references to the Swift packages
+
 ## v0.1.0 (2026-12-08)
 
 ### Feat
