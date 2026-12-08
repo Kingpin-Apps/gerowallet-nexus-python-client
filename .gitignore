@@ -716,3 +716,6 @@ cython_debug/
 # uv per-Python test environments (just test-all, just test-lowest)
 .venvs/
 .ruff_cache/
+
+# Keep the spec scripts (the venv pattern above would hide them).
+!scripts/
