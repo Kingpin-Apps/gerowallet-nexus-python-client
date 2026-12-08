@@ -1,4 +1,4 @@
-# gerowallet-nexus-client
+# gerowallet-nexus-python-client
 
 A typed Python client for the [GeroWallet Nexus](https://nexus.gerowallet.io) native API, generated with [openapi-python-client](https://github.com/openapi-generators/openapi-python-client). It covers every route Nexus publishes, including Cardano, Bitcoin, Solana, EVM and Midnight.
 
@@ -7,7 +7,7 @@ Nexus serves Cardano **mainnet**, **preprod** and **preview** from one host, pic
 ## Install
 
 ```bash
-pip install gerowallet-nexus-client
+pip install gerowallet-nexus-python-client
 ```
 
 ## Use
@@ -44,6 +44,14 @@ just check
 ```
 
 Review the diff after regenerating: newer generators can rename fields.
+
+## Live tests
+
+```bash
+just live-test
+```
+
+`op run` gets `NEXUS_API_KEY`, `NEXUS_API_KEY_PREPROD` and `NEXUS_API_KEY_PREVIEW` from 1Password for that command only. Each network runs only when its key is set. The live tests read the tip, a block, network info, era summaries, the latest epoch and its parameters, and a funded address's UTxOs. They also check that a key used with another network's `network` value gets a 400, and that a bad key gets a 401. They only read: they never submit a transaction. Without `NEXUS_LIVE_TESTS=1` they are skipped, so `just test` makes no network requests.
 
 ## Development
 

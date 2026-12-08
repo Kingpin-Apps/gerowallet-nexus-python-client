@@ -1,4 +1,4 @@
-# gerowallet-nexus-client development tasks. Run `just` to list them.
+# gerowallet-nexus-python-client development tasks. Run `just` to list them.
 
 pythons := "3.11 3.12 3.13 3.14 3.15"
 
@@ -90,3 +90,7 @@ clean:
 # Fetch a fresh upstream first with: curl -sS -o scripts/upstream-openapi.json https://nexus.gerowallet.io/v3/api-docs
 fix-spec:
     python3 scripts/fix-openapi.py scripts/upstream-openapi.json openapi.json
+
+# Run the read-only live tests on every network whose key is in 1Password
+live-test *args:
+    op run --env-file ~/.secrets.env -- env NEXUS_LIVE_TESTS=1 uv run pytest tests/test_live.py -v {{args}}
