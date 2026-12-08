@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -15,50 +15,90 @@ T = TypeVar("T", bound="MarketDataSwapQuote")
 class MarketDataSwapQuote:
     """
     Attributes:
-        pool_id (str | Unset):
-        dex (str | Unset):
-        token_in (str | Unset):
-        token_out (str | Unset):
-        amount_in (int | Unset):
-        amount_out (int | Unset):
-        spot_price (float | Unset):
-        execution_price (float | Unset):
-        price_impact (float | Unset):
-        fee_percent (float | Unset):
+        pool_id (None | str | Unset):
+        dex (None | str | Unset):
+        token_in (None | str | Unset):
+        token_out (None | str | Unset):
+        amount_in (int | None | Unset):
+        amount_out (int | None | Unset):
+        spot_price (float | None | Unset):
+        execution_price (float | None | Unset):
+        price_impact (float | None | Unset):
+        fee_percent (float | None | Unset):
     """
 
-    pool_id: str | Unset = UNSET
-    dex: str | Unset = UNSET
-    token_in: str | Unset = UNSET
-    token_out: str | Unset = UNSET
-    amount_in: int | Unset = UNSET
-    amount_out: int | Unset = UNSET
-    spot_price: float | Unset = UNSET
-    execution_price: float | Unset = UNSET
-    price_impact: float | Unset = UNSET
-    fee_percent: float | Unset = UNSET
+    pool_id: None | str | Unset = UNSET
+    dex: None | str | Unset = UNSET
+    token_in: None | str | Unset = UNSET
+    token_out: None | str | Unset = UNSET
+    amount_in: int | None | Unset = UNSET
+    amount_out: int | None | Unset = UNSET
+    spot_price: float | None | Unset = UNSET
+    execution_price: float | None | Unset = UNSET
+    price_impact: float | None | Unset = UNSET
+    fee_percent: float | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        pool_id = self.pool_id
+        pool_id: None | str | Unset
+        if isinstance(self.pool_id, Unset):
+            pool_id = UNSET
+        else:
+            pool_id = self.pool_id
 
-        dex = self.dex
+        dex: None | str | Unset
+        if isinstance(self.dex, Unset):
+            dex = UNSET
+        else:
+            dex = self.dex
 
-        token_in = self.token_in
+        token_in: None | str | Unset
+        if isinstance(self.token_in, Unset):
+            token_in = UNSET
+        else:
+            token_in = self.token_in
 
-        token_out = self.token_out
+        token_out: None | str | Unset
+        if isinstance(self.token_out, Unset):
+            token_out = UNSET
+        else:
+            token_out = self.token_out
 
-        amount_in = self.amount_in
+        amount_in: int | None | Unset
+        if isinstance(self.amount_in, Unset):
+            amount_in = UNSET
+        else:
+            amount_in = self.amount_in
 
-        amount_out = self.amount_out
+        amount_out: int | None | Unset
+        if isinstance(self.amount_out, Unset):
+            amount_out = UNSET
+        else:
+            amount_out = self.amount_out
 
-        spot_price = self.spot_price
+        spot_price: float | None | Unset
+        if isinstance(self.spot_price, Unset):
+            spot_price = UNSET
+        else:
+            spot_price = self.spot_price
 
-        execution_price = self.execution_price
+        execution_price: float | None | Unset
+        if isinstance(self.execution_price, Unset):
+            execution_price = UNSET
+        else:
+            execution_price = self.execution_price
 
-        price_impact = self.price_impact
+        price_impact: float | None | Unset
+        if isinstance(self.price_impact, Unset):
+            price_impact = UNSET
+        else:
+            price_impact = self.price_impact
 
-        fee_percent = self.fee_percent
+        fee_percent: float | None | Unset
+        if isinstance(self.fee_percent, Unset):
+            fee_percent = UNSET
+        else:
+            fee_percent = self.fee_percent
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -89,25 +129,96 @@ class MarketDataSwapQuote:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        pool_id = d.pop("poolId", UNSET)
 
-        dex = d.pop("dex", UNSET)
+        def _parse_pool_id(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        token_in = d.pop("tokenIn", UNSET)
+        pool_id = _parse_pool_id(d.pop("poolId", UNSET))
 
-        token_out = d.pop("tokenOut", UNSET)
+        def _parse_dex(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        amount_in = d.pop("amountIn", UNSET)
+        dex = _parse_dex(d.pop("dex", UNSET))
 
-        amount_out = d.pop("amountOut", UNSET)
+        def _parse_token_in(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        spot_price = d.pop("spotPrice", UNSET)
+        token_in = _parse_token_in(d.pop("tokenIn", UNSET))
 
-        execution_price = d.pop("executionPrice", UNSET)
+        def _parse_token_out(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        price_impact = d.pop("priceImpact", UNSET)
+        token_out = _parse_token_out(d.pop("tokenOut", UNSET))
 
-        fee_percent = d.pop("feePercent", UNSET)
+        def _parse_amount_in(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        amount_in = _parse_amount_in(d.pop("amountIn", UNSET))
+
+        def _parse_amount_out(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        amount_out = _parse_amount_out(d.pop("amountOut", UNSET))
+
+        def _parse_spot_price(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
+
+        spot_price = _parse_spot_price(d.pop("spotPrice", UNSET))
+
+        def _parse_execution_price(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
+
+        execution_price = _parse_execution_price(d.pop("executionPrice", UNSET))
+
+        def _parse_price_impact(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
+
+        price_impact = _parse_price_impact(d.pop("priceImpact", UNSET))
+
+        def _parse_fee_percent(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
+
+        fee_percent = _parse_fee_percent(d.pop("feePercent", UNSET))
 
         market_data_swap_quote = cls(
             pool_id=pool_id,

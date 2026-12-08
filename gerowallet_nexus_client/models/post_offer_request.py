@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -15,14 +15,18 @@ T = TypeVar("T", bound="PostOfferRequest")
 class PostOfferRequest:
     """
     Attributes:
-        offer (str | Unset):
+        offer (None | str | Unset):
     """
 
-    offer: str | Unset = UNSET
+    offer: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        offer = self.offer
+        offer: None | str | Unset
+        if isinstance(self.offer, Unset):
+            offer = UNSET
+        else:
+            offer = self.offer
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -35,7 +39,15 @@ class PostOfferRequest:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        offer = d.pop("offer", UNSET)
+
+        def _parse_offer(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        offer = _parse_offer(d.pop("offer", UNSET))
 
         post_offer_request = cls(
             offer=offer,

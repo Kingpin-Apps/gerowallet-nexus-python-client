@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -10,7 +10,7 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.tax_balances_response_utxo import TaxBalancesResponseUtxo
+    from ..models.tax_balances_response_utxo_type_0 import TaxBalancesResponseUtxoType0
 
 
 T = TypeVar("T", bound="TaxBalancesResponse")
@@ -20,35 +20,57 @@ T = TypeVar("T", bound="TaxBalancesResponse")
 class TaxBalancesResponse:
     """
     Attributes:
-        wallet (str | Unset):
-        at (datetime.datetime | Unset):
-        slot (int | Unset):
-        utxo (TaxBalancesResponseUtxo | Unset): Raw units per unit (lovelace, or policy id + asset name hex), as integer
-            strings
-        reward_account (str | Unset): Reward account balance in lovelace, an integer string
+        wallet (None | str | Unset):
+        at (datetime.datetime | None | Unset):
+        slot (int | None | Unset):
+        utxo (None | TaxBalancesResponseUtxoType0 | Unset): Raw units per unit (lovelace, or policy id + asset name
+            hex), as integer strings
+        reward_account (None | str | Unset): Reward account balance in lovelace, an integer string
     """
 
-    wallet: str | Unset = UNSET
-    at: datetime.datetime | Unset = UNSET
-    slot: int | Unset = UNSET
-    utxo: TaxBalancesResponseUtxo | Unset = UNSET
-    reward_account: str | Unset = UNSET
+    wallet: None | str | Unset = UNSET
+    at: datetime.datetime | None | Unset = UNSET
+    slot: int | None | Unset = UNSET
+    utxo: None | TaxBalancesResponseUtxoType0 | Unset = UNSET
+    reward_account: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        wallet = self.wallet
+        from ..models.tax_balances_response_utxo_type_0 import TaxBalancesResponseUtxoType0
 
-        at: str | Unset = UNSET
-        if not isinstance(self.at, Unset):
+        wallet: None | str | Unset
+        if isinstance(self.wallet, Unset):
+            wallet = UNSET
+        else:
+            wallet = self.wallet
+
+        at: None | str | Unset
+        if isinstance(self.at, Unset):
+            at = UNSET
+        elif isinstance(self.at, datetime.datetime):
             at = self.at.isoformat()
+        else:
+            at = self.at
 
-        slot = self.slot
+        slot: int | None | Unset
+        if isinstance(self.slot, Unset):
+            slot = UNSET
+        else:
+            slot = self.slot
 
-        utxo: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.utxo, Unset):
+        utxo: dict[str, Any] | None | Unset
+        if isinstance(self.utxo, Unset):
+            utxo = UNSET
+        elif isinstance(self.utxo, TaxBalancesResponseUtxoType0):
             utxo = self.utxo.to_dict()
+        else:
+            utxo = self.utxo
 
-        reward_account = self.reward_account
+        reward_account: None | str | Unset
+        if isinstance(self.reward_account, Unset):
+            reward_account = UNSET
+        else:
+            reward_account = self.reward_account
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -68,28 +90,70 @@ class TaxBalancesResponse:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.tax_balances_response_utxo import TaxBalancesResponseUtxo
+        from ..models.tax_balances_response_utxo_type_0 import TaxBalancesResponseUtxoType0
 
         d = dict(src_dict)
-        wallet = d.pop("wallet", UNSET)
 
-        _at = d.pop("at", UNSET)
-        at: datetime.datetime | Unset
-        if isinstance(_at, Unset):
-            at = UNSET
-        else:
-            at = datetime.datetime.fromisoformat(_at)
+        def _parse_wallet(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        slot = d.pop("slot", UNSET)
+        wallet = _parse_wallet(d.pop("wallet", UNSET))
 
-        _utxo = d.pop("utxo", UNSET)
-        utxo: TaxBalancesResponseUtxo | Unset
-        if isinstance(_utxo, Unset):
-            utxo = UNSET
-        else:
-            utxo = TaxBalancesResponseUtxo.from_dict(_utxo)
+        def _parse_at(data: object) -> datetime.datetime | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                at_type_0 = datetime.datetime.fromisoformat(data)
 
-        reward_account = d.pop("rewardAccount", UNSET)
+                return at_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(datetime.datetime | None | Unset, data)
+
+        at = _parse_at(d.pop("at", UNSET))
+
+        def _parse_slot(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        slot = _parse_slot(d.pop("slot", UNSET))
+
+        def _parse_utxo(data: object) -> None | TaxBalancesResponseUtxoType0 | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                utxo_type_0 = TaxBalancesResponseUtxoType0.from_dict(data)
+
+                return utxo_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | TaxBalancesResponseUtxoType0 | Unset, data)
+
+        utxo = _parse_utxo(d.pop("utxo", UNSET))
+
+        def _parse_reward_account(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        reward_account = _parse_reward_account(d.pop("rewardAccount", UNSET))
 
         tax_balances_response = cls(
             wallet=wallet,

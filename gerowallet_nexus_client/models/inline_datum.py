@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -15,18 +15,26 @@ T = TypeVar("T", bound="InlineDatum")
 class InlineDatum:
     """
     Attributes:
-        bytes_ (str | Unset):
-        json (Any | Unset):
+        bytes_ (None | str | Unset):
+        json (Any | None | Unset):
     """
 
-    bytes_: str | Unset = UNSET
-    json: Any | Unset = UNSET
+    bytes_: None | str | Unset = UNSET
+    json: Any | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        bytes_ = self.bytes_
+        bytes_: None | str | Unset
+        if isinstance(self.bytes_, Unset):
+            bytes_ = UNSET
+        else:
+            bytes_ = self.bytes_
 
-        json = self.json
+        json: Any | None | Unset
+        if isinstance(self.json, Unset):
+            json = UNSET
+        else:
+            json = self.json
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -41,9 +49,24 @@ class InlineDatum:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        bytes_ = d.pop("bytes", UNSET)
 
-        json = d.pop("json", UNSET)
+        def _parse_bytes_(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        bytes_ = _parse_bytes_(d.pop("bytes", UNSET))
+
+        def _parse_json(data: object) -> Any | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(Any | None | Unset, data)
+
+        json = _parse_json(d.pop("json", UNSET))
 
         inline_datum = cls(
             bytes_=bytes_,

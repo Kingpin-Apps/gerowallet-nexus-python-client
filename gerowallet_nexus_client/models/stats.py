@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -16,30 +16,50 @@ class Stats:
     """Funded / spent counters for an address
 
     Attributes:
-        tx_count (int | Unset): Number of transactions touching this address
-        funded_txo_count (int | Unset): Number of funding outputs
-        funded_txo_sum (int | Unset): Total satoshis ever received
-        spent_txo_count (int | Unset): Number of spent outputs
-        spent_txo_sum (int | Unset): Total satoshis ever spent
+        tx_count (int | None | Unset): Number of transactions touching this address
+        funded_txo_count (int | None | Unset): Number of funding outputs
+        funded_txo_sum (int | None | Unset): Total satoshis ever received
+        spent_txo_count (int | None | Unset): Number of spent outputs
+        spent_txo_sum (int | None | Unset): Total satoshis ever spent
     """
 
-    tx_count: int | Unset = UNSET
-    funded_txo_count: int | Unset = UNSET
-    funded_txo_sum: int | Unset = UNSET
-    spent_txo_count: int | Unset = UNSET
-    spent_txo_sum: int | Unset = UNSET
+    tx_count: int | None | Unset = UNSET
+    funded_txo_count: int | None | Unset = UNSET
+    funded_txo_sum: int | None | Unset = UNSET
+    spent_txo_count: int | None | Unset = UNSET
+    spent_txo_sum: int | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        tx_count = self.tx_count
+        tx_count: int | None | Unset
+        if isinstance(self.tx_count, Unset):
+            tx_count = UNSET
+        else:
+            tx_count = self.tx_count
 
-        funded_txo_count = self.funded_txo_count
+        funded_txo_count: int | None | Unset
+        if isinstance(self.funded_txo_count, Unset):
+            funded_txo_count = UNSET
+        else:
+            funded_txo_count = self.funded_txo_count
 
-        funded_txo_sum = self.funded_txo_sum
+        funded_txo_sum: int | None | Unset
+        if isinstance(self.funded_txo_sum, Unset):
+            funded_txo_sum = UNSET
+        else:
+            funded_txo_sum = self.funded_txo_sum
 
-        spent_txo_count = self.spent_txo_count
+        spent_txo_count: int | None | Unset
+        if isinstance(self.spent_txo_count, Unset):
+            spent_txo_count = UNSET
+        else:
+            spent_txo_count = self.spent_txo_count
 
-        spent_txo_sum = self.spent_txo_sum
+        spent_txo_sum: int | None | Unset
+        if isinstance(self.spent_txo_sum, Unset):
+            spent_txo_sum = UNSET
+        else:
+            spent_txo_sum = self.spent_txo_sum
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -60,15 +80,51 @@ class Stats:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        tx_count = d.pop("txCount", UNSET)
 
-        funded_txo_count = d.pop("fundedTxoCount", UNSET)
+        def _parse_tx_count(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
 
-        funded_txo_sum = d.pop("fundedTxoSum", UNSET)
+        tx_count = _parse_tx_count(d.pop("txCount", UNSET))
 
-        spent_txo_count = d.pop("spentTxoCount", UNSET)
+        def _parse_funded_txo_count(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
 
-        spent_txo_sum = d.pop("spentTxoSum", UNSET)
+        funded_txo_count = _parse_funded_txo_count(d.pop("fundedTxoCount", UNSET))
+
+        def _parse_funded_txo_sum(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        funded_txo_sum = _parse_funded_txo_sum(d.pop("fundedTxoSum", UNSET))
+
+        def _parse_spent_txo_count(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        spent_txo_count = _parse_spent_txo_count(d.pop("spentTxoCount", UNSET))
+
+        def _parse_spent_txo_sum(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        spent_txo_sum = _parse_spent_txo_sum(d.pop("spentTxoSum", UNSET))
 
         stats = cls(
             tx_count=tx_count,

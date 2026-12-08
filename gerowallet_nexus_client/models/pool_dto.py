@@ -19,151 +19,285 @@ T = TypeVar("T", bound="PoolDto")
 class PoolDto:
     """
     Attributes:
-        pool_id_bech_32 (str | Unset):
-        pool_id_hex (str | Unset):
-        pool_status (str | Unset):
-        active_epoch_no (int | Unset):
-        retiring_epoch (int | Unset):
-        margin_pct (float | Unset): Operator margin as a FRACTION, 0.049 = 4.9%. Named *Pct for historical reasons;
-            every provider reports it as a fraction.
-        fixed_cost (int | Unset):
-        pledge_declared (int | Unset):
-        deposit (int | Unset):
-        reward_addr (str | Unset):
-        owners (list[str] | Unset):
-        relays (list[RelayUiDto] | Unset):
-        meta_url (str | Unset):
-        meta_hash (str | Unset):
-        meta_json (Any | Unset):
-        vrf_key_hash (str | Unset):
-        op_cert_counter (int | Unset):
-        block_count (int | Unset):
-        blocks_minted (int | Unset):
-        active_stake (int | Unset):
-        live_stake (int | Unset):
-        live_pledge (int | Unset):
-        sigma (float | Unset): Active stake share as a FRACTION, 0.0032 = 0.32%.
-        live_saturation_pct (float | Unset): Live saturation as a PERCENT, 8.30 = 8.30%. Above 100 the pool is
+        pool_id_bech_32 (None | str | Unset):
+        pool_id_hex (None | str | Unset):
+        pool_status (None | str | Unset):
+        active_epoch_no (int | None | Unset):
+        retiring_epoch (int | None | Unset):
+        margin_pct (float | None | Unset): Operator margin as a FRACTION, 0.049 = 4.9%. Named *Pct for historical
+            reasons; every provider reports it as a fraction.
+        fixed_cost (int | None | Unset):
+        pledge_declared (int | None | Unset):
+        deposit (int | None | Unset):
+        reward_addr (None | str | Unset):
+        owners (list[str] | None | Unset):
+        relays (list[RelayUiDto] | None | Unset):
+        meta_url (None | str | Unset):
+        meta_hash (None | str | Unset):
+        meta_json (Any | None | Unset):
+        vrf_key_hash (None | str | Unset):
+        op_cert_counter (int | None | Unset):
+        block_count (int | None | Unset):
+        blocks_minted (int | None | Unset):
+        active_stake (int | None | Unset):
+        live_stake (int | None | Unset):
+        live_pledge (int | None | Unset):
+        sigma (float | None | Unset): Active stake share as a FRACTION, 0.0032 = 0.32%.
+        live_saturation_pct (float | None | Unset): Live saturation as a PERCENT, 8.30 = 8.30%. Above 100 the pool is
             oversaturated.
-        live_stake_pct (float | Unset): Live stake share as a PERCENT, 0.34 = 0.34%.
-        live_delegators (int | Unset):
-        ticker (str | Unset):
-        pool_group (str | Unset):
-        name (str | Unset):
-        homepage (str | Unset):
-        description (str | Unset):
-        ros (float | Unset):
-        extended_metadata (Any | Unset):
+        live_stake_pct (float | None | Unset): Live stake share as a PERCENT, 0.34 = 0.34%.
+        live_delegators (int | None | Unset):
+        ticker (None | str | Unset):
+        pool_group (None | str | Unset):
+        name (None | str | Unset):
+        homepage (None | str | Unset):
+        description (None | str | Unset):
+        ros (float | None | Unset):
+        extended_metadata (Any | None | Unset):
     """
 
-    pool_id_bech_32: str | Unset = UNSET
-    pool_id_hex: str | Unset = UNSET
-    pool_status: str | Unset = UNSET
-    active_epoch_no: int | Unset = UNSET
-    retiring_epoch: int | Unset = UNSET
-    margin_pct: float | Unset = UNSET
-    fixed_cost: int | Unset = UNSET
-    pledge_declared: int | Unset = UNSET
-    deposit: int | Unset = UNSET
-    reward_addr: str | Unset = UNSET
-    owners: list[str] | Unset = UNSET
-    relays: list[RelayUiDto] | Unset = UNSET
-    meta_url: str | Unset = UNSET
-    meta_hash: str | Unset = UNSET
-    meta_json: Any | Unset = UNSET
-    vrf_key_hash: str | Unset = UNSET
-    op_cert_counter: int | Unset = UNSET
-    block_count: int | Unset = UNSET
-    blocks_minted: int | Unset = UNSET
-    active_stake: int | Unset = UNSET
-    live_stake: int | Unset = UNSET
-    live_pledge: int | Unset = UNSET
-    sigma: float | Unset = UNSET
-    live_saturation_pct: float | Unset = UNSET
-    live_stake_pct: float | Unset = UNSET
-    live_delegators: int | Unset = UNSET
-    ticker: str | Unset = UNSET
-    pool_group: str | Unset = UNSET
-    name: str | Unset = UNSET
-    homepage: str | Unset = UNSET
-    description: str | Unset = UNSET
-    ros: float | Unset = UNSET
-    extended_metadata: Any | Unset = UNSET
+    pool_id_bech_32: None | str | Unset = UNSET
+    pool_id_hex: None | str | Unset = UNSET
+    pool_status: None | str | Unset = UNSET
+    active_epoch_no: int | None | Unset = UNSET
+    retiring_epoch: int | None | Unset = UNSET
+    margin_pct: float | None | Unset = UNSET
+    fixed_cost: int | None | Unset = UNSET
+    pledge_declared: int | None | Unset = UNSET
+    deposit: int | None | Unset = UNSET
+    reward_addr: None | str | Unset = UNSET
+    owners: list[str] | None | Unset = UNSET
+    relays: list[RelayUiDto] | None | Unset = UNSET
+    meta_url: None | str | Unset = UNSET
+    meta_hash: None | str | Unset = UNSET
+    meta_json: Any | None | Unset = UNSET
+    vrf_key_hash: None | str | Unset = UNSET
+    op_cert_counter: int | None | Unset = UNSET
+    block_count: int | None | Unset = UNSET
+    blocks_minted: int | None | Unset = UNSET
+    active_stake: int | None | Unset = UNSET
+    live_stake: int | None | Unset = UNSET
+    live_pledge: int | None | Unset = UNSET
+    sigma: float | None | Unset = UNSET
+    live_saturation_pct: float | None | Unset = UNSET
+    live_stake_pct: float | None | Unset = UNSET
+    live_delegators: int | None | Unset = UNSET
+    ticker: None | str | Unset = UNSET
+    pool_group: None | str | Unset = UNSET
+    name: None | str | Unset = UNSET
+    homepage: None | str | Unset = UNSET
+    description: None | str | Unset = UNSET
+    ros: float | None | Unset = UNSET
+    extended_metadata: Any | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        pool_id_bech_32 = self.pool_id_bech_32
+        pool_id_bech_32: None | str | Unset
+        if isinstance(self.pool_id_bech_32, Unset):
+            pool_id_bech_32 = UNSET
+        else:
+            pool_id_bech_32 = self.pool_id_bech_32
 
-        pool_id_hex = self.pool_id_hex
+        pool_id_hex: None | str | Unset
+        if isinstance(self.pool_id_hex, Unset):
+            pool_id_hex = UNSET
+        else:
+            pool_id_hex = self.pool_id_hex
 
-        pool_status = self.pool_status
+        pool_status: None | str | Unset
+        if isinstance(self.pool_status, Unset):
+            pool_status = UNSET
+        else:
+            pool_status = self.pool_status
 
-        active_epoch_no = self.active_epoch_no
+        active_epoch_no: int | None | Unset
+        if isinstance(self.active_epoch_no, Unset):
+            active_epoch_no = UNSET
+        else:
+            active_epoch_no = self.active_epoch_no
 
-        retiring_epoch = self.retiring_epoch
+        retiring_epoch: int | None | Unset
+        if isinstance(self.retiring_epoch, Unset):
+            retiring_epoch = UNSET
+        else:
+            retiring_epoch = self.retiring_epoch
 
-        margin_pct = self.margin_pct
+        margin_pct: float | None | Unset
+        if isinstance(self.margin_pct, Unset):
+            margin_pct = UNSET
+        else:
+            margin_pct = self.margin_pct
 
-        fixed_cost = self.fixed_cost
+        fixed_cost: int | None | Unset
+        if isinstance(self.fixed_cost, Unset):
+            fixed_cost = UNSET
+        else:
+            fixed_cost = self.fixed_cost
 
-        pledge_declared = self.pledge_declared
+        pledge_declared: int | None | Unset
+        if isinstance(self.pledge_declared, Unset):
+            pledge_declared = UNSET
+        else:
+            pledge_declared = self.pledge_declared
 
-        deposit = self.deposit
+        deposit: int | None | Unset
+        if isinstance(self.deposit, Unset):
+            deposit = UNSET
+        else:
+            deposit = self.deposit
 
-        reward_addr = self.reward_addr
+        reward_addr: None | str | Unset
+        if isinstance(self.reward_addr, Unset):
+            reward_addr = UNSET
+        else:
+            reward_addr = self.reward_addr
 
-        owners: list[str] | Unset = UNSET
-        if not isinstance(self.owners, Unset):
+        owners: list[str] | None | Unset
+        if isinstance(self.owners, Unset):
+            owners = UNSET
+        elif isinstance(self.owners, list):
             owners = self.owners
 
-        relays: list[dict[str, Any]] | Unset = UNSET
-        if not isinstance(self.relays, Unset):
+        else:
+            owners = self.owners
+
+        relays: list[dict[str, Any]] | None | Unset
+        if isinstance(self.relays, Unset):
+            relays = UNSET
+        elif isinstance(self.relays, list):
             relays = []
-            for relays_item_data in self.relays:
-                relays_item = relays_item_data.to_dict()
-                relays.append(relays_item)
+            for relays_type_0_item_data in self.relays:
+                relays_type_0_item = relays_type_0_item_data.to_dict()
+                relays.append(relays_type_0_item)
 
-        meta_url = self.meta_url
+        else:
+            relays = self.relays
 
-        meta_hash = self.meta_hash
+        meta_url: None | str | Unset
+        if isinstance(self.meta_url, Unset):
+            meta_url = UNSET
+        else:
+            meta_url = self.meta_url
 
-        meta_json = self.meta_json
+        meta_hash: None | str | Unset
+        if isinstance(self.meta_hash, Unset):
+            meta_hash = UNSET
+        else:
+            meta_hash = self.meta_hash
 
-        vrf_key_hash = self.vrf_key_hash
+        meta_json: Any | None | Unset
+        if isinstance(self.meta_json, Unset):
+            meta_json = UNSET
+        else:
+            meta_json = self.meta_json
 
-        op_cert_counter = self.op_cert_counter
+        vrf_key_hash: None | str | Unset
+        if isinstance(self.vrf_key_hash, Unset):
+            vrf_key_hash = UNSET
+        else:
+            vrf_key_hash = self.vrf_key_hash
 
-        block_count = self.block_count
+        op_cert_counter: int | None | Unset
+        if isinstance(self.op_cert_counter, Unset):
+            op_cert_counter = UNSET
+        else:
+            op_cert_counter = self.op_cert_counter
 
-        blocks_minted = self.blocks_minted
+        block_count: int | None | Unset
+        if isinstance(self.block_count, Unset):
+            block_count = UNSET
+        else:
+            block_count = self.block_count
 
-        active_stake = self.active_stake
+        blocks_minted: int | None | Unset
+        if isinstance(self.blocks_minted, Unset):
+            blocks_minted = UNSET
+        else:
+            blocks_minted = self.blocks_minted
 
-        live_stake = self.live_stake
+        active_stake: int | None | Unset
+        if isinstance(self.active_stake, Unset):
+            active_stake = UNSET
+        else:
+            active_stake = self.active_stake
 
-        live_pledge = self.live_pledge
+        live_stake: int | None | Unset
+        if isinstance(self.live_stake, Unset):
+            live_stake = UNSET
+        else:
+            live_stake = self.live_stake
 
-        sigma = self.sigma
+        live_pledge: int | None | Unset
+        if isinstance(self.live_pledge, Unset):
+            live_pledge = UNSET
+        else:
+            live_pledge = self.live_pledge
 
-        live_saturation_pct = self.live_saturation_pct
+        sigma: float | None | Unset
+        if isinstance(self.sigma, Unset):
+            sigma = UNSET
+        else:
+            sigma = self.sigma
 
-        live_stake_pct = self.live_stake_pct
+        live_saturation_pct: float | None | Unset
+        if isinstance(self.live_saturation_pct, Unset):
+            live_saturation_pct = UNSET
+        else:
+            live_saturation_pct = self.live_saturation_pct
 
-        live_delegators = self.live_delegators
+        live_stake_pct: float | None | Unset
+        if isinstance(self.live_stake_pct, Unset):
+            live_stake_pct = UNSET
+        else:
+            live_stake_pct = self.live_stake_pct
 
-        ticker = self.ticker
+        live_delegators: int | None | Unset
+        if isinstance(self.live_delegators, Unset):
+            live_delegators = UNSET
+        else:
+            live_delegators = self.live_delegators
 
-        pool_group = self.pool_group
+        ticker: None | str | Unset
+        if isinstance(self.ticker, Unset):
+            ticker = UNSET
+        else:
+            ticker = self.ticker
 
-        name = self.name
+        pool_group: None | str | Unset
+        if isinstance(self.pool_group, Unset):
+            pool_group = UNSET
+        else:
+            pool_group = self.pool_group
 
-        homepage = self.homepage
+        name: None | str | Unset
+        if isinstance(self.name, Unset):
+            name = UNSET
+        else:
+            name = self.name
 
-        description = self.description
+        homepage: None | str | Unset
+        if isinstance(self.homepage, Unset):
+            homepage = UNSET
+        else:
+            homepage = self.homepage
 
-        ros = self.ros
+        description: None | str | Unset
+        if isinstance(self.description, Unset):
+            description = UNSET
+        else:
+            description = self.description
 
-        extended_metadata = self.extended_metadata
+        ros: float | None | Unset
+        if isinstance(self.ros, Unset):
+            ros = UNSET
+        else:
+            ros = self.ros
+
+        extended_metadata: Any | None | Unset
+        if isinstance(self.extended_metadata, Unset):
+            extended_metadata = UNSET
+        else:
+            extended_metadata = self.extended_metadata
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -242,78 +376,324 @@ class PoolDto:
         from ..models.relay_ui_dto import RelayUiDto
 
         d = dict(src_dict)
-        pool_id_bech_32 = d.pop("poolIdBech32", UNSET)
 
-        pool_id_hex = d.pop("poolIdHex", UNSET)
+        def _parse_pool_id_bech_32(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        pool_status = d.pop("poolStatus", UNSET)
+        pool_id_bech_32 = _parse_pool_id_bech_32(d.pop("poolIdBech32", UNSET))
 
-        active_epoch_no = d.pop("activeEpochNo", UNSET)
+        def _parse_pool_id_hex(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        retiring_epoch = d.pop("retiringEpoch", UNSET)
+        pool_id_hex = _parse_pool_id_hex(d.pop("poolIdHex", UNSET))
 
-        margin_pct = d.pop("marginPct", UNSET)
+        def _parse_pool_status(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        fixed_cost = d.pop("fixedCost", UNSET)
+        pool_status = _parse_pool_status(d.pop("poolStatus", UNSET))
 
-        pledge_declared = d.pop("pledgeDeclared", UNSET)
+        def _parse_active_epoch_no(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
 
-        deposit = d.pop("deposit", UNSET)
+        active_epoch_no = _parse_active_epoch_no(d.pop("activeEpochNo", UNSET))
 
-        reward_addr = d.pop("rewardAddr", UNSET)
+        def _parse_retiring_epoch(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
 
-        owners = cast(list[str], d.pop("owners", UNSET))
+        retiring_epoch = _parse_retiring_epoch(d.pop("retiringEpoch", UNSET))
 
-        _relays = d.pop("relays", UNSET)
-        relays: list[RelayUiDto] | Unset = UNSET
-        if _relays is not UNSET:
-            relays = []
-            for relays_item_data in _relays:
-                relays_item = RelayUiDto.from_dict(relays_item_data)
+        def _parse_margin_pct(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
 
-                relays.append(relays_item)
+        margin_pct = _parse_margin_pct(d.pop("marginPct", UNSET))
 
-        meta_url = d.pop("metaUrl", UNSET)
+        def _parse_fixed_cost(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
 
-        meta_hash = d.pop("metaHash", UNSET)
+        fixed_cost = _parse_fixed_cost(d.pop("fixedCost", UNSET))
 
-        meta_json = d.pop("metaJson", UNSET)
+        def _parse_pledge_declared(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
 
-        vrf_key_hash = d.pop("vrfKeyHash", UNSET)
+        pledge_declared = _parse_pledge_declared(d.pop("pledgeDeclared", UNSET))
 
-        op_cert_counter = d.pop("opCertCounter", UNSET)
+        def _parse_deposit(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
 
-        block_count = d.pop("blockCount", UNSET)
+        deposit = _parse_deposit(d.pop("deposit", UNSET))
 
-        blocks_minted = d.pop("blocksMinted", UNSET)
+        def _parse_reward_addr(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        active_stake = d.pop("activeStake", UNSET)
+        reward_addr = _parse_reward_addr(d.pop("rewardAddr", UNSET))
 
-        live_stake = d.pop("liveStake", UNSET)
+        def _parse_owners(data: object) -> list[str] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                owners_type_0 = cast(list[str], data)
 
-        live_pledge = d.pop("livePledge", UNSET)
+                return owners_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[str] | None | Unset, data)
 
-        sigma = d.pop("sigma", UNSET)
+        owners = _parse_owners(d.pop("owners", UNSET))
 
-        live_saturation_pct = d.pop("liveSaturationPct", UNSET)
+        def _parse_relays(data: object) -> list[RelayUiDto] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                relays_type_0 = []
+                _relays_type_0 = data
+                for relays_type_0_item_data in _relays_type_0:
+                    relays_type_0_item = RelayUiDto.from_dict(relays_type_0_item_data)
 
-        live_stake_pct = d.pop("liveStakePct", UNSET)
+                    relays_type_0.append(relays_type_0_item)
 
-        live_delegators = d.pop("liveDelegators", UNSET)
+                return relays_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[RelayUiDto] | None | Unset, data)
 
-        ticker = d.pop("ticker", UNSET)
+        relays = _parse_relays(d.pop("relays", UNSET))
 
-        pool_group = d.pop("poolGroup", UNSET)
+        def _parse_meta_url(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        name = d.pop("name", UNSET)
+        meta_url = _parse_meta_url(d.pop("metaUrl", UNSET))
 
-        homepage = d.pop("homepage", UNSET)
+        def _parse_meta_hash(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        description = d.pop("description", UNSET)
+        meta_hash = _parse_meta_hash(d.pop("metaHash", UNSET))
 
-        ros = d.pop("ros", UNSET)
+        def _parse_meta_json(data: object) -> Any | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(Any | None | Unset, data)
 
-        extended_metadata = d.pop("extendedMetadata", UNSET)
+        meta_json = _parse_meta_json(d.pop("metaJson", UNSET))
+
+        def _parse_vrf_key_hash(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        vrf_key_hash = _parse_vrf_key_hash(d.pop("vrfKeyHash", UNSET))
+
+        def _parse_op_cert_counter(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        op_cert_counter = _parse_op_cert_counter(d.pop("opCertCounter", UNSET))
+
+        def _parse_block_count(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        block_count = _parse_block_count(d.pop("blockCount", UNSET))
+
+        def _parse_blocks_minted(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        blocks_minted = _parse_blocks_minted(d.pop("blocksMinted", UNSET))
+
+        def _parse_active_stake(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        active_stake = _parse_active_stake(d.pop("activeStake", UNSET))
+
+        def _parse_live_stake(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        live_stake = _parse_live_stake(d.pop("liveStake", UNSET))
+
+        def _parse_live_pledge(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        live_pledge = _parse_live_pledge(d.pop("livePledge", UNSET))
+
+        def _parse_sigma(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
+
+        sigma = _parse_sigma(d.pop("sigma", UNSET))
+
+        def _parse_live_saturation_pct(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
+
+        live_saturation_pct = _parse_live_saturation_pct(d.pop("liveSaturationPct", UNSET))
+
+        def _parse_live_stake_pct(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
+
+        live_stake_pct = _parse_live_stake_pct(d.pop("liveStakePct", UNSET))
+
+        def _parse_live_delegators(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        live_delegators = _parse_live_delegators(d.pop("liveDelegators", UNSET))
+
+        def _parse_ticker(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        ticker = _parse_ticker(d.pop("ticker", UNSET))
+
+        def _parse_pool_group(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        pool_group = _parse_pool_group(d.pop("poolGroup", UNSET))
+
+        def _parse_name(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        name = _parse_name(d.pop("name", UNSET))
+
+        def _parse_homepage(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        homepage = _parse_homepage(d.pop("homepage", UNSET))
+
+        def _parse_description(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        description = _parse_description(d.pop("description", UNSET))
+
+        def _parse_ros(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
+
+        ros = _parse_ros(d.pop("ros", UNSET))
+
+        def _parse_extended_metadata(data: object) -> Any | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(Any | None | Unset, data)
+
+        extended_metadata = _parse_extended_metadata(d.pop("extendedMetadata", UNSET))
 
         pool_dto = cls(
             pool_id_bech_32=pool_id_bech_32,

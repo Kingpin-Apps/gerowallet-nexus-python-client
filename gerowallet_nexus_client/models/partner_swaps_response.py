@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -20,23 +20,32 @@ class PartnerSwapsResponse:
     """A page of your swaps, newest first.
 
     Attributes:
-        swaps (list[PartnerSwapEvent] | Unset):
-        next_cursor (str | Unset): Opaque cursor for the next (older) page, or null on the last page.
+        swaps (list[PartnerSwapEvent] | None | Unset):
+        next_cursor (None | str | Unset): Opaque cursor for the next (older) page, or null on the last page.
     """
 
-    swaps: list[PartnerSwapEvent] | Unset = UNSET
-    next_cursor: str | Unset = UNSET
+    swaps: list[PartnerSwapEvent] | None | Unset = UNSET
+    next_cursor: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        swaps: list[dict[str, Any]] | Unset = UNSET
-        if not isinstance(self.swaps, Unset):
+        swaps: list[dict[str, Any]] | None | Unset
+        if isinstance(self.swaps, Unset):
+            swaps = UNSET
+        elif isinstance(self.swaps, list):
             swaps = []
-            for swaps_item_data in self.swaps:
-                swaps_item = swaps_item_data.to_dict()
-                swaps.append(swaps_item)
+            for swaps_type_0_item_data in self.swaps:
+                swaps_type_0_item = swaps_type_0_item_data.to_dict()
+                swaps.append(swaps_type_0_item)
 
-        next_cursor = self.next_cursor
+        else:
+            swaps = self.swaps
+
+        next_cursor: None | str | Unset
+        if isinstance(self.next_cursor, Unset):
+            next_cursor = UNSET
+        else:
+            next_cursor = self.next_cursor
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -53,16 +62,37 @@ class PartnerSwapsResponse:
         from ..models.partner_swap_event import PartnerSwapEvent
 
         d = dict(src_dict)
-        _swaps = d.pop("swaps", UNSET)
-        swaps: list[PartnerSwapEvent] | Unset = UNSET
-        if _swaps is not UNSET:
-            swaps = []
-            for swaps_item_data in _swaps:
-                swaps_item = PartnerSwapEvent.from_dict(swaps_item_data)
 
-                swaps.append(swaps_item)
+        def _parse_swaps(data: object) -> list[PartnerSwapEvent] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                swaps_type_0 = []
+                _swaps_type_0 = data
+                for swaps_type_0_item_data in _swaps_type_0:
+                    swaps_type_0_item = PartnerSwapEvent.from_dict(swaps_type_0_item_data)
 
-        next_cursor = d.pop("nextCursor", UNSET)
+                    swaps_type_0.append(swaps_type_0_item)
+
+                return swaps_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[PartnerSwapEvent] | None | Unset, data)
+
+        swaps = _parse_swaps(d.pop("swaps", UNSET))
+
+        def _parse_next_cursor(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        next_cursor = _parse_next_cursor(d.pop("nextCursor", UNSET))
 
         partner_swaps_response = cls(
             swaps=swaps,

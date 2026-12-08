@@ -20,25 +20,34 @@ class SolanaFeesDto:
     """Base fee and recent prioritization-fee statistics
 
     Attributes:
-        base_fee_lamports_per_signature (int | Unset): Base fee per signature, lamports Example: 5000.
-        slots_sampled (int | Unset): Number of recent slots sampled Example: 150.
+        base_fee_lamports_per_signature (int | None | Unset): Base fee per signature, lamports Example: 5000.
+        slots_sampled (int | None | Unset): Number of recent slots sampled Example: 150.
         min_slot (int | None | Unset):
         max_slot (int | None | Unset):
-        prioritization_fee_micro_lamports (PriorityFees | Unset): Per-slot minimum prioritization fee that landed,
-            micro-lamports per compute unit
+        prioritization_fee_micro_lamports (None | PriorityFees | Unset):
     """
 
-    base_fee_lamports_per_signature: int | Unset = UNSET
-    slots_sampled: int | Unset = UNSET
+    base_fee_lamports_per_signature: int | None | Unset = UNSET
+    slots_sampled: int | None | Unset = UNSET
     min_slot: int | None | Unset = UNSET
     max_slot: int | None | Unset = UNSET
-    prioritization_fee_micro_lamports: PriorityFees | Unset = UNSET
+    prioritization_fee_micro_lamports: None | PriorityFees | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        base_fee_lamports_per_signature = self.base_fee_lamports_per_signature
+        from ..models.priority_fees import PriorityFees
 
-        slots_sampled = self.slots_sampled
+        base_fee_lamports_per_signature: int | None | Unset
+        if isinstance(self.base_fee_lamports_per_signature, Unset):
+            base_fee_lamports_per_signature = UNSET
+        else:
+            base_fee_lamports_per_signature = self.base_fee_lamports_per_signature
+
+        slots_sampled: int | None | Unset
+        if isinstance(self.slots_sampled, Unset):
+            slots_sampled = UNSET
+        else:
+            slots_sampled = self.slots_sampled
 
         min_slot: int | None | Unset
         if isinstance(self.min_slot, Unset):
@@ -52,9 +61,13 @@ class SolanaFeesDto:
         else:
             max_slot = self.max_slot
 
-        prioritization_fee_micro_lamports: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.prioritization_fee_micro_lamports, Unset):
+        prioritization_fee_micro_lamports: dict[str, Any] | None | Unset
+        if isinstance(self.prioritization_fee_micro_lamports, Unset):
+            prioritization_fee_micro_lamports = UNSET
+        elif isinstance(self.prioritization_fee_micro_lamports, PriorityFees):
             prioritization_fee_micro_lamports = self.prioritization_fee_micro_lamports.to_dict()
+        else:
+            prioritization_fee_micro_lamports = self.prioritization_fee_micro_lamports
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -77,9 +90,26 @@ class SolanaFeesDto:
         from ..models.priority_fees import PriorityFees
 
         d = dict(src_dict)
-        base_fee_lamports_per_signature = d.pop("baseFeeLamportsPerSignature", UNSET)
 
-        slots_sampled = d.pop("slotsSampled", UNSET)
+        def _parse_base_fee_lamports_per_signature(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        base_fee_lamports_per_signature = _parse_base_fee_lamports_per_signature(
+            d.pop("baseFeeLamportsPerSignature", UNSET)
+        )
+
+        def _parse_slots_sampled(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        slots_sampled = _parse_slots_sampled(d.pop("slotsSampled", UNSET))
 
         def _parse_min_slot(data: object) -> int | None | Unset:
             if data is None:
@@ -99,12 +129,24 @@ class SolanaFeesDto:
 
         max_slot = _parse_max_slot(d.pop("maxSlot", UNSET))
 
-        _prioritization_fee_micro_lamports = d.pop("prioritizationFeeMicroLamports", UNSET)
-        prioritization_fee_micro_lamports: PriorityFees | Unset
-        if isinstance(_prioritization_fee_micro_lamports, Unset):
-            prioritization_fee_micro_lamports = UNSET
-        else:
-            prioritization_fee_micro_lamports = PriorityFees.from_dict(_prioritization_fee_micro_lamports)
+        def _parse_prioritization_fee_micro_lamports(data: object) -> None | PriorityFees | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                prioritization_fee_micro_lamports_type_0 = PriorityFees.from_dict(data)
+
+                return prioritization_fee_micro_lamports_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | PriorityFees | Unset, data)
+
+        prioritization_fee_micro_lamports = _parse_prioritization_fee_micro_lamports(
+            d.pop("prioritizationFeeMicroLamports", UNSET)
+        )
 
         solana_fees_dto = cls(
             base_fee_lamports_per_signature=base_fee_lamports_per_signature,

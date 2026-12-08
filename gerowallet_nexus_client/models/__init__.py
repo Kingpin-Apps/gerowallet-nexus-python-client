@@ -57,7 +57,7 @@ from .bitcoin_address_tx_page_dto import BitcoinAddressTxPageDto
 from .bitcoin_block_dto import BitcoinBlockDto
 from .bitcoin_chain_tip_dto import BitcoinChainTipDto
 from .bitcoin_fee_estimates_dto import BitcoinFeeEstimatesDto
-from .bitcoin_fee_estimates_dto_estimates import BitcoinFeeEstimatesDtoEstimates
+from .bitcoin_fee_estimates_dto_estimates_type_0 import BitcoinFeeEstimatesDtoEstimatesType0
 from .bitcoin_indexer_tip_dto import BitcoinIndexerTipDto
 from .bitcoin_mempool_info_dto import BitcoinMempoolInfoDto
 from .bitcoin_transaction_dto import BitcoinTransactionDto
@@ -113,7 +113,7 @@ from .build_stake_registration_tx_request import BuildStakeRegistrationTxRequest
 from .build_stake_registration_tx_request_network import BuildStakeRegistrationTxRequestNetwork
 from .build_transfer_tx_network import BuildTransferTxNetwork
 from .build_tx_request import BuildTxRequest
-from .build_tx_request_metadata import BuildTxRequestMetadata
+from .build_tx_request_metadata_type_0 import BuildTxRequestMetadataType0
 from .build_tx_request_network import BuildTxRequestNetwork
 from .build_tx_response import BuildTxResponse
 from .build_unshielded_tx_request import BuildUnshieldedTxRequest
@@ -128,11 +128,11 @@ from .build_withdrawal_tx_request_network import BuildWithdrawalTxRequestNetwork
 from .bulk_address_utxos_request import BulkAddressUtxosRequest
 from .bulk_asset_metadata_request import BulkAssetMetadataRequest
 from .bulk_asset_metadata_response_dto import BulkAssetMetadataResponseDto
-from .bulk_asset_metadata_response_dto_data import BulkAssetMetadataResponseDtoData
+from .bulk_asset_metadata_response_dto_data_type_0 import BulkAssetMetadataResponseDtoDataType0
 from .bulk_credentials_request import BulkCredentialsRequest
 from .bulk_datums_request import BulkDatumsRequest
 from .bulk_datums_response_dto import BulkDatumsResponseDto
-from .bulk_datums_response_dto_data import BulkDatumsResponseDtoData
+from .bulk_datums_response_dto_data_type_0 import BulkDatumsResponseDtoDataType0
 from .calculate_max_ada_network import CalculateMaxAdaNetwork
 from .cancel import Cancel
 from .chain_identity_dto import ChainIdentityDto
@@ -302,7 +302,7 @@ from .market_data_cancel_tx_request import MarketDataCancelTxRequest
 from .market_data_cancel_tx_response import MarketDataCancelTxResponse
 from .market_data_candle_response import MarketDataCandleResponse
 from .market_data_currency_rate_response import MarketDataCurrencyRateResponse
-from .market_data_currency_rate_response_rates import MarketDataCurrencyRateResponseRates
+from .market_data_currency_rate_response_rates_type_0 import MarketDataCurrencyRateResponseRatesType0
 from .market_data_d_app_blueprint import MarketDataDAppBlueprint
 from .market_data_d_app_blueprint_event_granularity import MarketDataDAppBlueprintEventGranularity
 from .market_data_datum_field import MarketDataDatumField
@@ -336,7 +336,7 @@ from .market_data_nft_sale import MarketDataNftSale
 from .market_data_open_lot import MarketDataOpenLot
 from .market_data_oracle_price import MarketDataOraclePrice
 from .market_data_oracle_price_confidence import MarketDataOraclePriceConfidence
-from .market_data_oracle_price_reasons_item import MarketDataOraclePriceReasonsItem
+from .market_data_oracle_price_reasons_type_0_item import MarketDataOraclePriceReasonsType0Item
 from .market_data_order_book import MarketDataOrderBook
 from .market_data_order_book_level import MarketDataOrderBookLevel
 from .market_data_order_history_page import MarketDataOrderHistoryPage
@@ -355,7 +355,7 @@ from .market_data_scan import MarketDataScan
 from .market_data_scan_mode import MarketDataScanMode
 from .market_data_source import MarketDataSource
 from .market_data_sparklines_response import MarketDataSparklinesResponse
-from .market_data_sparklines_response_data import MarketDataSparklinesResponseData
+from .market_data_sparklines_response_data_type_0 import MarketDataSparklinesResponseDataType0
 from .market_data_submit_tx_request import MarketDataSubmitTxRequest
 from .market_data_submit_tx_response import MarketDataSubmitTxResponse
 from .market_data_sundae_swap_v4_pool_state import MarketDataSundaeSwapV4PoolState
@@ -459,9 +459,11 @@ from .priority import Priority
 from .priority_fees import PriorityFees
 from .problem import Problem
 from .protocol_params_dto import ProtocolParamsDto
-from .protocol_params_dto_cost_models import ProtocolParamsDtoCostModels
-from .protocol_params_dto_cost_models_additional_property import ProtocolParamsDtoCostModelsAdditionalProperty
-from .protocol_params_dto_cost_models_raw import ProtocolParamsDtoCostModelsRaw
+from .protocol_params_dto_cost_models_raw_type_0 import ProtocolParamsDtoCostModelsRawType0
+from .protocol_params_dto_cost_models_type_0 import ProtocolParamsDtoCostModelsType0
+from .protocol_params_dto_cost_models_type_0_additional_property import (
+    ProtocolParamsDtoCostModelsType0AdditionalProperty,
+)
 from .prove_and_submit_tx_request import ProveAndSubmitTxRequest
 from .quote import Quote
 from .quote_request import QuoteRequest
@@ -553,11 +555,11 @@ from .sync_status_response_200 import SyncStatusResponse200
 from .sync_status_response_200_additional_property import SyncStatusResponse200AdditionalProperty
 from .system_start_dto import SystemStartDto
 from .tax_balances_response import TaxBalancesResponse
-from .tax_balances_response_utxo import TaxBalancesResponseUtxo
+from .tax_balances_response_utxo_type_0 import TaxBalancesResponseUtxoType0
 from .tax_event_dto import TaxEventDto
 from .tax_events_response import TaxEventsResponse
-from .tax_events_response_coverage import TaxEventsResponseCoverage
-from .tax_events_response_window import TaxEventsResponseWindow
+from .tax_events_response_coverage_type_0 import TaxEventsResponseCoverageType0
+from .tax_events_response_window_type_0 import TaxEventsResponseWindowType0
 from .tax_leg_dto import TaxLegDto
 from .tax_multi_wallet_request import TaxMultiWalletRequest
 from .tip import Tip
@@ -595,7 +597,7 @@ from .tx_withdrawal_request import TxWithdrawalRequest
 from .unit import Unit
 from .unstake import Unstake
 from .utxo_dto import UtxoDto
-from .utxo_dto_inline_datum_json import UtxoDtoInlineDatumJson
+from .utxo_dto_inline_datum_json_type_0 import UtxoDtoInlineDatumJsonType0
 from .utxo_ref import UtxoRef
 from .utxo_request_item import UtxoRequestItem
 from .vrf_dto import VrfDto
@@ -658,7 +660,7 @@ __all__ = (
     "BitcoinBlockDto",
     "BitcoinChainTipDto",
     "BitcoinFeeEstimatesDto",
-    "BitcoinFeeEstimatesDtoEstimates",
+    "BitcoinFeeEstimatesDtoEstimatesType0",
     "BitcoinIndexerTipDto",
     "BitcoinMempoolInfoDto",
     "BitcoinTransactionDto",
@@ -714,7 +716,7 @@ __all__ = (
     "BuildStakeRegistrationTxRequestNetwork",
     "BuildTransferTxNetwork",
     "BuildTxRequest",
-    "BuildTxRequestMetadata",
+    "BuildTxRequestMetadataType0",
     "BuildTxRequestNetwork",
     "BuildTxResponse",
     "BuildUnshieldedTxRequest",
@@ -729,11 +731,11 @@ __all__ = (
     "BulkAddressUtxosRequest",
     "BulkAssetMetadataRequest",
     "BulkAssetMetadataResponseDto",
-    "BulkAssetMetadataResponseDtoData",
+    "BulkAssetMetadataResponseDtoDataType0",
     "BulkCredentialsRequest",
     "BulkDatumsRequest",
     "BulkDatumsResponseDto",
-    "BulkDatumsResponseDtoData",
+    "BulkDatumsResponseDtoDataType0",
     "CalculateMaxAdaNetwork",
     "Cancel",
     "ChainIdentityDto",
@@ -903,7 +905,7 @@ __all__ = (
     "MarketDataCancelTxResponse",
     "MarketDataCandleResponse",
     "MarketDataCurrencyRateResponse",
-    "MarketDataCurrencyRateResponseRates",
+    "MarketDataCurrencyRateResponseRatesType0",
     "MarketDataDAppBlueprint",
     "MarketDataDAppBlueprintEventGranularity",
     "MarketDataDatumField",
@@ -937,7 +939,7 @@ __all__ = (
     "MarketDataOpenLot",
     "MarketDataOraclePrice",
     "MarketDataOraclePriceConfidence",
-    "MarketDataOraclePriceReasonsItem",
+    "MarketDataOraclePriceReasonsType0Item",
     "MarketDataOrderBook",
     "MarketDataOrderBookLevel",
     "MarketDataOrderHistoryPage",
@@ -956,7 +958,7 @@ __all__ = (
     "MarketDataScanMode",
     "MarketDataSource",
     "MarketDataSparklinesResponse",
-    "MarketDataSparklinesResponseData",
+    "MarketDataSparklinesResponseDataType0",
     "MarketDataSubmitTxRequest",
     "MarketDataSubmitTxResponse",
     "MarketDataSundaeSwapV4PoolState",
@@ -1060,9 +1062,9 @@ __all__ = (
     "PriorityFees",
     "Problem",
     "ProtocolParamsDto",
-    "ProtocolParamsDtoCostModels",
-    "ProtocolParamsDtoCostModelsAdditionalProperty",
-    "ProtocolParamsDtoCostModelsRaw",
+    "ProtocolParamsDtoCostModelsRawType0",
+    "ProtocolParamsDtoCostModelsType0",
+    "ProtocolParamsDtoCostModelsType0AdditionalProperty",
     "ProveAndSubmitTxRequest",
     "Quote",
     "QuoteRequest",
@@ -1154,11 +1156,11 @@ __all__ = (
     "SyncStatusResponse200AdditionalProperty",
     "SystemStartDto",
     "TaxBalancesResponse",
-    "TaxBalancesResponseUtxo",
+    "TaxBalancesResponseUtxoType0",
     "TaxEventDto",
     "TaxEventsResponse",
-    "TaxEventsResponseCoverage",
-    "TaxEventsResponseWindow",
+    "TaxEventsResponseCoverageType0",
+    "TaxEventsResponseWindowType0",
     "TaxLegDto",
     "TaxMultiWalletRequest",
     "Tip",
@@ -1196,7 +1198,7 @@ __all__ = (
     "Unit",
     "Unstake",
     "UtxoDto",
-    "UtxoDtoInlineDatumJson",
+    "UtxoDtoInlineDatumJsonType0",
     "UtxoRef",
     "UtxoRequestItem",
     "VrfDto",

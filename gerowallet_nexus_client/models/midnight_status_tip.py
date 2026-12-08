@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -16,23 +16,35 @@ class MidnightStatusTip:
     """The last tip read from the indexer Nexus reads
 
     Attributes:
-        height (int | Unset): Block height Example: 1234567.
-        time (str | Unset): Block time, ISO-8601 UTC Example: 2026-01-01T00:00:00Z.
-        age_seconds (int | Unset): Seconds between the block time and now on the server, so a client's clock doesn't
-            matter; keeps growing while the indexer is stopped or unreachable Example: 4.
+        height (int | None | Unset): Block height Example: 1234567.
+        time (None | str | Unset): Block time, ISO-8601 UTC Example: 2026-01-01T00:00:00Z.
+        age_seconds (int | None | Unset): Seconds between the block time and now on the server, so a client's clock
+            doesn't matter; keeps growing while the indexer is stopped or unreachable Example: 4.
     """
 
-    height: int | Unset = UNSET
-    time: str | Unset = UNSET
-    age_seconds: int | Unset = UNSET
+    height: int | None | Unset = UNSET
+    time: None | str | Unset = UNSET
+    age_seconds: int | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        height = self.height
+        height: int | None | Unset
+        if isinstance(self.height, Unset):
+            height = UNSET
+        else:
+            height = self.height
 
-        time = self.time
+        time: None | str | Unset
+        if isinstance(self.time, Unset):
+            time = UNSET
+        else:
+            time = self.time
 
-        age_seconds = self.age_seconds
+        age_seconds: int | None | Unset
+        if isinstance(self.age_seconds, Unset):
+            age_seconds = UNSET
+        else:
+            age_seconds = self.age_seconds
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -49,11 +61,33 @@ class MidnightStatusTip:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        height = d.pop("height", UNSET)
 
-        time = d.pop("time", UNSET)
+        def _parse_height(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
 
-        age_seconds = d.pop("ageSeconds", UNSET)
+        height = _parse_height(d.pop("height", UNSET))
+
+        def _parse_time(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        time = _parse_time(d.pop("time", UNSET))
+
+        def _parse_age_seconds(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        age_seconds = _parse_age_seconds(d.pop("ageSeconds", UNSET))
 
         midnight_status_tip = cls(
             height=height,

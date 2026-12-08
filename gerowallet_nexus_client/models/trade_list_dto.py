@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -19,19 +19,24 @@ T = TypeVar("T", bound="TradeListDto")
 class TradeListDto:
     """
     Attributes:
-        trades (list[TradeDto] | Unset):
+        trades (list[TradeDto] | None | Unset):
     """
 
-    trades: list[TradeDto] | Unset = UNSET
+    trades: list[TradeDto] | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        trades: list[dict[str, Any]] | Unset = UNSET
-        if not isinstance(self.trades, Unset):
+        trades: list[dict[str, Any]] | None | Unset
+        if isinstance(self.trades, Unset):
+            trades = UNSET
+        elif isinstance(self.trades, list):
             trades = []
-            for trades_item_data in self.trades:
-                trades_item = trades_item_data.to_dict()
-                trades.append(trades_item)
+            for trades_type_0_item_data in self.trades:
+                trades_type_0_item = trades_type_0_item_data.to_dict()
+                trades.append(trades_type_0_item)
+
+        else:
+            trades = self.trades
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -46,14 +51,28 @@ class TradeListDto:
         from ..models.trade_dto import TradeDto
 
         d = dict(src_dict)
-        _trades = d.pop("trades", UNSET)
-        trades: list[TradeDto] | Unset = UNSET
-        if _trades is not UNSET:
-            trades = []
-            for trades_item_data in _trades:
-                trades_item = TradeDto.from_dict(trades_item_data)
 
-                trades.append(trades_item)
+        def _parse_trades(data: object) -> list[TradeDto] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                trades_type_0 = []
+                _trades_type_0 = data
+                for trades_type_0_item_data in _trades_type_0:
+                    trades_type_0_item = TradeDto.from_dict(trades_type_0_item_data)
+
+                    trades_type_0.append(trades_type_0_item)
+
+                return trades_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[TradeDto] | None | Unset, data)
+
+        trades = _parse_trades(d.pop("trades", UNSET))
 
         trade_list_dto = cls(
             trades=trades,

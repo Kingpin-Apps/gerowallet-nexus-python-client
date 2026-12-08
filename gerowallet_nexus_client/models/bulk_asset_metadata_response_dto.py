@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -9,7 +9,7 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.bulk_asset_metadata_response_dto_data import BulkAssetMetadataResponseDtoData
+    from ..models.bulk_asset_metadata_response_dto_data_type_0 import BulkAssetMetadataResponseDtoDataType0
 
 
 T = TypeVar("T", bound="BulkAssetMetadataResponseDto")
@@ -20,21 +20,27 @@ class BulkAssetMetadataResponseDto:
     """Asset metadata keyed by unit
 
     Attributes:
-        data (BulkAssetMetadataResponseDtoData | Unset): Unit to its metadata. Every requested unit is present, in
-            request order and in the caller's spelling; a unit that is unknown or has none of the three kinds of metadata
-            maps to null. Example: {'9a2ec5c92daccbb269611a9eae7a40f9788d3f9c0229661b6234286f000de1406f766f3532':
+        data (BulkAssetMetadataResponseDtoDataType0 | None | Unset): Unit to its metadata. Every requested unit is
+            present, in request order and in the caller's spelling; a unit that is unknown or has none of the three kinds of
+            metadata maps to null. Example: {'9a2ec5c92daccbb269611a9eae7a40f9788d3f9c0229661b6234286f000de1406f766f3532':
             {'onchainMetadata': None, 'cip68Metadata': {'name': 'OVO 52', 'image':
             'ipfs://QmerWgPdvgPqS2KUo7jMKd2UUNt5D68iEmTJcTM4Ffv5XQ', 'mediaType': 'image/gif'}, 'cip68Version': 1,
             'metadata': None}}.
     """
 
-    data: BulkAssetMetadataResponseDtoData | Unset = UNSET
+    data: BulkAssetMetadataResponseDtoDataType0 | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        data: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.data, Unset):
+        from ..models.bulk_asset_metadata_response_dto_data_type_0 import BulkAssetMetadataResponseDtoDataType0
+
+        data: dict[str, Any] | None | Unset
+        if isinstance(self.data, Unset):
+            data = UNSET
+        elif isinstance(self.data, BulkAssetMetadataResponseDtoDataType0):
             data = self.data.to_dict()
+        else:
+            data = self.data
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -46,15 +52,26 @@ class BulkAssetMetadataResponseDto:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.bulk_asset_metadata_response_dto_data import BulkAssetMetadataResponseDtoData
+        from ..models.bulk_asset_metadata_response_dto_data_type_0 import BulkAssetMetadataResponseDtoDataType0
 
         d = dict(src_dict)
-        _data = d.pop("data", UNSET)
-        data: BulkAssetMetadataResponseDtoData | Unset
-        if isinstance(_data, Unset):
-            data = UNSET
-        else:
-            data = BulkAssetMetadataResponseDtoData.from_dict(_data)
+
+        def _parse_data(data: object) -> BulkAssetMetadataResponseDtoDataType0 | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                data_type_0 = BulkAssetMetadataResponseDtoDataType0.from_dict(data)
+
+                return data_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(BulkAssetMetadataResponseDtoDataType0 | None | Unset, data)
+
+        data = _parse_data(d.pop("data", UNSET))
 
         bulk_asset_metadata_response_dto = cls(
             data=data,

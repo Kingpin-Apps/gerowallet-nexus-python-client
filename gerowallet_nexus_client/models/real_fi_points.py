@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -16,22 +16,34 @@ class RealFiPoints:
     """RealFi points balance; null fields mean no record yet
 
     Attributes:
-        points_balance (float | Unset): Current points balance Example: 24850.
-        potential_points (float | Unset): Points pending / not yet credited Example: 3120.
-        multiplier (float | Unset): Daily multiplier applied to earning (RealFi's day_multiplier) Example: 1.5.
+        points_balance (float | None | Unset): Current points balance Example: 24850.
+        potential_points (float | None | Unset): Points pending / not yet credited Example: 3120.
+        multiplier (float | None | Unset): Daily multiplier applied to earning (RealFi's day_multiplier) Example: 1.5.
     """
 
-    points_balance: float | Unset = UNSET
-    potential_points: float | Unset = UNSET
-    multiplier: float | Unset = UNSET
+    points_balance: float | None | Unset = UNSET
+    potential_points: float | None | Unset = UNSET
+    multiplier: float | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        points_balance = self.points_balance
+        points_balance: float | None | Unset
+        if isinstance(self.points_balance, Unset):
+            points_balance = UNSET
+        else:
+            points_balance = self.points_balance
 
-        potential_points = self.potential_points
+        potential_points: float | None | Unset
+        if isinstance(self.potential_points, Unset):
+            potential_points = UNSET
+        else:
+            potential_points = self.potential_points
 
-        multiplier = self.multiplier
+        multiplier: float | None | Unset
+        if isinstance(self.multiplier, Unset):
+            multiplier = UNSET
+        else:
+            multiplier = self.multiplier
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -48,11 +60,33 @@ class RealFiPoints:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        points_balance = d.pop("pointsBalance", UNSET)
 
-        potential_points = d.pop("potentialPoints", UNSET)
+        def _parse_points_balance(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
 
-        multiplier = d.pop("multiplier", UNSET)
+        points_balance = _parse_points_balance(d.pop("pointsBalance", UNSET))
+
+        def _parse_potential_points(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
+
+        potential_points = _parse_potential_points(d.pop("potentialPoints", UNSET))
+
+        def _parse_multiplier(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
+
+        multiplier = _parse_multiplier(d.pop("multiplier", UNSET))
 
         real_fi_points = cls(
             points_balance=points_balance,

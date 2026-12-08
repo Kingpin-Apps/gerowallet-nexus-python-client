@@ -6,12 +6,19 @@ from typing import Any, TypeVar
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-T = TypeVar("T", bound="BitcoinFeeEstimatesDtoEstimates")
+T = TypeVar("T", bound="BulkDatumsResponseDtoDataType0")
 
 
 @_attrs_define
-class BitcoinFeeEstimatesDtoEstimates:
-    additional_properties: dict[str, float] = _attrs_field(init=False, factory=dict)
+class BulkDatumsResponseDtoDataType0:
+    """Datum hash to hex-encoded CBOR. Every requested hash is present; a hash with no datum on chain maps to null.
+
+    Example:
+        {'5a595ce795815e81d22a1a522cf3987d546dc5bb016de61b002edd63a5413ec4': 'd8799f00ff'}
+
+    """
+
+    additional_properties: dict[str, str] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
 
@@ -23,19 +30,19 @@ class BitcoinFeeEstimatesDtoEstimates:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        bitcoin_fee_estimates_dto_estimates = cls()
+        bulk_datums_response_dto_data_type_0 = cls()
 
-        bitcoin_fee_estimates_dto_estimates.additional_properties = d
-        return bitcoin_fee_estimates_dto_estimates
+        bulk_datums_response_dto_data_type_0.additional_properties = d
+        return bulk_datums_response_dto_data_type_0
 
     @property
     def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
-    def __getitem__(self, key: str) -> float:
+    def __getitem__(self, key: str) -> str:
         return self.additional_properties[key]
 
-    def __setitem__(self, key: str, value: float) -> None:
+    def __setitem__(self, key: str, value: str) -> None:
         self.additional_properties[key] = value
 
     def __delitem__(self, key: str) -> None:

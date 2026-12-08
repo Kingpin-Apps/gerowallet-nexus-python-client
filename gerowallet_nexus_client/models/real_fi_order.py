@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -16,63 +16,115 @@ class RealFiOrder:
     """A RealFi order and its settlement status
 
     Attributes:
-        tx_hash (str | Unset): Transaction that created the order
-        output_index (int | Unset): Output index of the order UTxO
-        action (str | Unset): Mint | Redeem | Stake | Unstake | Deposit | Withdraw | DirectMint | DirectBurn
-        status (str | Unset): Open | Validating | Executed | Canceled | Invalidated | InvalidMinReceived
-        amount (str | Unset): Order amount, smallest unit
-        slot (str | Unset): Slot the order was created at
-        unlock_slot (str | Unset): Unstake only: the slot the timelock opens at. Required to build the claim.
-        mature_slot (str | Unset): Unstake only: the slot the cooldown matures at
-        result_tx_hash (str | Unset): Output produced once Executed or Canceled — the claim spends this
-        result_output_index (int | Unset): Output index of resultUtxo
-        claim_tx_hash (str | Unset): Set once an unstake's cooldown output has been claimed
-        result_amount (str | Unset): Unstake only, executed and unclaimed: USDr held in the timelock, smallest unit.
-            Absent when it could not be read. Example: 5168241487.
-        needs_action (bool | Unset): True when the owner must act: the operator will not clear this by itself
+        tx_hash (None | str | Unset): Transaction that created the order
+        output_index (int | None | Unset): Output index of the order UTxO
+        action (None | str | Unset): Mint | Redeem | Stake | Unstake | Deposit | Withdraw | DirectMint | DirectBurn
+        status (None | str | Unset): Open | Validating | Executed | Canceled | Invalidated | InvalidMinReceived
+        amount (None | str | Unset): Order amount, smallest unit
+        slot (None | str | Unset): Slot the order was created at
+        unlock_slot (None | str | Unset): Unstake only: the slot the timelock opens at. Required to build the claim.
+        mature_slot (None | str | Unset): Unstake only: the slot the cooldown matures at
+        result_tx_hash (None | str | Unset): Output produced once Executed or Canceled — the claim spends this
+        result_output_index (int | None | Unset): Output index of resultUtxo
+        claim_tx_hash (None | str | Unset): Set once an unstake's cooldown output has been claimed
+        result_amount (None | str | Unset): Unstake only, executed and unclaimed: USDr held in the timelock, smallest
+            unit. Absent when it could not be read. Example: 5168241487.
+        needs_action (bool | None | Unset): True when the owner must act: the operator will not clear this by itself
     """
 
-    tx_hash: str | Unset = UNSET
-    output_index: int | Unset = UNSET
-    action: str | Unset = UNSET
-    status: str | Unset = UNSET
-    amount: str | Unset = UNSET
-    slot: str | Unset = UNSET
-    unlock_slot: str | Unset = UNSET
-    mature_slot: str | Unset = UNSET
-    result_tx_hash: str | Unset = UNSET
-    result_output_index: int | Unset = UNSET
-    claim_tx_hash: str | Unset = UNSET
-    result_amount: str | Unset = UNSET
-    needs_action: bool | Unset = UNSET
+    tx_hash: None | str | Unset = UNSET
+    output_index: int | None | Unset = UNSET
+    action: None | str | Unset = UNSET
+    status: None | str | Unset = UNSET
+    amount: None | str | Unset = UNSET
+    slot: None | str | Unset = UNSET
+    unlock_slot: None | str | Unset = UNSET
+    mature_slot: None | str | Unset = UNSET
+    result_tx_hash: None | str | Unset = UNSET
+    result_output_index: int | None | Unset = UNSET
+    claim_tx_hash: None | str | Unset = UNSET
+    result_amount: None | str | Unset = UNSET
+    needs_action: bool | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        tx_hash = self.tx_hash
+        tx_hash: None | str | Unset
+        if isinstance(self.tx_hash, Unset):
+            tx_hash = UNSET
+        else:
+            tx_hash = self.tx_hash
 
-        output_index = self.output_index
+        output_index: int | None | Unset
+        if isinstance(self.output_index, Unset):
+            output_index = UNSET
+        else:
+            output_index = self.output_index
 
-        action = self.action
+        action: None | str | Unset
+        if isinstance(self.action, Unset):
+            action = UNSET
+        else:
+            action = self.action
 
-        status = self.status
+        status: None | str | Unset
+        if isinstance(self.status, Unset):
+            status = UNSET
+        else:
+            status = self.status
 
-        amount = self.amount
+        amount: None | str | Unset
+        if isinstance(self.amount, Unset):
+            amount = UNSET
+        else:
+            amount = self.amount
 
-        slot = self.slot
+        slot: None | str | Unset
+        if isinstance(self.slot, Unset):
+            slot = UNSET
+        else:
+            slot = self.slot
 
-        unlock_slot = self.unlock_slot
+        unlock_slot: None | str | Unset
+        if isinstance(self.unlock_slot, Unset):
+            unlock_slot = UNSET
+        else:
+            unlock_slot = self.unlock_slot
 
-        mature_slot = self.mature_slot
+        mature_slot: None | str | Unset
+        if isinstance(self.mature_slot, Unset):
+            mature_slot = UNSET
+        else:
+            mature_slot = self.mature_slot
 
-        result_tx_hash = self.result_tx_hash
+        result_tx_hash: None | str | Unset
+        if isinstance(self.result_tx_hash, Unset):
+            result_tx_hash = UNSET
+        else:
+            result_tx_hash = self.result_tx_hash
 
-        result_output_index = self.result_output_index
+        result_output_index: int | None | Unset
+        if isinstance(self.result_output_index, Unset):
+            result_output_index = UNSET
+        else:
+            result_output_index = self.result_output_index
 
-        claim_tx_hash = self.claim_tx_hash
+        claim_tx_hash: None | str | Unset
+        if isinstance(self.claim_tx_hash, Unset):
+            claim_tx_hash = UNSET
+        else:
+            claim_tx_hash = self.claim_tx_hash
 
-        result_amount = self.result_amount
+        result_amount: None | str | Unset
+        if isinstance(self.result_amount, Unset):
+            result_amount = UNSET
+        else:
+            result_amount = self.result_amount
 
-        needs_action = self.needs_action
+        needs_action: bool | None | Unset
+        if isinstance(self.needs_action, Unset):
+            needs_action = UNSET
+        else:
+            needs_action = self.needs_action
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -109,31 +161,123 @@ class RealFiOrder:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        tx_hash = d.pop("txHash", UNSET)
 
-        output_index = d.pop("outputIndex", UNSET)
+        def _parse_tx_hash(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        action = d.pop("action", UNSET)
+        tx_hash = _parse_tx_hash(d.pop("txHash", UNSET))
 
-        status = d.pop("status", UNSET)
+        def _parse_output_index(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
 
-        amount = d.pop("amount", UNSET)
+        output_index = _parse_output_index(d.pop("outputIndex", UNSET))
 
-        slot = d.pop("slot", UNSET)
+        def _parse_action(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        unlock_slot = d.pop("unlockSlot", UNSET)
+        action = _parse_action(d.pop("action", UNSET))
 
-        mature_slot = d.pop("matureSlot", UNSET)
+        def _parse_status(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        result_tx_hash = d.pop("resultTxHash", UNSET)
+        status = _parse_status(d.pop("status", UNSET))
 
-        result_output_index = d.pop("resultOutputIndex", UNSET)
+        def _parse_amount(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        claim_tx_hash = d.pop("claimTxHash", UNSET)
+        amount = _parse_amount(d.pop("amount", UNSET))
 
-        result_amount = d.pop("resultAmount", UNSET)
+        def _parse_slot(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        needs_action = d.pop("needsAction", UNSET)
+        slot = _parse_slot(d.pop("slot", UNSET))
+
+        def _parse_unlock_slot(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        unlock_slot = _parse_unlock_slot(d.pop("unlockSlot", UNSET))
+
+        def _parse_mature_slot(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        mature_slot = _parse_mature_slot(d.pop("matureSlot", UNSET))
+
+        def _parse_result_tx_hash(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        result_tx_hash = _parse_result_tx_hash(d.pop("resultTxHash", UNSET))
+
+        def _parse_result_output_index(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        result_output_index = _parse_result_output_index(d.pop("resultOutputIndex", UNSET))
+
+        def _parse_claim_tx_hash(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        claim_tx_hash = _parse_claim_tx_hash(d.pop("claimTxHash", UNSET))
+
+        def _parse_result_amount(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        result_amount = _parse_result_amount(d.pop("resultAmount", UNSET))
+
+        def _parse_needs_action(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        needs_action = _parse_needs_action(d.pop("needsAction", UNSET))
 
         real_fi_order = cls(
             tx_hash=tx_hash,

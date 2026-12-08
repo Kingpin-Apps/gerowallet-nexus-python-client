@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -15,38 +15,66 @@ T = TypeVar("T", bound="Tip")
 class Tip:
     """
     Attributes:
-        block_number (int | Unset):
-        block_hash (str | Unset):
-        timestamp (int | Unset):
-        age_ms (int | Unset):
-        finalized_block_number (int | Unset):
-        finalized_block_hash (str | Unset):
-        l_1_finalized_block_number (int | Unset):
+        block_number (int | None | Unset):
+        block_hash (None | str | Unset):
+        timestamp (int | None | Unset):
+        age_ms (int | None | Unset):
+        finalized_block_number (int | None | Unset):
+        finalized_block_hash (None | str | Unset):
+        l_1_finalized_block_number (int | None | Unset):
     """
 
-    block_number: int | Unset = UNSET
-    block_hash: str | Unset = UNSET
-    timestamp: int | Unset = UNSET
-    age_ms: int | Unset = UNSET
-    finalized_block_number: int | Unset = UNSET
-    finalized_block_hash: str | Unset = UNSET
-    l_1_finalized_block_number: int | Unset = UNSET
+    block_number: int | None | Unset = UNSET
+    block_hash: None | str | Unset = UNSET
+    timestamp: int | None | Unset = UNSET
+    age_ms: int | None | Unset = UNSET
+    finalized_block_number: int | None | Unset = UNSET
+    finalized_block_hash: None | str | Unset = UNSET
+    l_1_finalized_block_number: int | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        block_number = self.block_number
+        block_number: int | None | Unset
+        if isinstance(self.block_number, Unset):
+            block_number = UNSET
+        else:
+            block_number = self.block_number
 
-        block_hash = self.block_hash
+        block_hash: None | str | Unset
+        if isinstance(self.block_hash, Unset):
+            block_hash = UNSET
+        else:
+            block_hash = self.block_hash
 
-        timestamp = self.timestamp
+        timestamp: int | None | Unset
+        if isinstance(self.timestamp, Unset):
+            timestamp = UNSET
+        else:
+            timestamp = self.timestamp
 
-        age_ms = self.age_ms
+        age_ms: int | None | Unset
+        if isinstance(self.age_ms, Unset):
+            age_ms = UNSET
+        else:
+            age_ms = self.age_ms
 
-        finalized_block_number = self.finalized_block_number
+        finalized_block_number: int | None | Unset
+        if isinstance(self.finalized_block_number, Unset):
+            finalized_block_number = UNSET
+        else:
+            finalized_block_number = self.finalized_block_number
 
-        finalized_block_hash = self.finalized_block_hash
+        finalized_block_hash: None | str | Unset
+        if isinstance(self.finalized_block_hash, Unset):
+            finalized_block_hash = UNSET
+        else:
+            finalized_block_hash = self.finalized_block_hash
 
-        l_1_finalized_block_number = self.l_1_finalized_block_number
+        l_1_finalized_block_number: int | None | Unset
+        if isinstance(self.l_1_finalized_block_number, Unset):
+            l_1_finalized_block_number = UNSET
+        else:
+            l_1_finalized_block_number = self.l_1_finalized_block_number
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -71,19 +99,69 @@ class Tip:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        block_number = d.pop("blockNumber", UNSET)
 
-        block_hash = d.pop("blockHash", UNSET)
+        def _parse_block_number(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
 
-        timestamp = d.pop("timestamp", UNSET)
+        block_number = _parse_block_number(d.pop("blockNumber", UNSET))
 
-        age_ms = d.pop("ageMs", UNSET)
+        def _parse_block_hash(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        finalized_block_number = d.pop("finalizedBlockNumber", UNSET)
+        block_hash = _parse_block_hash(d.pop("blockHash", UNSET))
 
-        finalized_block_hash = d.pop("finalizedBlockHash", UNSET)
+        def _parse_timestamp(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
 
-        l_1_finalized_block_number = d.pop("l1FinalizedBlockNumber", UNSET)
+        timestamp = _parse_timestamp(d.pop("timestamp", UNSET))
+
+        def _parse_age_ms(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        age_ms = _parse_age_ms(d.pop("ageMs", UNSET))
+
+        def _parse_finalized_block_number(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        finalized_block_number = _parse_finalized_block_number(d.pop("finalizedBlockNumber", UNSET))
+
+        def _parse_finalized_block_hash(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        finalized_block_hash = _parse_finalized_block_hash(d.pop("finalizedBlockHash", UNSET))
+
+        def _parse_l_1_finalized_block_number(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        l_1_finalized_block_number = _parse_l_1_finalized_block_number(d.pop("l1FinalizedBlockNumber", UNSET))
 
         tip = cls(
             block_number=block_number,

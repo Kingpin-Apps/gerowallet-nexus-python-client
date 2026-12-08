@@ -7,22 +7,22 @@ from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 if TYPE_CHECKING:
-    from ..models.protocol_params_dto_cost_models_additional_property import (
-        ProtocolParamsDtoCostModelsAdditionalProperty,
+    from ..models.protocol_params_dto_cost_models_type_0_additional_property import (
+        ProtocolParamsDtoCostModelsType0AdditionalProperty,
     )
 
 
-T = TypeVar("T", bound="ProtocolParamsDtoCostModels")
+T = TypeVar("T", bound="ProtocolParamsDtoCostModelsType0")
 
 
 @_attrs_define
-class ProtocolParamsDtoCostModels:
+class ProtocolParamsDtoCostModelsType0:
     """Plutus cost models per language, keyed by position ("0", "1", ...) in ledger order. Prefer costModelsRaw, which
     carries the same values as ordered arrays and cannot be misread by a client that sorts the keys as text.
 
     """
 
-    additional_properties: dict[str, ProtocolParamsDtoCostModelsAdditionalProperty] = _attrs_field(
+    additional_properties: dict[str, ProtocolParamsDtoCostModelsType0AdditionalProperty] = _attrs_field(
         init=False, factory=dict
     )
 
@@ -36,30 +36,30 @@ class ProtocolParamsDtoCostModels:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.protocol_params_dto_cost_models_additional_property import (
-            ProtocolParamsDtoCostModelsAdditionalProperty,
+        from ..models.protocol_params_dto_cost_models_type_0_additional_property import (
+            ProtocolParamsDtoCostModelsType0AdditionalProperty,
         )
 
         d = dict(src_dict)
-        protocol_params_dto_cost_models = cls()
+        protocol_params_dto_cost_models_type_0 = cls()
 
         additional_properties = {}
         for prop_name, prop_dict in d.items():
-            additional_property = ProtocolParamsDtoCostModelsAdditionalProperty.from_dict(prop_dict)
+            additional_property = ProtocolParamsDtoCostModelsType0AdditionalProperty.from_dict(prop_dict)
 
             additional_properties[prop_name] = additional_property
 
-        protocol_params_dto_cost_models.additional_properties = additional_properties
-        return protocol_params_dto_cost_models
+        protocol_params_dto_cost_models_type_0.additional_properties = additional_properties
+        return protocol_params_dto_cost_models_type_0
 
     @property
     def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
-    def __getitem__(self, key: str) -> ProtocolParamsDtoCostModelsAdditionalProperty:
+    def __getitem__(self, key: str) -> ProtocolParamsDtoCostModelsType0AdditionalProperty:
         return self.additional_properties[key]
 
-    def __setitem__(self, key: str, value: ProtocolParamsDtoCostModelsAdditionalProperty) -> None:
+    def __setitem__(self, key: str, value: ProtocolParamsDtoCostModelsType0AdditionalProperty) -> None:
         self.additional_properties[key] = value
 
     def __delitem__(self, key: str) -> None:

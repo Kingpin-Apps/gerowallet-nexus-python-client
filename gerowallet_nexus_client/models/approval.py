@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -15,30 +15,50 @@ T = TypeVar("T", bound="Approval")
 class Approval:
     """
     Attributes:
-        log_index (int | Unset):
-        contract (str | Unset):
-        owner (str | Unset):
-        spender (str | Unset):
-        amount (str | Unset):
+        log_index (int | None | Unset):
+        contract (None | str | Unset):
+        owner (None | str | Unset):
+        spender (None | str | Unset):
+        amount (None | str | Unset):
     """
 
-    log_index: int | Unset = UNSET
-    contract: str | Unset = UNSET
-    owner: str | Unset = UNSET
-    spender: str | Unset = UNSET
-    amount: str | Unset = UNSET
+    log_index: int | None | Unset = UNSET
+    contract: None | str | Unset = UNSET
+    owner: None | str | Unset = UNSET
+    spender: None | str | Unset = UNSET
+    amount: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        log_index = self.log_index
+        log_index: int | None | Unset
+        if isinstance(self.log_index, Unset):
+            log_index = UNSET
+        else:
+            log_index = self.log_index
 
-        contract = self.contract
+        contract: None | str | Unset
+        if isinstance(self.contract, Unset):
+            contract = UNSET
+        else:
+            contract = self.contract
 
-        owner = self.owner
+        owner: None | str | Unset
+        if isinstance(self.owner, Unset):
+            owner = UNSET
+        else:
+            owner = self.owner
 
-        spender = self.spender
+        spender: None | str | Unset
+        if isinstance(self.spender, Unset):
+            spender = UNSET
+        else:
+            spender = self.spender
 
-        amount = self.amount
+        amount: None | str | Unset
+        if isinstance(self.amount, Unset):
+            amount = UNSET
+        else:
+            amount = self.amount
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -59,15 +79,51 @@ class Approval:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        log_index = d.pop("logIndex", UNSET)
 
-        contract = d.pop("contract", UNSET)
+        def _parse_log_index(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
 
-        owner = d.pop("owner", UNSET)
+        log_index = _parse_log_index(d.pop("logIndex", UNSET))
 
-        spender = d.pop("spender", UNSET)
+        def _parse_contract(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        amount = d.pop("amount", UNSET)
+        contract = _parse_contract(d.pop("contract", UNSET))
+
+        def _parse_owner(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        owner = _parse_owner(d.pop("owner", UNSET))
+
+        def _parse_spender(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        spender = _parse_spender(d.pop("spender", UNSET))
+
+        def _parse_amount(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        amount = _parse_amount(d.pop("amount", UNSET))
 
         approval = cls(
             log_index=log_index,

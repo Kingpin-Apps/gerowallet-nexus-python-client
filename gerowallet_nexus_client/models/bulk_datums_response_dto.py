@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -9,7 +9,7 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.bulk_datums_response_dto_data import BulkDatumsResponseDtoData
+    from ..models.bulk_datums_response_dto_data_type_0 import BulkDatumsResponseDtoDataType0
 
 
 T = TypeVar("T", bound="BulkDatumsResponseDto")
@@ -20,18 +20,24 @@ class BulkDatumsResponseDto:
     """Datum CBOR keyed by datum hash
 
     Attributes:
-        data (BulkDatumsResponseDtoData | Unset): Datum hash to hex-encoded CBOR. Every requested hash is present; a
-            hash with no datum on chain maps to null. Example:
+        data (BulkDatumsResponseDtoDataType0 | None | Unset): Datum hash to hex-encoded CBOR. Every requested hash is
+            present; a hash with no datum on chain maps to null. Example:
             {'5a595ce795815e81d22a1a522cf3987d546dc5bb016de61b002edd63a5413ec4': 'd8799f00ff'}.
     """
 
-    data: BulkDatumsResponseDtoData | Unset = UNSET
+    data: BulkDatumsResponseDtoDataType0 | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        data: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.data, Unset):
+        from ..models.bulk_datums_response_dto_data_type_0 import BulkDatumsResponseDtoDataType0
+
+        data: dict[str, Any] | None | Unset
+        if isinstance(self.data, Unset):
+            data = UNSET
+        elif isinstance(self.data, BulkDatumsResponseDtoDataType0):
             data = self.data.to_dict()
+        else:
+            data = self.data
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -43,15 +49,26 @@ class BulkDatumsResponseDto:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.bulk_datums_response_dto_data import BulkDatumsResponseDtoData
+        from ..models.bulk_datums_response_dto_data_type_0 import BulkDatumsResponseDtoDataType0
 
         d = dict(src_dict)
-        _data = d.pop("data", UNSET)
-        data: BulkDatumsResponseDtoData | Unset
-        if isinstance(_data, Unset):
-            data = UNSET
-        else:
-            data = BulkDatumsResponseDtoData.from_dict(_data)
+
+        def _parse_data(data: object) -> BulkDatumsResponseDtoDataType0 | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                data_type_0 = BulkDatumsResponseDtoDataType0.from_dict(data)
+
+                return data_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(BulkDatumsResponseDtoDataType0 | None | Unset, data)
+
+        data = _parse_data(d.pop("data", UNSET))
 
         bulk_datums_response_dto = cls(
             data=data,

@@ -1,7 +1,7 @@
 from enum import StrEnum
 
 
-class MarketDataOraclePriceReasonsItem(StrEnum):
+class MarketDataOraclePriceReasonsType0Item(StrEnum):
     BELOW_DOMINANT_TIER = "BELOW_DOMINANT_TIER"
     BELOW_TVL_FLOOR = "BELOW_TVL_FLOOR"
     CHECKPOINT_MISSING = "CHECKPOINT_MISSING"

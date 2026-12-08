@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -17,52 +17,88 @@ class MarketDataAggregatorRouteLeg:
     """One hop of a two-leg route. Present only inside AggregatorRoute.legs.
 
     Attributes:
-        pool_id (str | Unset):
+        pool_id (None | str | Unset):
         dex (MarketDataAggregatorRouteLegDex | Unset):
-        type_ (str | Unset):
-        token_in (str | Unset):
-        token_out (str | Unset):
-        amount_in (int | Unset):
-        expected_out (int | Unset):
-        price_impact (float | Unset):
-        lp_fee_percent (float | Unset):
-        pool_tvl_ada (float | Unset):
+        type_ (None | str | Unset):
+        token_in (None | str | Unset):
+        token_out (None | str | Unset):
+        amount_in (int | None | Unset):
+        expected_out (int | None | Unset):
+        price_impact (float | None | Unset):
+        lp_fee_percent (float | None | Unset):
+        pool_tvl_ada (float | None | Unset):
     """
 
-    pool_id: str | Unset = UNSET
+    pool_id: None | str | Unset = UNSET
     dex: MarketDataAggregatorRouteLegDex | Unset = UNSET
-    type_: str | Unset = UNSET
-    token_in: str | Unset = UNSET
-    token_out: str | Unset = UNSET
-    amount_in: int | Unset = UNSET
-    expected_out: int | Unset = UNSET
-    price_impact: float | Unset = UNSET
-    lp_fee_percent: float | Unset = UNSET
-    pool_tvl_ada: float | Unset = UNSET
+    type_: None | str | Unset = UNSET
+    token_in: None | str | Unset = UNSET
+    token_out: None | str | Unset = UNSET
+    amount_in: int | None | Unset = UNSET
+    expected_out: int | None | Unset = UNSET
+    price_impact: float | None | Unset = UNSET
+    lp_fee_percent: float | None | Unset = UNSET
+    pool_tvl_ada: float | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        pool_id = self.pool_id
+        pool_id: None | str | Unset
+        if isinstance(self.pool_id, Unset):
+            pool_id = UNSET
+        else:
+            pool_id = self.pool_id
 
         dex: str | Unset = UNSET
         if not isinstance(self.dex, Unset):
             dex = self.dex.value
 
-        type_ = self.type_
+        type_: None | str | Unset
+        if isinstance(self.type_, Unset):
+            type_ = UNSET
+        else:
+            type_ = self.type_
 
-        token_in = self.token_in
+        token_in: None | str | Unset
+        if isinstance(self.token_in, Unset):
+            token_in = UNSET
+        else:
+            token_in = self.token_in
 
-        token_out = self.token_out
+        token_out: None | str | Unset
+        if isinstance(self.token_out, Unset):
+            token_out = UNSET
+        else:
+            token_out = self.token_out
 
-        amount_in = self.amount_in
+        amount_in: int | None | Unset
+        if isinstance(self.amount_in, Unset):
+            amount_in = UNSET
+        else:
+            amount_in = self.amount_in
 
-        expected_out = self.expected_out
+        expected_out: int | None | Unset
+        if isinstance(self.expected_out, Unset):
+            expected_out = UNSET
+        else:
+            expected_out = self.expected_out
 
-        price_impact = self.price_impact
+        price_impact: float | None | Unset
+        if isinstance(self.price_impact, Unset):
+            price_impact = UNSET
+        else:
+            price_impact = self.price_impact
 
-        lp_fee_percent = self.lp_fee_percent
+        lp_fee_percent: float | None | Unset
+        if isinstance(self.lp_fee_percent, Unset):
+            lp_fee_percent = UNSET
+        else:
+            lp_fee_percent = self.lp_fee_percent
 
-        pool_tvl_ada = self.pool_tvl_ada
+        pool_tvl_ada: float | None | Unset
+        if isinstance(self.pool_tvl_ada, Unset):
+            pool_tvl_ada = UNSET
+        else:
+            pool_tvl_ada = self.pool_tvl_ada
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -93,7 +129,15 @@ class MarketDataAggregatorRouteLeg:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        pool_id = d.pop("poolId", UNSET)
+
+        def _parse_pool_id(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        pool_id = _parse_pool_id(d.pop("poolId", UNSET))
 
         _dex = d.pop("dex", UNSET)
         dex: MarketDataAggregatorRouteLegDex | Unset
@@ -102,21 +146,77 @@ class MarketDataAggregatorRouteLeg:
         else:
             dex = MarketDataAggregatorRouteLegDex(_dex)
 
-        type_ = d.pop("type", UNSET)
+        def _parse_type_(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        token_in = d.pop("tokenIn", UNSET)
+        type_ = _parse_type_(d.pop("type", UNSET))
 
-        token_out = d.pop("tokenOut", UNSET)
+        def _parse_token_in(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        amount_in = d.pop("amountIn", UNSET)
+        token_in = _parse_token_in(d.pop("tokenIn", UNSET))
 
-        expected_out = d.pop("expectedOut", UNSET)
+        def _parse_token_out(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        price_impact = d.pop("priceImpact", UNSET)
+        token_out = _parse_token_out(d.pop("tokenOut", UNSET))
 
-        lp_fee_percent = d.pop("lpFeePercent", UNSET)
+        def _parse_amount_in(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
 
-        pool_tvl_ada = d.pop("poolTvlAda", UNSET)
+        amount_in = _parse_amount_in(d.pop("amountIn", UNSET))
+
+        def _parse_expected_out(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        expected_out = _parse_expected_out(d.pop("expectedOut", UNSET))
+
+        def _parse_price_impact(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
+
+        price_impact = _parse_price_impact(d.pop("priceImpact", UNSET))
+
+        def _parse_lp_fee_percent(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
+
+        lp_fee_percent = _parse_lp_fee_percent(d.pop("lpFeePercent", UNSET))
+
+        def _parse_pool_tvl_ada(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
+
+        pool_tvl_ada = _parse_pool_tvl_ada(d.pop("poolTvlAda", UNSET))
 
         market_data_aggregator_route_leg = cls(
             pool_id=pool_id,

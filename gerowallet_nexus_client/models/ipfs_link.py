@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -15,26 +15,42 @@ T = TypeVar("T", bound="IpfsLink")
 class IpfsLink:
     """
     Attributes:
-        name (str | Unset):
-        cid (str | Unset):
-        size (int | Unset):
-        type_ (str | Unset):
+        name (None | str | Unset):
+        cid (None | str | Unset):
+        size (int | None | Unset):
+        type_ (None | str | Unset):
     """
 
-    name: str | Unset = UNSET
-    cid: str | Unset = UNSET
-    size: int | Unset = UNSET
-    type_: str | Unset = UNSET
+    name: None | str | Unset = UNSET
+    cid: None | str | Unset = UNSET
+    size: int | None | Unset = UNSET
+    type_: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        name = self.name
+        name: None | str | Unset
+        if isinstance(self.name, Unset):
+            name = UNSET
+        else:
+            name = self.name
 
-        cid = self.cid
+        cid: None | str | Unset
+        if isinstance(self.cid, Unset):
+            cid = UNSET
+        else:
+            cid = self.cid
 
-        size = self.size
+        size: int | None | Unset
+        if isinstance(self.size, Unset):
+            size = UNSET
+        else:
+            size = self.size
 
-        type_ = self.type_
+        type_: None | str | Unset
+        if isinstance(self.type_, Unset):
+            type_ = UNSET
+        else:
+            type_ = self.type_
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -53,13 +69,42 @@ class IpfsLink:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        name = d.pop("name", UNSET)
 
-        cid = d.pop("cid", UNSET)
+        def _parse_name(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        size = d.pop("size", UNSET)
+        name = _parse_name(d.pop("name", UNSET))
 
-        type_ = d.pop("type", UNSET)
+        def _parse_cid(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        cid = _parse_cid(d.pop("cid", UNSET))
+
+        def _parse_size(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        size = _parse_size(d.pop("size", UNSET))
+
+        def _parse_type_(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        type_ = _parse_type_(d.pop("type", UNSET))
 
         ipfs_link = cls(
             name=name,

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -19,41 +19,68 @@ T = TypeVar("T", bound="MarketDataFlowReport")
 class MarketDataFlowReport:
     """
     Attributes:
-        window (str | Unset):
-        from_ (int | Unset):
-        to (int | Unset):
-        sort (str | Unset):
-        total (MarketDataAssetFlow | Unset):
-        tokens (list[MarketDataAssetFlow] | Unset):
+        window (None | str | Unset):
+        from_ (int | None | Unset):
+        to (int | None | Unset):
+        sort (None | str | Unset):
+        total (MarketDataAssetFlow | None | Unset):
+        tokens (list[MarketDataAssetFlow] | None | Unset):
     """
 
-    window: str | Unset = UNSET
-    from_: int | Unset = UNSET
-    to: int | Unset = UNSET
-    sort: str | Unset = UNSET
-    total: MarketDataAssetFlow | Unset = UNSET
-    tokens: list[MarketDataAssetFlow] | Unset = UNSET
+    window: None | str | Unset = UNSET
+    from_: int | None | Unset = UNSET
+    to: int | None | Unset = UNSET
+    sort: None | str | Unset = UNSET
+    total: MarketDataAssetFlow | None | Unset = UNSET
+    tokens: list[MarketDataAssetFlow] | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        window = self.window
+        from ..models.market_data_asset_flow import MarketDataAssetFlow
 
-        from_ = self.from_
+        window: None | str | Unset
+        if isinstance(self.window, Unset):
+            window = UNSET
+        else:
+            window = self.window
 
-        to = self.to
+        from_: int | None | Unset
+        if isinstance(self.from_, Unset):
+            from_ = UNSET
+        else:
+            from_ = self.from_
 
-        sort = self.sort
+        to: int | None | Unset
+        if isinstance(self.to, Unset):
+            to = UNSET
+        else:
+            to = self.to
 
-        total: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.total, Unset):
+        sort: None | str | Unset
+        if isinstance(self.sort, Unset):
+            sort = UNSET
+        else:
+            sort = self.sort
+
+        total: dict[str, Any] | None | Unset
+        if isinstance(self.total, Unset):
+            total = UNSET
+        elif isinstance(self.total, MarketDataAssetFlow):
             total = self.total.to_dict()
+        else:
+            total = self.total
 
-        tokens: list[dict[str, Any]] | Unset = UNSET
-        if not isinstance(self.tokens, Unset):
+        tokens: list[dict[str, Any]] | None | Unset
+        if isinstance(self.tokens, Unset):
+            tokens = UNSET
+        elif isinstance(self.tokens, list):
             tokens = []
-            for tokens_item_data in self.tokens:
-                tokens_item = tokens_item_data.to_dict()
-                tokens.append(tokens_item)
+            for tokens_type_0_item_data in self.tokens:
+                tokens_type_0_item = tokens_type_0_item_data.to_dict()
+                tokens.append(tokens_type_0_item)
+
+        else:
+            tokens = self.tokens
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -78,29 +105,81 @@ class MarketDataFlowReport:
         from ..models.market_data_asset_flow import MarketDataAssetFlow
 
         d = dict(src_dict)
-        window = d.pop("window", UNSET)
 
-        from_ = d.pop("from", UNSET)
+        def _parse_window(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        to = d.pop("to", UNSET)
+        window = _parse_window(d.pop("window", UNSET))
 
-        sort = d.pop("sort", UNSET)
+        def _parse_from_(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
 
-        _total = d.pop("total", UNSET)
-        total: MarketDataAssetFlow | Unset
-        if isinstance(_total, Unset):
-            total = UNSET
-        else:
-            total = MarketDataAssetFlow.from_dict(_total)
+        from_ = _parse_from_(d.pop("from", UNSET))
 
-        _tokens = d.pop("tokens", UNSET)
-        tokens: list[MarketDataAssetFlow] | Unset = UNSET
-        if _tokens is not UNSET:
-            tokens = []
-            for tokens_item_data in _tokens:
-                tokens_item = MarketDataAssetFlow.from_dict(tokens_item_data)
+        def _parse_to(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
 
-                tokens.append(tokens_item)
+        to = _parse_to(d.pop("to", UNSET))
+
+        def _parse_sort(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        sort = _parse_sort(d.pop("sort", UNSET))
+
+        def _parse_total(data: object) -> MarketDataAssetFlow | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                total_type_0 = MarketDataAssetFlow.from_dict(data)
+
+                return total_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(MarketDataAssetFlow | None | Unset, data)
+
+        total = _parse_total(d.pop("total", UNSET))
+
+        def _parse_tokens(data: object) -> list[MarketDataAssetFlow] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                tokens_type_0 = []
+                _tokens_type_0 = data
+                for tokens_type_0_item_data in _tokens_type_0:
+                    tokens_type_0_item = MarketDataAssetFlow.from_dict(tokens_type_0_item_data)
+
+                    tokens_type_0.append(tokens_type_0_item)
+
+                return tokens_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[MarketDataAssetFlow] | None | Unset, data)
+
+        tokens = _parse_tokens(d.pop("tokens", UNSET))
 
         market_data_flow_report = cls(
             window=window,

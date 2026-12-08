@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -21,116 +21,214 @@ T = TypeVar("T", bound="MarketDataLiquidityPool")
 class MarketDataLiquidityPool:
     """
     Attributes:
-        pool_id (str | Unset):
+        pool_id (None | str | Unset):
         dex (MarketDataLiquidityPoolDex | Unset):
-        token_a_policy_id (str | Unset):
-        token_a_asset_name (str | Unset):
-        token_a_reserve (int | Unset):
-        token_b_policy_id (str | Unset):
-        token_b_asset_name (str | Unset):
-        token_b_reserve (int | Unset):
-        lp_policy_id (str | Unset):
-        lp_asset_name (str | Unset):
-        lp_total_supply (int | Unset):
-        price (float | Unset):
-        tvl_ada (float | Unset):
-        fee_percent (float | Unset):
-        fee_a_percent (float | Unset):
-        fee_b_percent (float | Unset):
-        sundae_swap_v4_state (MarketDataSundaeSwapV4PoolState | Unset):
-        tx_hash (str | Unset):
-        output_index (int | Unset):
-        address (str | Unset):
-        slot (int | Unset):
-        block_number (int | Unset):
-        block_time (int | Unset):
-        updated_at (datetime.datetime | Unset):
-        display_price (float | Unset):
+        token_a_policy_id (None | str | Unset):
+        token_a_asset_name (None | str | Unset):
+        token_a_reserve (int | None | Unset):
+        token_b_policy_id (None | str | Unset):
+        token_b_asset_name (None | str | Unset):
+        token_b_reserve (int | None | Unset):
+        lp_policy_id (None | str | Unset):
+        lp_asset_name (None | str | Unset):
+        lp_total_supply (int | None | Unset):
+        price (float | None | Unset):
+        tvl_ada (float | None | Unset):
+        fee_percent (float | None | Unset):
+        fee_a_percent (float | None | Unset):
+        fee_b_percent (float | None | Unset):
+        sundae_swap_v4_state (MarketDataSundaeSwapV4PoolState | None | Unset):
+        tx_hash (None | str | Unset):
+        output_index (int | None | Unset):
+        address (None | str | Unset):
+        slot (int | None | Unset):
+        block_number (int | None | Unset):
+        block_time (int | None | Unset):
+        updated_at (datetime.datetime | None | Unset):
+        display_price (float | None | Unset):
     """
 
-    pool_id: str | Unset = UNSET
+    pool_id: None | str | Unset = UNSET
     dex: MarketDataLiquidityPoolDex | Unset = UNSET
-    token_a_policy_id: str | Unset = UNSET
-    token_a_asset_name: str | Unset = UNSET
-    token_a_reserve: int | Unset = UNSET
-    token_b_policy_id: str | Unset = UNSET
-    token_b_asset_name: str | Unset = UNSET
-    token_b_reserve: int | Unset = UNSET
-    lp_policy_id: str | Unset = UNSET
-    lp_asset_name: str | Unset = UNSET
-    lp_total_supply: int | Unset = UNSET
-    price: float | Unset = UNSET
-    tvl_ada: float | Unset = UNSET
-    fee_percent: float | Unset = UNSET
-    fee_a_percent: float | Unset = UNSET
-    fee_b_percent: float | Unset = UNSET
-    sundae_swap_v4_state: MarketDataSundaeSwapV4PoolState | Unset = UNSET
-    tx_hash: str | Unset = UNSET
-    output_index: int | Unset = UNSET
-    address: str | Unset = UNSET
-    slot: int | Unset = UNSET
-    block_number: int | Unset = UNSET
-    block_time: int | Unset = UNSET
-    updated_at: datetime.datetime | Unset = UNSET
-    display_price: float | Unset = UNSET
+    token_a_policy_id: None | str | Unset = UNSET
+    token_a_asset_name: None | str | Unset = UNSET
+    token_a_reserve: int | None | Unset = UNSET
+    token_b_policy_id: None | str | Unset = UNSET
+    token_b_asset_name: None | str | Unset = UNSET
+    token_b_reserve: int | None | Unset = UNSET
+    lp_policy_id: None | str | Unset = UNSET
+    lp_asset_name: None | str | Unset = UNSET
+    lp_total_supply: int | None | Unset = UNSET
+    price: float | None | Unset = UNSET
+    tvl_ada: float | None | Unset = UNSET
+    fee_percent: float | None | Unset = UNSET
+    fee_a_percent: float | None | Unset = UNSET
+    fee_b_percent: float | None | Unset = UNSET
+    sundae_swap_v4_state: MarketDataSundaeSwapV4PoolState | None | Unset = UNSET
+    tx_hash: None | str | Unset = UNSET
+    output_index: int | None | Unset = UNSET
+    address: None | str | Unset = UNSET
+    slot: int | None | Unset = UNSET
+    block_number: int | None | Unset = UNSET
+    block_time: int | None | Unset = UNSET
+    updated_at: datetime.datetime | None | Unset = UNSET
+    display_price: float | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        pool_id = self.pool_id
+        from ..models.market_data_sundae_swap_v4_pool_state import MarketDataSundaeSwapV4PoolState
+
+        pool_id: None | str | Unset
+        if isinstance(self.pool_id, Unset):
+            pool_id = UNSET
+        else:
+            pool_id = self.pool_id
 
         dex: str | Unset = UNSET
         if not isinstance(self.dex, Unset):
             dex = self.dex.value
 
-        token_a_policy_id = self.token_a_policy_id
+        token_a_policy_id: None | str | Unset
+        if isinstance(self.token_a_policy_id, Unset):
+            token_a_policy_id = UNSET
+        else:
+            token_a_policy_id = self.token_a_policy_id
 
-        token_a_asset_name = self.token_a_asset_name
+        token_a_asset_name: None | str | Unset
+        if isinstance(self.token_a_asset_name, Unset):
+            token_a_asset_name = UNSET
+        else:
+            token_a_asset_name = self.token_a_asset_name
 
-        token_a_reserve = self.token_a_reserve
+        token_a_reserve: int | None | Unset
+        if isinstance(self.token_a_reserve, Unset):
+            token_a_reserve = UNSET
+        else:
+            token_a_reserve = self.token_a_reserve
 
-        token_b_policy_id = self.token_b_policy_id
+        token_b_policy_id: None | str | Unset
+        if isinstance(self.token_b_policy_id, Unset):
+            token_b_policy_id = UNSET
+        else:
+            token_b_policy_id = self.token_b_policy_id
 
-        token_b_asset_name = self.token_b_asset_name
+        token_b_asset_name: None | str | Unset
+        if isinstance(self.token_b_asset_name, Unset):
+            token_b_asset_name = UNSET
+        else:
+            token_b_asset_name = self.token_b_asset_name
 
-        token_b_reserve = self.token_b_reserve
+        token_b_reserve: int | None | Unset
+        if isinstance(self.token_b_reserve, Unset):
+            token_b_reserve = UNSET
+        else:
+            token_b_reserve = self.token_b_reserve
 
-        lp_policy_id = self.lp_policy_id
+        lp_policy_id: None | str | Unset
+        if isinstance(self.lp_policy_id, Unset):
+            lp_policy_id = UNSET
+        else:
+            lp_policy_id = self.lp_policy_id
 
-        lp_asset_name = self.lp_asset_name
+        lp_asset_name: None | str | Unset
+        if isinstance(self.lp_asset_name, Unset):
+            lp_asset_name = UNSET
+        else:
+            lp_asset_name = self.lp_asset_name
 
-        lp_total_supply = self.lp_total_supply
+        lp_total_supply: int | None | Unset
+        if isinstance(self.lp_total_supply, Unset):
+            lp_total_supply = UNSET
+        else:
+            lp_total_supply = self.lp_total_supply
 
-        price = self.price
+        price: float | None | Unset
+        if isinstance(self.price, Unset):
+            price = UNSET
+        else:
+            price = self.price
 
-        tvl_ada = self.tvl_ada
+        tvl_ada: float | None | Unset
+        if isinstance(self.tvl_ada, Unset):
+            tvl_ada = UNSET
+        else:
+            tvl_ada = self.tvl_ada
 
-        fee_percent = self.fee_percent
+        fee_percent: float | None | Unset
+        if isinstance(self.fee_percent, Unset):
+            fee_percent = UNSET
+        else:
+            fee_percent = self.fee_percent
 
-        fee_a_percent = self.fee_a_percent
+        fee_a_percent: float | None | Unset
+        if isinstance(self.fee_a_percent, Unset):
+            fee_a_percent = UNSET
+        else:
+            fee_a_percent = self.fee_a_percent
 
-        fee_b_percent = self.fee_b_percent
+        fee_b_percent: float | None | Unset
+        if isinstance(self.fee_b_percent, Unset):
+            fee_b_percent = UNSET
+        else:
+            fee_b_percent = self.fee_b_percent
 
-        sundae_swap_v4_state: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.sundae_swap_v4_state, Unset):
+        sundae_swap_v4_state: dict[str, Any] | None | Unset
+        if isinstance(self.sundae_swap_v4_state, Unset):
+            sundae_swap_v4_state = UNSET
+        elif isinstance(self.sundae_swap_v4_state, MarketDataSundaeSwapV4PoolState):
             sundae_swap_v4_state = self.sundae_swap_v4_state.to_dict()
+        else:
+            sundae_swap_v4_state = self.sundae_swap_v4_state
 
-        tx_hash = self.tx_hash
+        tx_hash: None | str | Unset
+        if isinstance(self.tx_hash, Unset):
+            tx_hash = UNSET
+        else:
+            tx_hash = self.tx_hash
 
-        output_index = self.output_index
+        output_index: int | None | Unset
+        if isinstance(self.output_index, Unset):
+            output_index = UNSET
+        else:
+            output_index = self.output_index
 
-        address = self.address
+        address: None | str | Unset
+        if isinstance(self.address, Unset):
+            address = UNSET
+        else:
+            address = self.address
 
-        slot = self.slot
+        slot: int | None | Unset
+        if isinstance(self.slot, Unset):
+            slot = UNSET
+        else:
+            slot = self.slot
 
-        block_number = self.block_number
+        block_number: int | None | Unset
+        if isinstance(self.block_number, Unset):
+            block_number = UNSET
+        else:
+            block_number = self.block_number
 
-        block_time = self.block_time
+        block_time: int | None | Unset
+        if isinstance(self.block_time, Unset):
+            block_time = UNSET
+        else:
+            block_time = self.block_time
 
-        updated_at: str | Unset = UNSET
-        if not isinstance(self.updated_at, Unset):
+        updated_at: None | str | Unset
+        if isinstance(self.updated_at, Unset):
+            updated_at = UNSET
+        elif isinstance(self.updated_at, datetime.datetime):
             updated_at = self.updated_at.isoformat()
+        else:
+            updated_at = self.updated_at
 
-        display_price = self.display_price
+        display_price: float | None | Unset
+        if isinstance(self.display_price, Unset):
+            display_price = UNSET
+        else:
+            display_price = self.display_price
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -193,7 +291,15 @@ class MarketDataLiquidityPool:
         from ..models.market_data_sundae_swap_v4_pool_state import MarketDataSundaeSwapV4PoolState
 
         d = dict(src_dict)
-        pool_id = d.pop("poolId", UNSET)
+
+        def _parse_pool_id(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        pool_id = _parse_pool_id(d.pop("poolId", UNSET))
 
         _dex = d.pop("dex", UNSET)
         dex: MarketDataLiquidityPoolDex | Unset
@@ -202,61 +308,228 @@ class MarketDataLiquidityPool:
         else:
             dex = MarketDataLiquidityPoolDex(_dex)
 
-        token_a_policy_id = d.pop("tokenAPolicyId", UNSET)
+        def _parse_token_a_policy_id(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        token_a_asset_name = d.pop("tokenAAssetName", UNSET)
+        token_a_policy_id = _parse_token_a_policy_id(d.pop("tokenAPolicyId", UNSET))
 
-        token_a_reserve = d.pop("tokenAReserve", UNSET)
+        def _parse_token_a_asset_name(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        token_b_policy_id = d.pop("tokenBPolicyId", UNSET)
+        token_a_asset_name = _parse_token_a_asset_name(d.pop("tokenAAssetName", UNSET))
 
-        token_b_asset_name = d.pop("tokenBAssetName", UNSET)
+        def _parse_token_a_reserve(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
 
-        token_b_reserve = d.pop("tokenBReserve", UNSET)
+        token_a_reserve = _parse_token_a_reserve(d.pop("tokenAReserve", UNSET))
 
-        lp_policy_id = d.pop("lpPolicyId", UNSET)
+        def _parse_token_b_policy_id(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        lp_asset_name = d.pop("lpAssetName", UNSET)
+        token_b_policy_id = _parse_token_b_policy_id(d.pop("tokenBPolicyId", UNSET))
 
-        lp_total_supply = d.pop("lpTotalSupply", UNSET)
+        def _parse_token_b_asset_name(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        price = d.pop("price", UNSET)
+        token_b_asset_name = _parse_token_b_asset_name(d.pop("tokenBAssetName", UNSET))
 
-        tvl_ada = d.pop("tvlAda", UNSET)
+        def _parse_token_b_reserve(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
 
-        fee_percent = d.pop("feePercent", UNSET)
+        token_b_reserve = _parse_token_b_reserve(d.pop("tokenBReserve", UNSET))
 
-        fee_a_percent = d.pop("feeAPercent", UNSET)
+        def _parse_lp_policy_id(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        fee_b_percent = d.pop("feeBPercent", UNSET)
+        lp_policy_id = _parse_lp_policy_id(d.pop("lpPolicyId", UNSET))
 
-        _sundae_swap_v4_state = d.pop("sundaeSwapV4State", UNSET)
-        sundae_swap_v4_state: MarketDataSundaeSwapV4PoolState | Unset
-        if isinstance(_sundae_swap_v4_state, Unset):
-            sundae_swap_v4_state = UNSET
-        else:
-            sundae_swap_v4_state = MarketDataSundaeSwapV4PoolState.from_dict(_sundae_swap_v4_state)
+        def _parse_lp_asset_name(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        tx_hash = d.pop("txHash", UNSET)
+        lp_asset_name = _parse_lp_asset_name(d.pop("lpAssetName", UNSET))
 
-        output_index = d.pop("outputIndex", UNSET)
+        def _parse_lp_total_supply(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
 
-        address = d.pop("address", UNSET)
+        lp_total_supply = _parse_lp_total_supply(d.pop("lpTotalSupply", UNSET))
 
-        slot = d.pop("slot", UNSET)
+        def _parse_price(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
 
-        block_number = d.pop("blockNumber", UNSET)
+        price = _parse_price(d.pop("price", UNSET))
 
-        block_time = d.pop("blockTime", UNSET)
+        def _parse_tvl_ada(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
 
-        _updated_at = d.pop("updatedAt", UNSET)
-        updated_at: datetime.datetime | Unset
-        if isinstance(_updated_at, Unset):
-            updated_at = UNSET
-        else:
-            updated_at = datetime.datetime.fromisoformat(_updated_at)
+        tvl_ada = _parse_tvl_ada(d.pop("tvlAda", UNSET))
 
-        display_price = d.pop("displayPrice", UNSET)
+        def _parse_fee_percent(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
+
+        fee_percent = _parse_fee_percent(d.pop("feePercent", UNSET))
+
+        def _parse_fee_a_percent(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
+
+        fee_a_percent = _parse_fee_a_percent(d.pop("feeAPercent", UNSET))
+
+        def _parse_fee_b_percent(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
+
+        fee_b_percent = _parse_fee_b_percent(d.pop("feeBPercent", UNSET))
+
+        def _parse_sundae_swap_v4_state(data: object) -> MarketDataSundaeSwapV4PoolState | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                sundae_swap_v4_state_type_0 = MarketDataSundaeSwapV4PoolState.from_dict(data)
+
+                return sundae_swap_v4_state_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(MarketDataSundaeSwapV4PoolState | None | Unset, data)
+
+        sundae_swap_v4_state = _parse_sundae_swap_v4_state(d.pop("sundaeSwapV4State", UNSET))
+
+        def _parse_tx_hash(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        tx_hash = _parse_tx_hash(d.pop("txHash", UNSET))
+
+        def _parse_output_index(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        output_index = _parse_output_index(d.pop("outputIndex", UNSET))
+
+        def _parse_address(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        address = _parse_address(d.pop("address", UNSET))
+
+        def _parse_slot(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        slot = _parse_slot(d.pop("slot", UNSET))
+
+        def _parse_block_number(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        block_number = _parse_block_number(d.pop("blockNumber", UNSET))
+
+        def _parse_block_time(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        block_time = _parse_block_time(d.pop("blockTime", UNSET))
+
+        def _parse_updated_at(data: object) -> datetime.datetime | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                updated_at_type_0 = datetime.datetime.fromisoformat(data)
+
+                return updated_at_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(datetime.datetime | None | Unset, data)
+
+        updated_at = _parse_updated_at(d.pop("updatedAt", UNSET))
+
+        def _parse_display_price(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
+
+        display_price = _parse_display_price(d.pop("displayPrice", UNSET))
 
         market_data_liquidity_pool = cls(
             pool_id=pool_id,

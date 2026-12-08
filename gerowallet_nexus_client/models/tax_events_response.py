@@ -11,8 +11,8 @@ from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.tax_event_dto import TaxEventDto
-    from ..models.tax_events_response_coverage import TaxEventsResponseCoverage
-    from ..models.tax_events_response_window import TaxEventsResponseWindow
+    from ..models.tax_events_response_coverage_type_0 import TaxEventsResponseCoverageType0
+    from ..models.tax_events_response_window_type_0 import TaxEventsResponseWindowType0
 
 
 T = TypeVar("T", bound="TaxEventsResponse")
@@ -23,33 +23,41 @@ class TaxEventsResponse:
     """One page of tax events.
 
     Attributes:
-        events (list[TaxEventDto] | Unset): Events in chain order
+        events (list[TaxEventDto] | None | Unset): Events in chain order
         next_cursor (None | str | Unset): Pass as cursor to read the next page; null on the last page
-        currency (str | Unset): The currency of every valueFiat (ISO 4217) Example: EUR.
-        window (TaxEventsResponseWindow | Unset): {from, toExclusive, timezone}: the range this read covers; it can end
-            earlier than asked, where the chain is settled
-        coverage (TaxEventsResponseCoverage | Unset): {counts, excludes}: counts by coverage code over this page's
-            events, and what is never classified
-        classifier_version (int | Unset): The classification rules version Example: 4.
-        computed_at (datetime.datetime | Unset): When this page was built
+        currency (None | str | Unset): The currency of every valueFiat (ISO 4217) Example: EUR.
+        window (None | TaxEventsResponseWindowType0 | Unset): {from, toExclusive, timezone}: the range this read covers;
+            it can end earlier than asked, where the chain is settled
+        coverage (None | TaxEventsResponseCoverageType0 | Unset): {counts, excludes}: counts by coverage code over this
+            page's events, and what is never classified
+        classifier_version (int | None | Unset): The classification rules version Example: 4.
+        computed_at (datetime.datetime | None | Unset): When this page was built
     """
 
-    events: list[TaxEventDto] | Unset = UNSET
+    events: list[TaxEventDto] | None | Unset = UNSET
     next_cursor: None | str | Unset = UNSET
-    currency: str | Unset = UNSET
-    window: TaxEventsResponseWindow | Unset = UNSET
-    coverage: TaxEventsResponseCoverage | Unset = UNSET
-    classifier_version: int | Unset = UNSET
-    computed_at: datetime.datetime | Unset = UNSET
+    currency: None | str | Unset = UNSET
+    window: None | TaxEventsResponseWindowType0 | Unset = UNSET
+    coverage: None | TaxEventsResponseCoverageType0 | Unset = UNSET
+    classifier_version: int | None | Unset = UNSET
+    computed_at: datetime.datetime | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        events: list[dict[str, Any]] | Unset = UNSET
-        if not isinstance(self.events, Unset):
+        from ..models.tax_events_response_coverage_type_0 import TaxEventsResponseCoverageType0
+        from ..models.tax_events_response_window_type_0 import TaxEventsResponseWindowType0
+
+        events: list[dict[str, Any]] | None | Unset
+        if isinstance(self.events, Unset):
+            events = UNSET
+        elif isinstance(self.events, list):
             events = []
-            for events_item_data in self.events:
-                events_item = events_item_data.to_dict()
-                events.append(events_item)
+            for events_type_0_item_data in self.events:
+                events_type_0_item = events_type_0_item_data.to_dict()
+                events.append(events_type_0_item)
+
+        else:
+            events = self.events
 
         next_cursor: None | str | Unset
         if isinstance(self.next_cursor, Unset):
@@ -57,21 +65,41 @@ class TaxEventsResponse:
         else:
             next_cursor = self.next_cursor
 
-        currency = self.currency
+        currency: None | str | Unset
+        if isinstance(self.currency, Unset):
+            currency = UNSET
+        else:
+            currency = self.currency
 
-        window: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.window, Unset):
+        window: dict[str, Any] | None | Unset
+        if isinstance(self.window, Unset):
+            window = UNSET
+        elif isinstance(self.window, TaxEventsResponseWindowType0):
             window = self.window.to_dict()
+        else:
+            window = self.window
 
-        coverage: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.coverage, Unset):
+        coverage: dict[str, Any] | None | Unset
+        if isinstance(self.coverage, Unset):
+            coverage = UNSET
+        elif isinstance(self.coverage, TaxEventsResponseCoverageType0):
             coverage = self.coverage.to_dict()
+        else:
+            coverage = self.coverage
 
-        classifier_version = self.classifier_version
+        classifier_version: int | None | Unset
+        if isinstance(self.classifier_version, Unset):
+            classifier_version = UNSET
+        else:
+            classifier_version = self.classifier_version
 
-        computed_at: str | Unset = UNSET
-        if not isinstance(self.computed_at, Unset):
+        computed_at: None | str | Unset
+        if isinstance(self.computed_at, Unset):
+            computed_at = UNSET
+        elif isinstance(self.computed_at, datetime.datetime):
             computed_at = self.computed_at.isoformat()
+        else:
+            computed_at = self.computed_at
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -96,18 +124,32 @@ class TaxEventsResponse:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.tax_event_dto import TaxEventDto
-        from ..models.tax_events_response_coverage import TaxEventsResponseCoverage
-        from ..models.tax_events_response_window import TaxEventsResponseWindow
+        from ..models.tax_events_response_coverage_type_0 import TaxEventsResponseCoverageType0
+        from ..models.tax_events_response_window_type_0 import TaxEventsResponseWindowType0
 
         d = dict(src_dict)
-        _events = d.pop("events", UNSET)
-        events: list[TaxEventDto] | Unset = UNSET
-        if _events is not UNSET:
-            events = []
-            for events_item_data in _events:
-                events_item = TaxEventDto.from_dict(events_item_data)
 
-                events.append(events_item)
+        def _parse_events(data: object) -> list[TaxEventDto] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                events_type_0 = []
+                _events_type_0 = data
+                for events_type_0_item_data in _events_type_0:
+                    events_type_0_item = TaxEventDto.from_dict(events_type_0_item_data)
+
+                    events_type_0.append(events_type_0_item)
+
+                return events_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[TaxEventDto] | None | Unset, data)
+
+        events = _parse_events(d.pop("events", UNSET))
 
         def _parse_next_cursor(data: object) -> None | str | Unset:
             if data is None:
@@ -118,30 +160,74 @@ class TaxEventsResponse:
 
         next_cursor = _parse_next_cursor(d.pop("nextCursor", UNSET))
 
-        currency = d.pop("currency", UNSET)
+        def _parse_currency(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        _window = d.pop("window", UNSET)
-        window: TaxEventsResponseWindow | Unset
-        if isinstance(_window, Unset):
-            window = UNSET
-        else:
-            window = TaxEventsResponseWindow.from_dict(_window)
+        currency = _parse_currency(d.pop("currency", UNSET))
 
-        _coverage = d.pop("coverage", UNSET)
-        coverage: TaxEventsResponseCoverage | Unset
-        if isinstance(_coverage, Unset):
-            coverage = UNSET
-        else:
-            coverage = TaxEventsResponseCoverage.from_dict(_coverage)
+        def _parse_window(data: object) -> None | TaxEventsResponseWindowType0 | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                window_type_0 = TaxEventsResponseWindowType0.from_dict(data)
 
-        classifier_version = d.pop("classifierVersion", UNSET)
+                return window_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | TaxEventsResponseWindowType0 | Unset, data)
 
-        _computed_at = d.pop("computedAt", UNSET)
-        computed_at: datetime.datetime | Unset
-        if isinstance(_computed_at, Unset):
-            computed_at = UNSET
-        else:
-            computed_at = datetime.datetime.fromisoformat(_computed_at)
+        window = _parse_window(d.pop("window", UNSET))
+
+        def _parse_coverage(data: object) -> None | TaxEventsResponseCoverageType0 | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                coverage_type_0 = TaxEventsResponseCoverageType0.from_dict(data)
+
+                return coverage_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | TaxEventsResponseCoverageType0 | Unset, data)
+
+        coverage = _parse_coverage(d.pop("coverage", UNSET))
+
+        def _parse_classifier_version(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        classifier_version = _parse_classifier_version(d.pop("classifierVersion", UNSET))
+
+        def _parse_computed_at(data: object) -> datetime.datetime | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                computed_at_type_0 = datetime.datetime.fromisoformat(data)
+
+                return computed_at_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(datetime.datetime | None | Unset, data)
+
+        computed_at = _parse_computed_at(d.pop("computedAt", UNSET))
 
         tax_events_response = cls(
             events=events,

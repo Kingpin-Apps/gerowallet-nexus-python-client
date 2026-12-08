@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -15,34 +15,58 @@ T = TypeVar("T", bound="AssetMetadataDto")
 class AssetMetadataDto:
     """
     Attributes:
-        name (str | Unset):
-        description (str | Unset):
-        ticker (str | Unset):
-        url (str | Unset):
-        logo (str | Unset):
-        decimals (int | Unset):
+        name (None | str | Unset):
+        description (None | str | Unset):
+        ticker (None | str | Unset):
+        url (None | str | Unset):
+        logo (None | str | Unset):
+        decimals (int | None | Unset):
     """
 
-    name: str | Unset = UNSET
-    description: str | Unset = UNSET
-    ticker: str | Unset = UNSET
-    url: str | Unset = UNSET
-    logo: str | Unset = UNSET
-    decimals: int | Unset = UNSET
+    name: None | str | Unset = UNSET
+    description: None | str | Unset = UNSET
+    ticker: None | str | Unset = UNSET
+    url: None | str | Unset = UNSET
+    logo: None | str | Unset = UNSET
+    decimals: int | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        name = self.name
+        name: None | str | Unset
+        if isinstance(self.name, Unset):
+            name = UNSET
+        else:
+            name = self.name
 
-        description = self.description
+        description: None | str | Unset
+        if isinstance(self.description, Unset):
+            description = UNSET
+        else:
+            description = self.description
 
-        ticker = self.ticker
+        ticker: None | str | Unset
+        if isinstance(self.ticker, Unset):
+            ticker = UNSET
+        else:
+            ticker = self.ticker
 
-        url = self.url
+        url: None | str | Unset
+        if isinstance(self.url, Unset):
+            url = UNSET
+        else:
+            url = self.url
 
-        logo = self.logo
+        logo: None | str | Unset
+        if isinstance(self.logo, Unset):
+            logo = UNSET
+        else:
+            logo = self.logo
 
-        decimals = self.decimals
+        decimals: int | None | Unset
+        if isinstance(self.decimals, Unset):
+            decimals = UNSET
+        else:
+            decimals = self.decimals
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -65,17 +89,60 @@ class AssetMetadataDto:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        name = d.pop("name", UNSET)
 
-        description = d.pop("description", UNSET)
+        def _parse_name(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        ticker = d.pop("ticker", UNSET)
+        name = _parse_name(d.pop("name", UNSET))
 
-        url = d.pop("url", UNSET)
+        def _parse_description(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        logo = d.pop("logo", UNSET)
+        description = _parse_description(d.pop("description", UNSET))
 
-        decimals = d.pop("decimals", UNSET)
+        def _parse_ticker(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        ticker = _parse_ticker(d.pop("ticker", UNSET))
+
+        def _parse_url(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        url = _parse_url(d.pop("url", UNSET))
+
+        def _parse_logo(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        logo = _parse_logo(d.pop("logo", UNSET))
+
+        def _parse_decimals(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        decimals = _parse_decimals(d.pop("decimals", UNSET))
 
         asset_metadata_dto = cls(
             name=name,

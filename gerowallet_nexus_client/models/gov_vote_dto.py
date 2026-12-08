@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -15,54 +15,98 @@ T = TypeVar("T", bound="GovVoteDto")
 class GovVoteDto:
     """
     Attributes:
-        voter_role (str | Unset):
-        voter_hash (str | Unset):
-        drep_id (str | Unset):
-        vote (str | Unset):
-        tx_hash (str | Unset):
-        voted_at (int | Unset):
-        rationale_url (str | Unset):
-        rationale_hash (str | Unset):
-        has_script (bool | Unset):
-        voter_id (str | Unset):
-        committee_cold_hash (str | Unset):
+        voter_role (None | str | Unset):
+        voter_hash (None | str | Unset):
+        drep_id (None | str | Unset):
+        vote (None | str | Unset):
+        tx_hash (None | str | Unset):
+        voted_at (int | None | Unset):
+        rationale_url (None | str | Unset):
+        rationale_hash (None | str | Unset):
+        has_script (bool | None | Unset):
+        voter_id (None | str | Unset):
+        committee_cold_hash (None | str | Unset):
     """
 
-    voter_role: str | Unset = UNSET
-    voter_hash: str | Unset = UNSET
-    drep_id: str | Unset = UNSET
-    vote: str | Unset = UNSET
-    tx_hash: str | Unset = UNSET
-    voted_at: int | Unset = UNSET
-    rationale_url: str | Unset = UNSET
-    rationale_hash: str | Unset = UNSET
-    has_script: bool | Unset = UNSET
-    voter_id: str | Unset = UNSET
-    committee_cold_hash: str | Unset = UNSET
+    voter_role: None | str | Unset = UNSET
+    voter_hash: None | str | Unset = UNSET
+    drep_id: None | str | Unset = UNSET
+    vote: None | str | Unset = UNSET
+    tx_hash: None | str | Unset = UNSET
+    voted_at: int | None | Unset = UNSET
+    rationale_url: None | str | Unset = UNSET
+    rationale_hash: None | str | Unset = UNSET
+    has_script: bool | None | Unset = UNSET
+    voter_id: None | str | Unset = UNSET
+    committee_cold_hash: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        voter_role = self.voter_role
+        voter_role: None | str | Unset
+        if isinstance(self.voter_role, Unset):
+            voter_role = UNSET
+        else:
+            voter_role = self.voter_role
 
-        voter_hash = self.voter_hash
+        voter_hash: None | str | Unset
+        if isinstance(self.voter_hash, Unset):
+            voter_hash = UNSET
+        else:
+            voter_hash = self.voter_hash
 
-        drep_id = self.drep_id
+        drep_id: None | str | Unset
+        if isinstance(self.drep_id, Unset):
+            drep_id = UNSET
+        else:
+            drep_id = self.drep_id
 
-        vote = self.vote
+        vote: None | str | Unset
+        if isinstance(self.vote, Unset):
+            vote = UNSET
+        else:
+            vote = self.vote
 
-        tx_hash = self.tx_hash
+        tx_hash: None | str | Unset
+        if isinstance(self.tx_hash, Unset):
+            tx_hash = UNSET
+        else:
+            tx_hash = self.tx_hash
 
-        voted_at = self.voted_at
+        voted_at: int | None | Unset
+        if isinstance(self.voted_at, Unset):
+            voted_at = UNSET
+        else:
+            voted_at = self.voted_at
 
-        rationale_url = self.rationale_url
+        rationale_url: None | str | Unset
+        if isinstance(self.rationale_url, Unset):
+            rationale_url = UNSET
+        else:
+            rationale_url = self.rationale_url
 
-        rationale_hash = self.rationale_hash
+        rationale_hash: None | str | Unset
+        if isinstance(self.rationale_hash, Unset):
+            rationale_hash = UNSET
+        else:
+            rationale_hash = self.rationale_hash
 
-        has_script = self.has_script
+        has_script: bool | None | Unset
+        if isinstance(self.has_script, Unset):
+            has_script = UNSET
+        else:
+            has_script = self.has_script
 
-        voter_id = self.voter_id
+        voter_id: None | str | Unset
+        if isinstance(self.voter_id, Unset):
+            voter_id = UNSET
+        else:
+            voter_id = self.voter_id
 
-        committee_cold_hash = self.committee_cold_hash
+        committee_cold_hash: None | str | Unset
+        if isinstance(self.committee_cold_hash, Unset):
+            committee_cold_hash = UNSET
+        else:
+            committee_cold_hash = self.committee_cold_hash
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -95,27 +139,105 @@ class GovVoteDto:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        voter_role = d.pop("voterRole", UNSET)
 
-        voter_hash = d.pop("voterHash", UNSET)
+        def _parse_voter_role(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        drep_id = d.pop("drepId", UNSET)
+        voter_role = _parse_voter_role(d.pop("voterRole", UNSET))
 
-        vote = d.pop("vote", UNSET)
+        def _parse_voter_hash(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        tx_hash = d.pop("txHash", UNSET)
+        voter_hash = _parse_voter_hash(d.pop("voterHash", UNSET))
 
-        voted_at = d.pop("votedAt", UNSET)
+        def _parse_drep_id(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        rationale_url = d.pop("rationaleUrl", UNSET)
+        drep_id = _parse_drep_id(d.pop("drepId", UNSET))
 
-        rationale_hash = d.pop("rationaleHash", UNSET)
+        def _parse_vote(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        has_script = d.pop("hasScript", UNSET)
+        vote = _parse_vote(d.pop("vote", UNSET))
 
-        voter_id = d.pop("voterId", UNSET)
+        def _parse_tx_hash(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        committee_cold_hash = d.pop("committeeColdHash", UNSET)
+        tx_hash = _parse_tx_hash(d.pop("txHash", UNSET))
+
+        def _parse_voted_at(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        voted_at = _parse_voted_at(d.pop("votedAt", UNSET))
+
+        def _parse_rationale_url(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        rationale_url = _parse_rationale_url(d.pop("rationaleUrl", UNSET))
+
+        def _parse_rationale_hash(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        rationale_hash = _parse_rationale_hash(d.pop("rationaleHash", UNSET))
+
+        def _parse_has_script(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        has_script = _parse_has_script(d.pop("hasScript", UNSET))
+
+        def _parse_voter_id(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        voter_id = _parse_voter_id(d.pop("voterId", UNSET))
+
+        def _parse_committee_cold_hash(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        committee_cold_hash = _parse_committee_cold_hash(d.pop("committeeColdHash", UNSET))
 
         gov_vote_dto = cls(
             voter_role=voter_role,

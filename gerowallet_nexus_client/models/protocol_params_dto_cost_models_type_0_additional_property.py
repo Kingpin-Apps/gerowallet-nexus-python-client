@@ -6,11 +6,11 @@ from typing import Any, TypeVar
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-T = TypeVar("T", bound="ProtocolParamsDtoCostModelsAdditionalProperty")
+T = TypeVar("T", bound="ProtocolParamsDtoCostModelsType0AdditionalProperty")
 
 
 @_attrs_define
-class ProtocolParamsDtoCostModelsAdditionalProperty:
+class ProtocolParamsDtoCostModelsType0AdditionalProperty:
     additional_properties: dict[str, int] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -23,10 +23,10 @@ class ProtocolParamsDtoCostModelsAdditionalProperty:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        protocol_params_dto_cost_models_additional_property = cls()
+        protocol_params_dto_cost_models_type_0_additional_property = cls()
 
-        protocol_params_dto_cost_models_additional_property.additional_properties = d
-        return protocol_params_dto_cost_models_additional_property
+        protocol_params_dto_cost_models_type_0_additional_property.additional_properties = d
+        return protocol_params_dto_cost_models_type_0_additional_property
 
     @property
     def additional_keys(self) -> list[str]:

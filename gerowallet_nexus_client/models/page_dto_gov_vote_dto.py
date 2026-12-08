@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -19,31 +19,48 @@ T = TypeVar("T", bound="PageDtoGovVoteDto")
 class PageDtoGovVoteDto:
     """
     Attributes:
-        items (list[GovVoteDto] | Unset):
-        page (int | Unset):
-        page_size (int | Unset):
-        total (int | Unset):
+        items (list[GovVoteDto] | None | Unset):
+        page (int | None | Unset):
+        page_size (int | None | Unset):
+        total (int | None | Unset):
     """
 
-    items: list[GovVoteDto] | Unset = UNSET
-    page: int | Unset = UNSET
-    page_size: int | Unset = UNSET
-    total: int | Unset = UNSET
+    items: list[GovVoteDto] | None | Unset = UNSET
+    page: int | None | Unset = UNSET
+    page_size: int | None | Unset = UNSET
+    total: int | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        items: list[dict[str, Any]] | Unset = UNSET
-        if not isinstance(self.items, Unset):
+        items: list[dict[str, Any]] | None | Unset
+        if isinstance(self.items, Unset):
+            items = UNSET
+        elif isinstance(self.items, list):
             items = []
-            for items_item_data in self.items:
-                items_item = items_item_data.to_dict()
-                items.append(items_item)
+            for items_type_0_item_data in self.items:
+                items_type_0_item = items_type_0_item_data.to_dict()
+                items.append(items_type_0_item)
 
-        page = self.page
+        else:
+            items = self.items
 
-        page_size = self.page_size
+        page: int | None | Unset
+        if isinstance(self.page, Unset):
+            page = UNSET
+        else:
+            page = self.page
 
-        total = self.total
+        page_size: int | None | Unset
+        if isinstance(self.page_size, Unset):
+            page_size = UNSET
+        else:
+            page_size = self.page_size
+
+        total: int | None | Unset
+        if isinstance(self.total, Unset):
+            total = UNSET
+        else:
+            total = self.total
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -64,20 +81,55 @@ class PageDtoGovVoteDto:
         from ..models.gov_vote_dto import GovVoteDto
 
         d = dict(src_dict)
-        _items = d.pop("items", UNSET)
-        items: list[GovVoteDto] | Unset = UNSET
-        if _items is not UNSET:
-            items = []
-            for items_item_data in _items:
-                items_item = GovVoteDto.from_dict(items_item_data)
 
-                items.append(items_item)
+        def _parse_items(data: object) -> list[GovVoteDto] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                items_type_0 = []
+                _items_type_0 = data
+                for items_type_0_item_data in _items_type_0:
+                    items_type_0_item = GovVoteDto.from_dict(items_type_0_item_data)
 
-        page = d.pop("page", UNSET)
+                    items_type_0.append(items_type_0_item)
 
-        page_size = d.pop("pageSize", UNSET)
+                return items_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[GovVoteDto] | None | Unset, data)
 
-        total = d.pop("total", UNSET)
+        items = _parse_items(d.pop("items", UNSET))
+
+        def _parse_page(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        page = _parse_page(d.pop("page", UNSET))
+
+        def _parse_page_size(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        page_size = _parse_page_size(d.pop("pageSize", UNSET))
+
+        def _parse_total(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        total = _parse_total(d.pop("total", UNSET))
 
         page_dto_gov_vote_dto = cls(
             items=items,

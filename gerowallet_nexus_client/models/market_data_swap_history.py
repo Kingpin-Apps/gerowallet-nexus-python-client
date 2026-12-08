@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -20,132 +20,246 @@ T = TypeVar("T", bound="MarketDataSwapHistory")
 class MarketDataSwapHistory:
     """
     Attributes:
-        id (int | Unset):
-        tx_hash (str | Unset):
-        asset_id (str | Unset):
-        dex (str | Unset):
-        type_ (str | Unset):
-        price_ada (float | Unset):
-        volume_ada (float | Unset):
-        slot (int | Unset):
-        block_time (int | Unset):
-        aggregator (str | Unset):
-        split_swap (bool | Unset):
-        status (str | Unset):
-        owner_pkh (str | Unset):
-        arbitrage (bool | Unset):
+        id (int | None | Unset):
+        tx_hash (None | str | Unset):
+        asset_id (None | str | Unset):
+        dex (None | str | Unset):
+        type_ (None | str | Unset):
+        price_ada (float | None | Unset):
+        volume_ada (float | None | Unset):
+        slot (int | None | Unset):
+        block_time (int | None | Unset):
+        aggregator (None | str | Unset):
+        split_swap (bool | None | Unset):
+        status (None | str | Unset):
+        owner_pkh (None | str | Unset):
+        arbitrage (bool | None | Unset):
         price_basis (MarketDataSwapHistoryPriceBasis | Unset):
-        pool_tvl_ada (float | Unset):
-        pool_id (str | Unset):
-        offer_asset_id (str | Unset):
-        request_asset_id (str | Unset):
-        offer_amount (str | Unset):
-        request_amount (str | Unset):
-        offer_ticker (str | Unset):
-        request_ticker (str | Unset):
-        offer_decimals (int | Unset):
-        request_decimals (int | Unset):
-        trader (MarketDataSwapTrader | Unset):
-        recipient (MarketDataSwapTrader | Unset):
-        attribution (str | Unset):
-        attribution_reason (str | Unset):
+        pool_tvl_ada (float | None | Unset):
+        pool_id (None | str | Unset):
+        offer_asset_id (None | str | Unset):
+        request_asset_id (None | str | Unset):
+        offer_amount (None | str | Unset):
+        request_amount (None | str | Unset):
+        offer_ticker (None | str | Unset):
+        request_ticker (None | str | Unset):
+        offer_decimals (int | None | Unset):
+        request_decimals (int | None | Unset):
+        trader (MarketDataSwapTrader | None | Unset):
+        recipient (MarketDataSwapTrader | None | Unset):
+        attribution (None | str | Unset):
+        attribution_reason (None | str | Unset):
     """
 
-    id: int | Unset = UNSET
-    tx_hash: str | Unset = UNSET
-    asset_id: str | Unset = UNSET
-    dex: str | Unset = UNSET
-    type_: str | Unset = UNSET
-    price_ada: float | Unset = UNSET
-    volume_ada: float | Unset = UNSET
-    slot: int | Unset = UNSET
-    block_time: int | Unset = UNSET
-    aggregator: str | Unset = UNSET
-    split_swap: bool | Unset = UNSET
-    status: str | Unset = UNSET
-    owner_pkh: str | Unset = UNSET
-    arbitrage: bool | Unset = UNSET
+    id: int | None | Unset = UNSET
+    tx_hash: None | str | Unset = UNSET
+    asset_id: None | str | Unset = UNSET
+    dex: None | str | Unset = UNSET
+    type_: None | str | Unset = UNSET
+    price_ada: float | None | Unset = UNSET
+    volume_ada: float | None | Unset = UNSET
+    slot: int | None | Unset = UNSET
+    block_time: int | None | Unset = UNSET
+    aggregator: None | str | Unset = UNSET
+    split_swap: bool | None | Unset = UNSET
+    status: None | str | Unset = UNSET
+    owner_pkh: None | str | Unset = UNSET
+    arbitrage: bool | None | Unset = UNSET
     price_basis: MarketDataSwapHistoryPriceBasis | Unset = UNSET
-    pool_tvl_ada: float | Unset = UNSET
-    pool_id: str | Unset = UNSET
-    offer_asset_id: str | Unset = UNSET
-    request_asset_id: str | Unset = UNSET
-    offer_amount: str | Unset = UNSET
-    request_amount: str | Unset = UNSET
-    offer_ticker: str | Unset = UNSET
-    request_ticker: str | Unset = UNSET
-    offer_decimals: int | Unset = UNSET
-    request_decimals: int | Unset = UNSET
-    trader: MarketDataSwapTrader | Unset = UNSET
-    recipient: MarketDataSwapTrader | Unset = UNSET
-    attribution: str | Unset = UNSET
-    attribution_reason: str | Unset = UNSET
+    pool_tvl_ada: float | None | Unset = UNSET
+    pool_id: None | str | Unset = UNSET
+    offer_asset_id: None | str | Unset = UNSET
+    request_asset_id: None | str | Unset = UNSET
+    offer_amount: None | str | Unset = UNSET
+    request_amount: None | str | Unset = UNSET
+    offer_ticker: None | str | Unset = UNSET
+    request_ticker: None | str | Unset = UNSET
+    offer_decimals: int | None | Unset = UNSET
+    request_decimals: int | None | Unset = UNSET
+    trader: MarketDataSwapTrader | None | Unset = UNSET
+    recipient: MarketDataSwapTrader | None | Unset = UNSET
+    attribution: None | str | Unset = UNSET
+    attribution_reason: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        id = self.id
+        from ..models.market_data_swap_trader import MarketDataSwapTrader
 
-        tx_hash = self.tx_hash
+        id: int | None | Unset
+        if isinstance(self.id, Unset):
+            id = UNSET
+        else:
+            id = self.id
 
-        asset_id = self.asset_id
+        tx_hash: None | str | Unset
+        if isinstance(self.tx_hash, Unset):
+            tx_hash = UNSET
+        else:
+            tx_hash = self.tx_hash
 
-        dex = self.dex
+        asset_id: None | str | Unset
+        if isinstance(self.asset_id, Unset):
+            asset_id = UNSET
+        else:
+            asset_id = self.asset_id
 
-        type_ = self.type_
+        dex: None | str | Unset
+        if isinstance(self.dex, Unset):
+            dex = UNSET
+        else:
+            dex = self.dex
 
-        price_ada = self.price_ada
+        type_: None | str | Unset
+        if isinstance(self.type_, Unset):
+            type_ = UNSET
+        else:
+            type_ = self.type_
 
-        volume_ada = self.volume_ada
+        price_ada: float | None | Unset
+        if isinstance(self.price_ada, Unset):
+            price_ada = UNSET
+        else:
+            price_ada = self.price_ada
 
-        slot = self.slot
+        volume_ada: float | None | Unset
+        if isinstance(self.volume_ada, Unset):
+            volume_ada = UNSET
+        else:
+            volume_ada = self.volume_ada
 
-        block_time = self.block_time
+        slot: int | None | Unset
+        if isinstance(self.slot, Unset):
+            slot = UNSET
+        else:
+            slot = self.slot
 
-        aggregator = self.aggregator
+        block_time: int | None | Unset
+        if isinstance(self.block_time, Unset):
+            block_time = UNSET
+        else:
+            block_time = self.block_time
 
-        split_swap = self.split_swap
+        aggregator: None | str | Unset
+        if isinstance(self.aggregator, Unset):
+            aggregator = UNSET
+        else:
+            aggregator = self.aggregator
 
-        status = self.status
+        split_swap: bool | None | Unset
+        if isinstance(self.split_swap, Unset):
+            split_swap = UNSET
+        else:
+            split_swap = self.split_swap
 
-        owner_pkh = self.owner_pkh
+        status: None | str | Unset
+        if isinstance(self.status, Unset):
+            status = UNSET
+        else:
+            status = self.status
 
-        arbitrage = self.arbitrage
+        owner_pkh: None | str | Unset
+        if isinstance(self.owner_pkh, Unset):
+            owner_pkh = UNSET
+        else:
+            owner_pkh = self.owner_pkh
+
+        arbitrage: bool | None | Unset
+        if isinstance(self.arbitrage, Unset):
+            arbitrage = UNSET
+        else:
+            arbitrage = self.arbitrage
 
         price_basis: str | Unset = UNSET
         if not isinstance(self.price_basis, Unset):
             price_basis = self.price_basis.value
 
-        pool_tvl_ada = self.pool_tvl_ada
+        pool_tvl_ada: float | None | Unset
+        if isinstance(self.pool_tvl_ada, Unset):
+            pool_tvl_ada = UNSET
+        else:
+            pool_tvl_ada = self.pool_tvl_ada
 
-        pool_id = self.pool_id
+        pool_id: None | str | Unset
+        if isinstance(self.pool_id, Unset):
+            pool_id = UNSET
+        else:
+            pool_id = self.pool_id
 
-        offer_asset_id = self.offer_asset_id
+        offer_asset_id: None | str | Unset
+        if isinstance(self.offer_asset_id, Unset):
+            offer_asset_id = UNSET
+        else:
+            offer_asset_id = self.offer_asset_id
 
-        request_asset_id = self.request_asset_id
+        request_asset_id: None | str | Unset
+        if isinstance(self.request_asset_id, Unset):
+            request_asset_id = UNSET
+        else:
+            request_asset_id = self.request_asset_id
 
-        offer_amount = self.offer_amount
+        offer_amount: None | str | Unset
+        if isinstance(self.offer_amount, Unset):
+            offer_amount = UNSET
+        else:
+            offer_amount = self.offer_amount
 
-        request_amount = self.request_amount
+        request_amount: None | str | Unset
+        if isinstance(self.request_amount, Unset):
+            request_amount = UNSET
+        else:
+            request_amount = self.request_amount
 
-        offer_ticker = self.offer_ticker
+        offer_ticker: None | str | Unset
+        if isinstance(self.offer_ticker, Unset):
+            offer_ticker = UNSET
+        else:
+            offer_ticker = self.offer_ticker
 
-        request_ticker = self.request_ticker
+        request_ticker: None | str | Unset
+        if isinstance(self.request_ticker, Unset):
+            request_ticker = UNSET
+        else:
+            request_ticker = self.request_ticker
 
-        offer_decimals = self.offer_decimals
+        offer_decimals: int | None | Unset
+        if isinstance(self.offer_decimals, Unset):
+            offer_decimals = UNSET
+        else:
+            offer_decimals = self.offer_decimals
 
-        request_decimals = self.request_decimals
+        request_decimals: int | None | Unset
+        if isinstance(self.request_decimals, Unset):
+            request_decimals = UNSET
+        else:
+            request_decimals = self.request_decimals
 
-        trader: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.trader, Unset):
+        trader: dict[str, Any] | None | Unset
+        if isinstance(self.trader, Unset):
+            trader = UNSET
+        elif isinstance(self.trader, MarketDataSwapTrader):
             trader = self.trader.to_dict()
+        else:
+            trader = self.trader
 
-        recipient: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.recipient, Unset):
+        recipient: dict[str, Any] | None | Unset
+        if isinstance(self.recipient, Unset):
+            recipient = UNSET
+        elif isinstance(self.recipient, MarketDataSwapTrader):
             recipient = self.recipient.to_dict()
+        else:
+            recipient = self.recipient
 
-        attribution = self.attribution
+        attribution: None | str | Unset
+        if isinstance(self.attribution, Unset):
+            attribution = UNSET
+        else:
+            attribution = self.attribution
 
-        attribution_reason = self.attribution_reason
+        attribution_reason: None | str | Unset
+        if isinstance(self.attribution_reason, Unset):
+            attribution_reason = UNSET
+        else:
+            attribution_reason = self.attribution_reason
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -216,33 +330,132 @@ class MarketDataSwapHistory:
         from ..models.market_data_swap_trader import MarketDataSwapTrader
 
         d = dict(src_dict)
-        id = d.pop("id", UNSET)
 
-        tx_hash = d.pop("txHash", UNSET)
+        def _parse_id(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
 
-        asset_id = d.pop("assetId", UNSET)
+        id = _parse_id(d.pop("id", UNSET))
 
-        dex = d.pop("dex", UNSET)
+        def _parse_tx_hash(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        type_ = d.pop("type", UNSET)
+        tx_hash = _parse_tx_hash(d.pop("txHash", UNSET))
 
-        price_ada = d.pop("priceAda", UNSET)
+        def _parse_asset_id(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        volume_ada = d.pop("volumeAda", UNSET)
+        asset_id = _parse_asset_id(d.pop("assetId", UNSET))
 
-        slot = d.pop("slot", UNSET)
+        def _parse_dex(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        block_time = d.pop("blockTime", UNSET)
+        dex = _parse_dex(d.pop("dex", UNSET))
 
-        aggregator = d.pop("aggregator", UNSET)
+        def _parse_type_(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        split_swap = d.pop("splitSwap", UNSET)
+        type_ = _parse_type_(d.pop("type", UNSET))
 
-        status = d.pop("status", UNSET)
+        def _parse_price_ada(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
 
-        owner_pkh = d.pop("ownerPkh", UNSET)
+        price_ada = _parse_price_ada(d.pop("priceAda", UNSET))
 
-        arbitrage = d.pop("arbitrage", UNSET)
+        def _parse_volume_ada(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
+
+        volume_ada = _parse_volume_ada(d.pop("volumeAda", UNSET))
+
+        def _parse_slot(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        slot = _parse_slot(d.pop("slot", UNSET))
+
+        def _parse_block_time(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        block_time = _parse_block_time(d.pop("blockTime", UNSET))
+
+        def _parse_aggregator(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        aggregator = _parse_aggregator(d.pop("aggregator", UNSET))
+
+        def _parse_split_swap(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        split_swap = _parse_split_swap(d.pop("splitSwap", UNSET))
+
+        def _parse_status(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        status = _parse_status(d.pop("status", UNSET))
+
+        def _parse_owner_pkh(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        owner_pkh = _parse_owner_pkh(d.pop("ownerPkh", UNSET))
+
+        def _parse_arbitrage(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        arbitrage = _parse_arbitrage(d.pop("arbitrage", UNSET))
 
         _price_basis = d.pop("priceBasis", UNSET)
         price_basis: MarketDataSwapHistoryPriceBasis | Unset
@@ -251,43 +464,147 @@ class MarketDataSwapHistory:
         else:
             price_basis = MarketDataSwapHistoryPriceBasis(_price_basis)
 
-        pool_tvl_ada = d.pop("poolTvlAda", UNSET)
+        def _parse_pool_tvl_ada(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
 
-        pool_id = d.pop("poolId", UNSET)
+        pool_tvl_ada = _parse_pool_tvl_ada(d.pop("poolTvlAda", UNSET))
 
-        offer_asset_id = d.pop("offerAssetId", UNSET)
+        def _parse_pool_id(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        request_asset_id = d.pop("requestAssetId", UNSET)
+        pool_id = _parse_pool_id(d.pop("poolId", UNSET))
 
-        offer_amount = d.pop("offerAmount", UNSET)
+        def _parse_offer_asset_id(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        request_amount = d.pop("requestAmount", UNSET)
+        offer_asset_id = _parse_offer_asset_id(d.pop("offerAssetId", UNSET))
 
-        offer_ticker = d.pop("offerTicker", UNSET)
+        def _parse_request_asset_id(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        request_ticker = d.pop("requestTicker", UNSET)
+        request_asset_id = _parse_request_asset_id(d.pop("requestAssetId", UNSET))
 
-        offer_decimals = d.pop("offerDecimals", UNSET)
+        def _parse_offer_amount(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        request_decimals = d.pop("requestDecimals", UNSET)
+        offer_amount = _parse_offer_amount(d.pop("offerAmount", UNSET))
 
-        _trader = d.pop("trader", UNSET)
-        trader: MarketDataSwapTrader | Unset
-        if isinstance(_trader, Unset):
-            trader = UNSET
-        else:
-            trader = MarketDataSwapTrader.from_dict(_trader)
+        def _parse_request_amount(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        _recipient = d.pop("recipient", UNSET)
-        recipient: MarketDataSwapTrader | Unset
-        if isinstance(_recipient, Unset):
-            recipient = UNSET
-        else:
-            recipient = MarketDataSwapTrader.from_dict(_recipient)
+        request_amount = _parse_request_amount(d.pop("requestAmount", UNSET))
 
-        attribution = d.pop("attribution", UNSET)
+        def _parse_offer_ticker(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        attribution_reason = d.pop("attributionReason", UNSET)
+        offer_ticker = _parse_offer_ticker(d.pop("offerTicker", UNSET))
+
+        def _parse_request_ticker(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        request_ticker = _parse_request_ticker(d.pop("requestTicker", UNSET))
+
+        def _parse_offer_decimals(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        offer_decimals = _parse_offer_decimals(d.pop("offerDecimals", UNSET))
+
+        def _parse_request_decimals(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        request_decimals = _parse_request_decimals(d.pop("requestDecimals", UNSET))
+
+        def _parse_trader(data: object) -> MarketDataSwapTrader | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                trader_type_0 = MarketDataSwapTrader.from_dict(data)
+
+                return trader_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(MarketDataSwapTrader | None | Unset, data)
+
+        trader = _parse_trader(d.pop("trader", UNSET))
+
+        def _parse_recipient(data: object) -> MarketDataSwapTrader | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                recipient_type_0 = MarketDataSwapTrader.from_dict(data)
+
+                return recipient_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(MarketDataSwapTrader | None | Unset, data)
+
+        recipient = _parse_recipient(d.pop("recipient", UNSET))
+
+        def _parse_attribution(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        attribution = _parse_attribution(d.pop("attribution", UNSET))
+
+        def _parse_attribution_reason(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        attribution_reason = _parse_attribution_reason(d.pop("attributionReason", UNSET))
 
         market_data_swap_history = cls(
             id=id,

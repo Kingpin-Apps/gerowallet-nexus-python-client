@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -19,31 +19,48 @@ T = TypeVar("T", bound="BitcoinMempoolInfoDto")
 class BitcoinMempoolInfoDto:
     """
     Attributes:
-        count (int | Unset):
-        vsize (int | Unset):
-        total_fee (int | Unset):
-        fee_histogram (list[FeeBucket] | Unset):
+        count (int | None | Unset):
+        vsize (int | None | Unset):
+        total_fee (int | None | Unset):
+        fee_histogram (list[FeeBucket] | None | Unset):
     """
 
-    count: int | Unset = UNSET
-    vsize: int | Unset = UNSET
-    total_fee: int | Unset = UNSET
-    fee_histogram: list[FeeBucket] | Unset = UNSET
+    count: int | None | Unset = UNSET
+    vsize: int | None | Unset = UNSET
+    total_fee: int | None | Unset = UNSET
+    fee_histogram: list[FeeBucket] | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        count = self.count
+        count: int | None | Unset
+        if isinstance(self.count, Unset):
+            count = UNSET
+        else:
+            count = self.count
 
-        vsize = self.vsize
+        vsize: int | None | Unset
+        if isinstance(self.vsize, Unset):
+            vsize = UNSET
+        else:
+            vsize = self.vsize
 
-        total_fee = self.total_fee
+        total_fee: int | None | Unset
+        if isinstance(self.total_fee, Unset):
+            total_fee = UNSET
+        else:
+            total_fee = self.total_fee
 
-        fee_histogram: list[dict[str, Any]] | Unset = UNSET
-        if not isinstance(self.fee_histogram, Unset):
+        fee_histogram: list[dict[str, Any]] | None | Unset
+        if isinstance(self.fee_histogram, Unset):
+            fee_histogram = UNSET
+        elif isinstance(self.fee_histogram, list):
             fee_histogram = []
-            for fee_histogram_item_data in self.fee_histogram:
-                fee_histogram_item = fee_histogram_item_data.to_dict()
-                fee_histogram.append(fee_histogram_item)
+            for fee_histogram_type_0_item_data in self.fee_histogram:
+                fee_histogram_type_0_item = fee_histogram_type_0_item_data.to_dict()
+                fee_histogram.append(fee_histogram_type_0_item)
+
+        else:
+            fee_histogram = self.fee_histogram
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -64,20 +81,55 @@ class BitcoinMempoolInfoDto:
         from ..models.fee_bucket import FeeBucket
 
         d = dict(src_dict)
-        count = d.pop("count", UNSET)
 
-        vsize = d.pop("vsize", UNSET)
+        def _parse_count(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
 
-        total_fee = d.pop("totalFee", UNSET)
+        count = _parse_count(d.pop("count", UNSET))
 
-        _fee_histogram = d.pop("feeHistogram", UNSET)
-        fee_histogram: list[FeeBucket] | Unset = UNSET
-        if _fee_histogram is not UNSET:
-            fee_histogram = []
-            for fee_histogram_item_data in _fee_histogram:
-                fee_histogram_item = FeeBucket.from_dict(fee_histogram_item_data)
+        def _parse_vsize(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
 
-                fee_histogram.append(fee_histogram_item)
+        vsize = _parse_vsize(d.pop("vsize", UNSET))
+
+        def _parse_total_fee(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        total_fee = _parse_total_fee(d.pop("totalFee", UNSET))
+
+        def _parse_fee_histogram(data: object) -> list[FeeBucket] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                fee_histogram_type_0 = []
+                _fee_histogram_type_0 = data
+                for fee_histogram_type_0_item_data in _fee_histogram_type_0:
+                    fee_histogram_type_0_item = FeeBucket.from_dict(fee_histogram_type_0_item_data)
+
+                    fee_histogram_type_0.append(fee_histogram_type_0_item)
+
+                return fee_histogram_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[FeeBucket] | None | Unset, data)
+
+        fee_histogram = _parse_fee_histogram(d.pop("feeHistogram", UNSET))
 
         bitcoin_mempool_info_dto = cls(
             count=count,

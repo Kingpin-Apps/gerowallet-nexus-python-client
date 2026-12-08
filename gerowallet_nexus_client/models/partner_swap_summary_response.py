@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -21,34 +21,52 @@ class PartnerSwapSummaryResponse:
     """Swap counts and ADA volume for the authenticated key over the last 24 hours, 7 days and 30 days.
 
     Attributes:
-        as_of (datetime.datetime | Unset): When the figures were computed. Every window ends here.
-        last24h (PartnerSwapWindow | Unset): Swap counts and ADA volume over one window, bucketed by build time.
-        last7d (PartnerSwapWindow | Unset): Swap counts and ADA volume over one window, bucketed by build time.
-        last30d (PartnerSwapWindow | Unset): Swap counts and ADA volume over one window, bucketed by build time.
+        as_of (datetime.datetime | None | Unset): When the figures were computed. Every window ends here.
+        last24h (None | PartnerSwapWindow | Unset):
+        last7d (None | PartnerSwapWindow | Unset):
+        last30d (None | PartnerSwapWindow | Unset):
     """
 
-    as_of: datetime.datetime | Unset = UNSET
-    last24h: PartnerSwapWindow | Unset = UNSET
-    last7d: PartnerSwapWindow | Unset = UNSET
-    last30d: PartnerSwapWindow | Unset = UNSET
+    as_of: datetime.datetime | None | Unset = UNSET
+    last24h: None | PartnerSwapWindow | Unset = UNSET
+    last7d: None | PartnerSwapWindow | Unset = UNSET
+    last30d: None | PartnerSwapWindow | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        as_of: str | Unset = UNSET
-        if not isinstance(self.as_of, Unset):
+        from ..models.partner_swap_window import PartnerSwapWindow
+
+        as_of: None | str | Unset
+        if isinstance(self.as_of, Unset):
+            as_of = UNSET
+        elif isinstance(self.as_of, datetime.datetime):
             as_of = self.as_of.isoformat()
+        else:
+            as_of = self.as_of
 
-        last24h: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.last24h, Unset):
+        last24h: dict[str, Any] | None | Unset
+        if isinstance(self.last24h, Unset):
+            last24h = UNSET
+        elif isinstance(self.last24h, PartnerSwapWindow):
             last24h = self.last24h.to_dict()
+        else:
+            last24h = self.last24h
 
-        last7d: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.last7d, Unset):
+        last7d: dict[str, Any] | None | Unset
+        if isinstance(self.last7d, Unset):
+            last7d = UNSET
+        elif isinstance(self.last7d, PartnerSwapWindow):
             last7d = self.last7d.to_dict()
+        else:
+            last7d = self.last7d
 
-        last30d: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.last30d, Unset):
+        last30d: dict[str, Any] | None | Unset
+        if isinstance(self.last30d, Unset):
+            last30d = UNSET
+        elif isinstance(self.last30d, PartnerSwapWindow):
             last30d = self.last30d.to_dict()
+        else:
+            last30d = self.last30d
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -69,33 +87,74 @@ class PartnerSwapSummaryResponse:
         from ..models.partner_swap_window import PartnerSwapWindow
 
         d = dict(src_dict)
-        _as_of = d.pop("asOf", UNSET)
-        as_of: datetime.datetime | Unset
-        if isinstance(_as_of, Unset):
-            as_of = UNSET
-        else:
-            as_of = datetime.datetime.fromisoformat(_as_of)
 
-        _last24h = d.pop("last24h", UNSET)
-        last24h: PartnerSwapWindow | Unset
-        if isinstance(_last24h, Unset):
-            last24h = UNSET
-        else:
-            last24h = PartnerSwapWindow.from_dict(_last24h)
+        def _parse_as_of(data: object) -> datetime.datetime | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                as_of_type_0 = datetime.datetime.fromisoformat(data)
 
-        _last7d = d.pop("last7d", UNSET)
-        last7d: PartnerSwapWindow | Unset
-        if isinstance(_last7d, Unset):
-            last7d = UNSET
-        else:
-            last7d = PartnerSwapWindow.from_dict(_last7d)
+                return as_of_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(datetime.datetime | None | Unset, data)
 
-        _last30d = d.pop("last30d", UNSET)
-        last30d: PartnerSwapWindow | Unset
-        if isinstance(_last30d, Unset):
-            last30d = UNSET
-        else:
-            last30d = PartnerSwapWindow.from_dict(_last30d)
+        as_of = _parse_as_of(d.pop("asOf", UNSET))
+
+        def _parse_last24h(data: object) -> None | PartnerSwapWindow | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                last24h_type_0 = PartnerSwapWindow.from_dict(data)
+
+                return last24h_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | PartnerSwapWindow | Unset, data)
+
+        last24h = _parse_last24h(d.pop("last24h", UNSET))
+
+        def _parse_last7d(data: object) -> None | PartnerSwapWindow | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                last7d_type_0 = PartnerSwapWindow.from_dict(data)
+
+                return last7d_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | PartnerSwapWindow | Unset, data)
+
+        last7d = _parse_last7d(d.pop("last7d", UNSET))
+
+        def _parse_last30d(data: object) -> None | PartnerSwapWindow | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                last30d_type_0 = PartnerSwapWindow.from_dict(data)
+
+                return last30d_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | PartnerSwapWindow | Unset, data)
+
+        last30d = _parse_last30d(d.pop("last30d", UNSET))
 
         partner_swap_summary_response = cls(
             as_of=as_of,

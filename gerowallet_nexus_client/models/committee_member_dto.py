@@ -15,31 +15,52 @@ T = TypeVar("T", bound="CommitteeMemberDto")
 class CommitteeMemberDto:
     """
     Attributes:
-        hash_ (str | Unset):
-        cred_type (str | Unset):
-        start_epoch (int | Unset):
-        expired_epoch (int | Unset):
-        hot_hashes (list[str] | Unset):
+        hash_ (None | str | Unset):
+        cred_type (None | str | Unset):
+        start_epoch (int | None | Unset):
+        expired_epoch (int | None | Unset):
+        hot_hashes (list[str] | None | Unset):
     """
 
-    hash_: str | Unset = UNSET
-    cred_type: str | Unset = UNSET
-    start_epoch: int | Unset = UNSET
-    expired_epoch: int | Unset = UNSET
-    hot_hashes: list[str] | Unset = UNSET
+    hash_: None | str | Unset = UNSET
+    cred_type: None | str | Unset = UNSET
+    start_epoch: int | None | Unset = UNSET
+    expired_epoch: int | None | Unset = UNSET
+    hot_hashes: list[str] | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        hash_ = self.hash_
+        hash_: None | str | Unset
+        if isinstance(self.hash_, Unset):
+            hash_ = UNSET
+        else:
+            hash_ = self.hash_
 
-        cred_type = self.cred_type
+        cred_type: None | str | Unset
+        if isinstance(self.cred_type, Unset):
+            cred_type = UNSET
+        else:
+            cred_type = self.cred_type
 
-        start_epoch = self.start_epoch
+        start_epoch: int | None | Unset
+        if isinstance(self.start_epoch, Unset):
+            start_epoch = UNSET
+        else:
+            start_epoch = self.start_epoch
 
-        expired_epoch = self.expired_epoch
+        expired_epoch: int | None | Unset
+        if isinstance(self.expired_epoch, Unset):
+            expired_epoch = UNSET
+        else:
+            expired_epoch = self.expired_epoch
 
-        hot_hashes: list[str] | Unset = UNSET
-        if not isinstance(self.hot_hashes, Unset):
+        hot_hashes: list[str] | None | Unset
+        if isinstance(self.hot_hashes, Unset):
+            hot_hashes = UNSET
+        elif isinstance(self.hot_hashes, list):
+            hot_hashes = self.hot_hashes
+
+        else:
             hot_hashes = self.hot_hashes
 
         field_dict: dict[str, Any] = {}
@@ -61,15 +82,59 @@ class CommitteeMemberDto:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        hash_ = d.pop("hash", UNSET)
 
-        cred_type = d.pop("credType", UNSET)
+        def _parse_hash_(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        start_epoch = d.pop("startEpoch", UNSET)
+        hash_ = _parse_hash_(d.pop("hash", UNSET))
 
-        expired_epoch = d.pop("expiredEpoch", UNSET)
+        def _parse_cred_type(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        hot_hashes = cast(list[str], d.pop("hotHashes", UNSET))
+        cred_type = _parse_cred_type(d.pop("credType", UNSET))
+
+        def _parse_start_epoch(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        start_epoch = _parse_start_epoch(d.pop("startEpoch", UNSET))
+
+        def _parse_expired_epoch(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        expired_epoch = _parse_expired_epoch(d.pop("expiredEpoch", UNSET))
+
+        def _parse_hot_hashes(data: object) -> list[str] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                hot_hashes_type_0 = cast(list[str], data)
+
+                return hot_hashes_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[str] | None | Unset, data)
+
+        hot_hashes = _parse_hot_hashes(d.pop("hotHashes", UNSET))
 
         committee_member_dto = cls(
             hash_=hash_,

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -19,24 +19,33 @@ T = TypeVar("T", bound="SolanaValidatorsDto")
 class SolanaValidatorsDto:
     """
     Attributes:
-        epoch (int | Unset): The epoch the list was read in
-        validators (list[SolanaValidatorDto] | Unset): Voting validators and delinquent ones with stake, most stake
-            first
+        epoch (int | None | Unset): The epoch the list was read in
+        validators (list[SolanaValidatorDto] | None | Unset): Voting validators and delinquent ones with stake, most
+            stake first
     """
 
-    epoch: int | Unset = UNSET
-    validators: list[SolanaValidatorDto] | Unset = UNSET
+    epoch: int | None | Unset = UNSET
+    validators: list[SolanaValidatorDto] | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        epoch = self.epoch
+        epoch: int | None | Unset
+        if isinstance(self.epoch, Unset):
+            epoch = UNSET
+        else:
+            epoch = self.epoch
 
-        validators: list[dict[str, Any]] | Unset = UNSET
-        if not isinstance(self.validators, Unset):
+        validators: list[dict[str, Any]] | None | Unset
+        if isinstance(self.validators, Unset):
+            validators = UNSET
+        elif isinstance(self.validators, list):
             validators = []
-            for validators_item_data in self.validators:
-                validators_item = validators_item_data.to_dict()
-                validators.append(validators_item)
+            for validators_type_0_item_data in self.validators:
+                validators_type_0_item = validators_type_0_item_data.to_dict()
+                validators.append(validators_type_0_item)
+
+        else:
+            validators = self.validators
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -53,16 +62,37 @@ class SolanaValidatorsDto:
         from ..models.solana_validator_dto import SolanaValidatorDto
 
         d = dict(src_dict)
-        epoch = d.pop("epoch", UNSET)
 
-        _validators = d.pop("validators", UNSET)
-        validators: list[SolanaValidatorDto] | Unset = UNSET
-        if _validators is not UNSET:
-            validators = []
-            for validators_item_data in _validators:
-                validators_item = SolanaValidatorDto.from_dict(validators_item_data)
+        def _parse_epoch(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
 
-                validators.append(validators_item)
+        epoch = _parse_epoch(d.pop("epoch", UNSET))
+
+        def _parse_validators(data: object) -> list[SolanaValidatorDto] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                validators_type_0 = []
+                _validators_type_0 = data
+                for validators_type_0_item_data in _validators_type_0:
+                    validators_type_0_item = SolanaValidatorDto.from_dict(validators_type_0_item_data)
+
+                    validators_type_0.append(validators_type_0_item)
+
+                return validators_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[SolanaValidatorDto] | None | Unset, data)
+
+        validators = _parse_validators(d.pop("validators", UNSET))
 
         solana_validators_dto = cls(
             epoch=epoch,

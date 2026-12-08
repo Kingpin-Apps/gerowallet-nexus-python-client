@@ -6,14 +6,12 @@ from typing import Any, TypeVar
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-T = TypeVar("T", bound="TaxEventsResponseCoverage")
+T = TypeVar("T", bound="MarketDataCurrencyRateResponseRatesType0")
 
 
 @_attrs_define
-class TaxEventsResponseCoverage:
-    """{counts, excludes}: counts by coverage code over this page's events, and what is never classified"""
-
-    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
+class MarketDataCurrencyRateResponseRatesType0:
+    additional_properties: dict[str, float] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
 
@@ -25,19 +23,19 @@ class TaxEventsResponseCoverage:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        tax_events_response_coverage = cls()
+        market_data_currency_rate_response_rates_type_0 = cls()
 
-        tax_events_response_coverage.additional_properties = d
-        return tax_events_response_coverage
+        market_data_currency_rate_response_rates_type_0.additional_properties = d
+        return market_data_currency_rate_response_rates_type_0
 
     @property
     def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
-    def __getitem__(self, key: str) -> Any:
+    def __getitem__(self, key: str) -> float:
         return self.additional_properties[key]
 
-    def __setitem__(self, key: str, value: Any) -> None:
+    def __setitem__(self, key: str, value: float) -> None:
         self.additional_properties[key] = value
 
     def __delitem__(self, key: str) -> None:

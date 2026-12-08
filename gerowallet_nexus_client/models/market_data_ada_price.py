@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -16,40 +16,68 @@ T = TypeVar("T", bound="MarketDataAdaPrice")
 class MarketDataAdaPrice:
     """
     Attributes:
-        price_usd (float | Unset):
-        price_eur (float | Unset):
-        price_change_24_h (float | Unset):
-        price_change_24_h_eur (float | Unset):
-        market_cap (float | Unset):
-        volume24h (float | Unset):
-        updated_at (datetime.datetime | Unset):
+        price_usd (float | None | Unset):
+        price_eur (float | None | Unset):
+        price_change_24_h (float | None | Unset):
+        price_change_24_h_eur (float | None | Unset):
+        market_cap (float | None | Unset):
+        volume24h (float | None | Unset):
+        updated_at (datetime.datetime | None | Unset):
     """
 
-    price_usd: float | Unset = UNSET
-    price_eur: float | Unset = UNSET
-    price_change_24_h: float | Unset = UNSET
-    price_change_24_h_eur: float | Unset = UNSET
-    market_cap: float | Unset = UNSET
-    volume24h: float | Unset = UNSET
-    updated_at: datetime.datetime | Unset = UNSET
+    price_usd: float | None | Unset = UNSET
+    price_eur: float | None | Unset = UNSET
+    price_change_24_h: float | None | Unset = UNSET
+    price_change_24_h_eur: float | None | Unset = UNSET
+    market_cap: float | None | Unset = UNSET
+    volume24h: float | None | Unset = UNSET
+    updated_at: datetime.datetime | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        price_usd = self.price_usd
+        price_usd: float | None | Unset
+        if isinstance(self.price_usd, Unset):
+            price_usd = UNSET
+        else:
+            price_usd = self.price_usd
 
-        price_eur = self.price_eur
+        price_eur: float | None | Unset
+        if isinstance(self.price_eur, Unset):
+            price_eur = UNSET
+        else:
+            price_eur = self.price_eur
 
-        price_change_24_h = self.price_change_24_h
+        price_change_24_h: float | None | Unset
+        if isinstance(self.price_change_24_h, Unset):
+            price_change_24_h = UNSET
+        else:
+            price_change_24_h = self.price_change_24_h
 
-        price_change_24_h_eur = self.price_change_24_h_eur
+        price_change_24_h_eur: float | None | Unset
+        if isinstance(self.price_change_24_h_eur, Unset):
+            price_change_24_h_eur = UNSET
+        else:
+            price_change_24_h_eur = self.price_change_24_h_eur
 
-        market_cap = self.market_cap
+        market_cap: float | None | Unset
+        if isinstance(self.market_cap, Unset):
+            market_cap = UNSET
+        else:
+            market_cap = self.market_cap
 
-        volume24h = self.volume24h
+        volume24h: float | None | Unset
+        if isinstance(self.volume24h, Unset):
+            volume24h = UNSET
+        else:
+            volume24h = self.volume24h
 
-        updated_at: str | Unset = UNSET
-        if not isinstance(self.updated_at, Unset):
+        updated_at: None | str | Unset
+        if isinstance(self.updated_at, Unset):
+            updated_at = UNSET
+        elif isinstance(self.updated_at, datetime.datetime):
             updated_at = self.updated_at.isoformat()
+        else:
+            updated_at = self.updated_at
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -74,24 +102,77 @@ class MarketDataAdaPrice:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        price_usd = d.pop("priceUsd", UNSET)
 
-        price_eur = d.pop("priceEur", UNSET)
+        def _parse_price_usd(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
 
-        price_change_24_h = d.pop("priceChange24h", UNSET)
+        price_usd = _parse_price_usd(d.pop("priceUsd", UNSET))
 
-        price_change_24_h_eur = d.pop("priceChange24hEur", UNSET)
+        def _parse_price_eur(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
 
-        market_cap = d.pop("marketCap", UNSET)
+        price_eur = _parse_price_eur(d.pop("priceEur", UNSET))
 
-        volume24h = d.pop("volume24h", UNSET)
+        def _parse_price_change_24_h(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
 
-        _updated_at = d.pop("updatedAt", UNSET)
-        updated_at: datetime.datetime | Unset
-        if isinstance(_updated_at, Unset):
-            updated_at = UNSET
-        else:
-            updated_at = datetime.datetime.fromisoformat(_updated_at)
+        price_change_24_h = _parse_price_change_24_h(d.pop("priceChange24h", UNSET))
+
+        def _parse_price_change_24_h_eur(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
+
+        price_change_24_h_eur = _parse_price_change_24_h_eur(d.pop("priceChange24hEur", UNSET))
+
+        def _parse_market_cap(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
+
+        market_cap = _parse_market_cap(d.pop("marketCap", UNSET))
+
+        def _parse_volume24h(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
+
+        volume24h = _parse_volume24h(d.pop("volume24h", UNSET))
+
+        def _parse_updated_at(data: object) -> datetime.datetime | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                updated_at_type_0 = datetime.datetime.fromisoformat(data)
+
+                return updated_at_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(datetime.datetime | None | Unset, data)
+
+        updated_at = _parse_updated_at(d.pop("updatedAt", UNSET))
 
         market_data_ada_price = cls(
             price_usd=price_usd,

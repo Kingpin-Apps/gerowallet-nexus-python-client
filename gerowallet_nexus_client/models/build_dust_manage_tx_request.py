@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -18,15 +18,15 @@ class BuildDustManageTxRequest:
         cardano_address (str):
         registration_utxo_tx_hash (str):
         registration_utxo_output_index (int):
-        payment_key_hash_hex (str | Unset):
-        dust_address_hex (str | Unset):
+        payment_key_hash_hex (None | str | Unset):
+        dust_address_hex (None | str | Unset):
     """
 
     cardano_address: str
     registration_utxo_tx_hash: str
     registration_utxo_output_index: int
-    payment_key_hash_hex: str | Unset = UNSET
-    dust_address_hex: str | Unset = UNSET
+    payment_key_hash_hex: None | str | Unset = UNSET
+    dust_address_hex: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -36,9 +36,17 @@ class BuildDustManageTxRequest:
 
         registration_utxo_output_index = self.registration_utxo_output_index
 
-        payment_key_hash_hex = self.payment_key_hash_hex
+        payment_key_hash_hex: None | str | Unset
+        if isinstance(self.payment_key_hash_hex, Unset):
+            payment_key_hash_hex = UNSET
+        else:
+            payment_key_hash_hex = self.payment_key_hash_hex
 
-        dust_address_hex = self.dust_address_hex
+        dust_address_hex: None | str | Unset
+        if isinstance(self.dust_address_hex, Unset):
+            dust_address_hex = UNSET
+        else:
+            dust_address_hex = self.dust_address_hex
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -65,9 +73,23 @@ class BuildDustManageTxRequest:
 
         registration_utxo_output_index = d.pop("registration_utxo_output_index")
 
-        payment_key_hash_hex = d.pop("payment_key_hash_hex", UNSET)
+        def _parse_payment_key_hash_hex(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        dust_address_hex = d.pop("dust_address_hex", UNSET)
+        payment_key_hash_hex = _parse_payment_key_hash_hex(d.pop("payment_key_hash_hex", UNSET))
+
+        def _parse_dust_address_hex(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        dust_address_hex = _parse_dust_address_hex(d.pop("dust_address_hex", UNSET))
 
         build_dust_manage_tx_request = cls(
             cardano_address=cardano_address,

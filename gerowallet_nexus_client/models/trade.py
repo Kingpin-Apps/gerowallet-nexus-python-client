@@ -15,21 +15,30 @@ T = TypeVar("T", bound="Trade")
 class Trade:
     """
     Attributes:
-        trade_kind (str | Unset): ORDER_FILL, DIRECT_SWAP or LAUNCHPAD
-        venues (list[str] | Unset): The exchanges it went through, possibly empty
+        trade_kind (None | str | Unset): ORDER_FILL, DIRECT_SWAP or LAUNCHPAD
+        venues (list[str] | None | Unset): The exchanges it went through, possibly empty
         trade_price_ada (None | str | Unset): Executed price in ADA as an exact decimal string, or null
     """
 
-    trade_kind: str | Unset = UNSET
-    venues: list[str] | Unset = UNSET
+    trade_kind: None | str | Unset = UNSET
+    venues: list[str] | None | Unset = UNSET
     trade_price_ada: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        trade_kind = self.trade_kind
+        trade_kind: None | str | Unset
+        if isinstance(self.trade_kind, Unset):
+            trade_kind = UNSET
+        else:
+            trade_kind = self.trade_kind
 
-        venues: list[str] | Unset = UNSET
-        if not isinstance(self.venues, Unset):
+        venues: list[str] | None | Unset
+        if isinstance(self.venues, Unset):
+            venues = UNSET
+        elif isinstance(self.venues, list):
+            venues = self.venues
+
+        else:
             venues = self.venues
 
         trade_price_ada: None | str | Unset
@@ -53,9 +62,32 @@ class Trade:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        trade_kind = d.pop("tradeKind", UNSET)
 
-        venues = cast(list[str], d.pop("venues", UNSET))
+        def _parse_trade_kind(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        trade_kind = _parse_trade_kind(d.pop("tradeKind", UNSET))
+
+        def _parse_venues(data: object) -> list[str] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                venues_type_0 = cast(list[str], data)
+
+                return venues_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[str] | None | Unset, data)
+
+        venues = _parse_venues(d.pop("venues", UNSET))
 
         def _parse_trade_price_ada(data: object) -> None | str | Unset:
             if data is None:

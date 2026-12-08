@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -20,19 +20,24 @@ class BitcoinTxBatchResponse:
     """Batch transaction lookup response; order mirrors the request, unknown txids are null entries
 
     Attributes:
-        data (list[BitcoinTransactionDto] | Unset):
+        data (list[BitcoinTransactionDto] | None | Unset):
     """
 
-    data: list[BitcoinTransactionDto] | Unset = UNSET
+    data: list[BitcoinTransactionDto] | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        data: list[dict[str, Any]] | Unset = UNSET
-        if not isinstance(self.data, Unset):
+        data: list[dict[str, Any]] | None | Unset
+        if isinstance(self.data, Unset):
+            data = UNSET
+        elif isinstance(self.data, list):
             data = []
-            for data_item_data in self.data:
-                data_item = data_item_data.to_dict()
-                data.append(data_item)
+            for data_type_0_item_data in self.data:
+                data_type_0_item = data_type_0_item_data.to_dict()
+                data.append(data_type_0_item)
+
+        else:
+            data = self.data
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -47,14 +52,28 @@ class BitcoinTxBatchResponse:
         from ..models.bitcoin_transaction_dto import BitcoinTransactionDto
 
         d = dict(src_dict)
-        _data = d.pop("data", UNSET)
-        data: list[BitcoinTransactionDto] | Unset = UNSET
-        if _data is not UNSET:
-            data = []
-            for data_item_data in _data:
-                data_item = BitcoinTransactionDto.from_dict(data_item_data)
 
-                data.append(data_item)
+        def _parse_data(data: object) -> list[BitcoinTransactionDto] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                data_type_0 = []
+                _data_type_0 = data
+                for data_type_0_item_data in _data_type_0:
+                    data_type_0_item = BitcoinTransactionDto.from_dict(data_type_0_item_data)
+
+                    data_type_0.append(data_type_0_item)
+
+                return data_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[BitcoinTransactionDto] | None | Unset, data)
+
+        data = _parse_data(d.pop("data", UNSET))
 
         bitcoin_tx_batch_response = cls(
             data=data,

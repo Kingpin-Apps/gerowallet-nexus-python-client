@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -19,35 +19,56 @@ T = TypeVar("T", bound="MarketDataOrderHistoryPage")
 class MarketDataOrderHistoryPage:
     """
     Attributes:
-        orders (list[MarketDataDexOrder] | Unset):
-        page (int | Unset):
-        size (int | Unset):
-        total_elements (int | Unset):
-        total_pages (int | Unset):
+        orders (list[MarketDataDexOrder] | None | Unset):
+        page (int | None | Unset):
+        size (int | None | Unset):
+        total_elements (int | None | Unset):
+        total_pages (int | None | Unset):
     """
 
-    orders: list[MarketDataDexOrder] | Unset = UNSET
-    page: int | Unset = UNSET
-    size: int | Unset = UNSET
-    total_elements: int | Unset = UNSET
-    total_pages: int | Unset = UNSET
+    orders: list[MarketDataDexOrder] | None | Unset = UNSET
+    page: int | None | Unset = UNSET
+    size: int | None | Unset = UNSET
+    total_elements: int | None | Unset = UNSET
+    total_pages: int | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        orders: list[dict[str, Any]] | Unset = UNSET
-        if not isinstance(self.orders, Unset):
+        orders: list[dict[str, Any]] | None | Unset
+        if isinstance(self.orders, Unset):
+            orders = UNSET
+        elif isinstance(self.orders, list):
             orders = []
-            for orders_item_data in self.orders:
-                orders_item = orders_item_data.to_dict()
-                orders.append(orders_item)
+            for orders_type_0_item_data in self.orders:
+                orders_type_0_item = orders_type_0_item_data.to_dict()
+                orders.append(orders_type_0_item)
 
-        page = self.page
+        else:
+            orders = self.orders
 
-        size = self.size
+        page: int | None | Unset
+        if isinstance(self.page, Unset):
+            page = UNSET
+        else:
+            page = self.page
 
-        total_elements = self.total_elements
+        size: int | None | Unset
+        if isinstance(self.size, Unset):
+            size = UNSET
+        else:
+            size = self.size
 
-        total_pages = self.total_pages
+        total_elements: int | None | Unset
+        if isinstance(self.total_elements, Unset):
+            total_elements = UNSET
+        else:
+            total_elements = self.total_elements
+
+        total_pages: int | None | Unset
+        if isinstance(self.total_pages, Unset):
+            total_pages = UNSET
+        else:
+            total_pages = self.total_pages
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -70,22 +91,64 @@ class MarketDataOrderHistoryPage:
         from ..models.market_data_dex_order import MarketDataDexOrder
 
         d = dict(src_dict)
-        _orders = d.pop("orders", UNSET)
-        orders: list[MarketDataDexOrder] | Unset = UNSET
-        if _orders is not UNSET:
-            orders = []
-            for orders_item_data in _orders:
-                orders_item = MarketDataDexOrder.from_dict(orders_item_data)
 
-                orders.append(orders_item)
+        def _parse_orders(data: object) -> list[MarketDataDexOrder] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                orders_type_0 = []
+                _orders_type_0 = data
+                for orders_type_0_item_data in _orders_type_0:
+                    orders_type_0_item = MarketDataDexOrder.from_dict(orders_type_0_item_data)
 
-        page = d.pop("page", UNSET)
+                    orders_type_0.append(orders_type_0_item)
 
-        size = d.pop("size", UNSET)
+                return orders_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[MarketDataDexOrder] | None | Unset, data)
 
-        total_elements = d.pop("totalElements", UNSET)
+        orders = _parse_orders(d.pop("orders", UNSET))
 
-        total_pages = d.pop("totalPages", UNSET)
+        def _parse_page(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        page = _parse_page(d.pop("page", UNSET))
+
+        def _parse_size(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        size = _parse_size(d.pop("size", UNSET))
+
+        def _parse_total_elements(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        total_elements = _parse_total_elements(d.pop("totalElements", UNSET))
+
+        def _parse_total_pages(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        total_pages = _parse_total_pages(d.pop("totalPages", UNSET))
 
         market_data_order_history_page = cls(
             orders=orders,

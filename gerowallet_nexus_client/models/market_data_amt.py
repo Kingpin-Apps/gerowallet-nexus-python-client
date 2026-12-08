@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -15,26 +15,42 @@ T = TypeVar("T", bound="MarketDataAmt")
 class MarketDataAmt:
     """
     Attributes:
-        unit (str | Unset):
-        policy_id (str | Unset):
-        asset_name (str | Unset):
-        quantity (int | Unset):
+        unit (None | str | Unset):
+        policy_id (None | str | Unset):
+        asset_name (None | str | Unset):
+        quantity (int | None | Unset):
     """
 
-    unit: str | Unset = UNSET
-    policy_id: str | Unset = UNSET
-    asset_name: str | Unset = UNSET
-    quantity: int | Unset = UNSET
+    unit: None | str | Unset = UNSET
+    policy_id: None | str | Unset = UNSET
+    asset_name: None | str | Unset = UNSET
+    quantity: int | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        unit = self.unit
+        unit: None | str | Unset
+        if isinstance(self.unit, Unset):
+            unit = UNSET
+        else:
+            unit = self.unit
 
-        policy_id = self.policy_id
+        policy_id: None | str | Unset
+        if isinstance(self.policy_id, Unset):
+            policy_id = UNSET
+        else:
+            policy_id = self.policy_id
 
-        asset_name = self.asset_name
+        asset_name: None | str | Unset
+        if isinstance(self.asset_name, Unset):
+            asset_name = UNSET
+        else:
+            asset_name = self.asset_name
 
-        quantity = self.quantity
+        quantity: int | None | Unset
+        if isinstance(self.quantity, Unset):
+            quantity = UNSET
+        else:
+            quantity = self.quantity
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -53,13 +69,42 @@ class MarketDataAmt:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        unit = d.pop("unit", UNSET)
 
-        policy_id = d.pop("policy_id", UNSET)
+        def _parse_unit(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        asset_name = d.pop("asset_name", UNSET)
+        unit = _parse_unit(d.pop("unit", UNSET))
 
-        quantity = d.pop("quantity", UNSET)
+        def _parse_policy_id(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        policy_id = _parse_policy_id(d.pop("policy_id", UNSET))
+
+        def _parse_asset_name(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        asset_name = _parse_asset_name(d.pop("asset_name", UNSET))
+
+        def _parse_quantity(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        quantity = _parse_quantity(d.pop("quantity", UNSET))
 
         market_data_amt = cls(
             unit=unit,

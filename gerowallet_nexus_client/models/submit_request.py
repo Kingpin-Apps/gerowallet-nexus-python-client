@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -15,14 +15,18 @@ T = TypeVar("T", bound="SubmitRequest")
 class SubmitRequest:
     """
     Attributes:
-        signed_tx (str | Unset):
+        signed_tx (None | str | Unset):
     """
 
-    signed_tx: str | Unset = UNSET
+    signed_tx: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        signed_tx = self.signed_tx
+        signed_tx: None | str | Unset
+        if isinstance(self.signed_tx, Unset):
+            signed_tx = UNSET
+        else:
+            signed_tx = self.signed_tx
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -35,7 +39,15 @@ class SubmitRequest:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        signed_tx = d.pop("signedTx", UNSET)
+
+        def _parse_signed_tx(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        signed_tx = _parse_signed_tx(d.pop("signedTx", UNSET))
 
         submit_request = cls(
             signed_tx=signed_tx,

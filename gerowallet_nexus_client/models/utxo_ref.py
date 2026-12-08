@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -16,17 +16,21 @@ class UtxoRef:
     """
     Attributes:
         tx_hash (str):
-        output_index (int | Unset):
+        output_index (int | None | Unset):
     """
 
     tx_hash: str
-    output_index: int | Unset = UNSET
+    output_index: int | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         tx_hash = self.tx_hash
 
-        output_index = self.output_index
+        output_index: int | None | Unset
+        if isinstance(self.output_index, Unset):
+            output_index = UNSET
+        else:
+            output_index = self.output_index
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -45,7 +49,14 @@ class UtxoRef:
         d = dict(src_dict)
         tx_hash = d.pop("txHash")
 
-        output_index = d.pop("outputIndex", UNSET)
+        def _parse_output_index(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        output_index = _parse_output_index(d.pop("outputIndex", UNSET))
 
         utxo_ref = cls(
             tx_hash=tx_hash,

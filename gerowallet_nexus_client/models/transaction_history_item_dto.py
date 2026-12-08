@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -20,94 +20,162 @@ T = TypeVar("T", bound="TransactionHistoryItemDto")
 class TransactionHistoryItemDto:
     """
     Attributes:
-        fee (str | Unset):
-        deposit (str | Unset):
-        inputs (list[UtxoDto] | Unset):
-        outputs (list[UtxoDto] | Unset):
-        metadata (Any | Unset):
-        tx_hash (str | Unset):
-        tx_timestamp (int | Unset):
-        block_epoch (int | Unset):
-        tx_size (int | Unset):
-        block_hash (str | Unset):
-        block_height (int | Unset):
-        total_output (str | Unset):
-        sent_amount (str | Unset):
-        received_amount (str | Unset):
-        sent_assets (list[AssetAmountDto] | Unset):
-        received_assets (list[AssetAmountDto] | Unset):
+        fee (None | str | Unset):
+        deposit (None | str | Unset):
+        inputs (list[UtxoDto] | None | Unset):
+        outputs (list[UtxoDto] | None | Unset):
+        metadata (Any | None | Unset):
+        tx_hash (None | str | Unset):
+        tx_timestamp (int | None | Unset):
+        block_epoch (int | None | Unset):
+        tx_size (int | None | Unset):
+        block_hash (None | str | Unset):
+        block_height (int | None | Unset):
+        total_output (None | str | Unset):
+        sent_amount (None | str | Unset):
+        received_amount (None | str | Unset):
+        sent_assets (list[AssetAmountDto] | None | Unset):
+        received_assets (list[AssetAmountDto] | None | Unset):
     """
 
-    fee: str | Unset = UNSET
-    deposit: str | Unset = UNSET
-    inputs: list[UtxoDto] | Unset = UNSET
-    outputs: list[UtxoDto] | Unset = UNSET
-    metadata: Any | Unset = UNSET
-    tx_hash: str | Unset = UNSET
-    tx_timestamp: int | Unset = UNSET
-    block_epoch: int | Unset = UNSET
-    tx_size: int | Unset = UNSET
-    block_hash: str | Unset = UNSET
-    block_height: int | Unset = UNSET
-    total_output: str | Unset = UNSET
-    sent_amount: str | Unset = UNSET
-    received_amount: str | Unset = UNSET
-    sent_assets: list[AssetAmountDto] | Unset = UNSET
-    received_assets: list[AssetAmountDto] | Unset = UNSET
+    fee: None | str | Unset = UNSET
+    deposit: None | str | Unset = UNSET
+    inputs: list[UtxoDto] | None | Unset = UNSET
+    outputs: list[UtxoDto] | None | Unset = UNSET
+    metadata: Any | None | Unset = UNSET
+    tx_hash: None | str | Unset = UNSET
+    tx_timestamp: int | None | Unset = UNSET
+    block_epoch: int | None | Unset = UNSET
+    tx_size: int | None | Unset = UNSET
+    block_hash: None | str | Unset = UNSET
+    block_height: int | None | Unset = UNSET
+    total_output: None | str | Unset = UNSET
+    sent_amount: None | str | Unset = UNSET
+    received_amount: None | str | Unset = UNSET
+    sent_assets: list[AssetAmountDto] | None | Unset = UNSET
+    received_assets: list[AssetAmountDto] | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        fee = self.fee
+        fee: None | str | Unset
+        if isinstance(self.fee, Unset):
+            fee = UNSET
+        else:
+            fee = self.fee
 
-        deposit = self.deposit
+        deposit: None | str | Unset
+        if isinstance(self.deposit, Unset):
+            deposit = UNSET
+        else:
+            deposit = self.deposit
 
-        inputs: list[dict[str, Any]] | Unset = UNSET
-        if not isinstance(self.inputs, Unset):
+        inputs: list[dict[str, Any]] | None | Unset
+        if isinstance(self.inputs, Unset):
+            inputs = UNSET
+        elif isinstance(self.inputs, list):
             inputs = []
-            for inputs_item_data in self.inputs:
-                inputs_item = inputs_item_data.to_dict()
-                inputs.append(inputs_item)
+            for inputs_type_0_item_data in self.inputs:
+                inputs_type_0_item = inputs_type_0_item_data.to_dict()
+                inputs.append(inputs_type_0_item)
 
-        outputs: list[dict[str, Any]] | Unset = UNSET
-        if not isinstance(self.outputs, Unset):
+        else:
+            inputs = self.inputs
+
+        outputs: list[dict[str, Any]] | None | Unset
+        if isinstance(self.outputs, Unset):
+            outputs = UNSET
+        elif isinstance(self.outputs, list):
             outputs = []
-            for outputs_item_data in self.outputs:
-                outputs_item = outputs_item_data.to_dict()
-                outputs.append(outputs_item)
+            for outputs_type_0_item_data in self.outputs:
+                outputs_type_0_item = outputs_type_0_item_data.to_dict()
+                outputs.append(outputs_type_0_item)
 
-        metadata = self.metadata
+        else:
+            outputs = self.outputs
 
-        tx_hash = self.tx_hash
+        metadata: Any | None | Unset
+        if isinstance(self.metadata, Unset):
+            metadata = UNSET
+        else:
+            metadata = self.metadata
 
-        tx_timestamp = self.tx_timestamp
+        tx_hash: None | str | Unset
+        if isinstance(self.tx_hash, Unset):
+            tx_hash = UNSET
+        else:
+            tx_hash = self.tx_hash
 
-        block_epoch = self.block_epoch
+        tx_timestamp: int | None | Unset
+        if isinstance(self.tx_timestamp, Unset):
+            tx_timestamp = UNSET
+        else:
+            tx_timestamp = self.tx_timestamp
 
-        tx_size = self.tx_size
+        block_epoch: int | None | Unset
+        if isinstance(self.block_epoch, Unset):
+            block_epoch = UNSET
+        else:
+            block_epoch = self.block_epoch
 
-        block_hash = self.block_hash
+        tx_size: int | None | Unset
+        if isinstance(self.tx_size, Unset):
+            tx_size = UNSET
+        else:
+            tx_size = self.tx_size
 
-        block_height = self.block_height
+        block_hash: None | str | Unset
+        if isinstance(self.block_hash, Unset):
+            block_hash = UNSET
+        else:
+            block_hash = self.block_hash
 
-        total_output = self.total_output
+        block_height: int | None | Unset
+        if isinstance(self.block_height, Unset):
+            block_height = UNSET
+        else:
+            block_height = self.block_height
 
-        sent_amount = self.sent_amount
+        total_output: None | str | Unset
+        if isinstance(self.total_output, Unset):
+            total_output = UNSET
+        else:
+            total_output = self.total_output
 
-        received_amount = self.received_amount
+        sent_amount: None | str | Unset
+        if isinstance(self.sent_amount, Unset):
+            sent_amount = UNSET
+        else:
+            sent_amount = self.sent_amount
 
-        sent_assets: list[dict[str, Any]] | Unset = UNSET
-        if not isinstance(self.sent_assets, Unset):
+        received_amount: None | str | Unset
+        if isinstance(self.received_amount, Unset):
+            received_amount = UNSET
+        else:
+            received_amount = self.received_amount
+
+        sent_assets: list[dict[str, Any]] | None | Unset
+        if isinstance(self.sent_assets, Unset):
+            sent_assets = UNSET
+        elif isinstance(self.sent_assets, list):
             sent_assets = []
-            for sent_assets_item_data in self.sent_assets:
-                sent_assets_item = sent_assets_item_data.to_dict()
-                sent_assets.append(sent_assets_item)
+            for sent_assets_type_0_item_data in self.sent_assets:
+                sent_assets_type_0_item = sent_assets_type_0_item_data.to_dict()
+                sent_assets.append(sent_assets_type_0_item)
 
-        received_assets: list[dict[str, Any]] | Unset = UNSET
-        if not isinstance(self.received_assets, Unset):
+        else:
+            sent_assets = self.sent_assets
+
+        received_assets: list[dict[str, Any]] | None | Unset
+        if isinstance(self.received_assets, Unset):
+            received_assets = UNSET
+        elif isinstance(self.received_assets, list):
             received_assets = []
-            for received_assets_item_data in self.received_assets:
-                received_assets_item = received_assets_item_data.to_dict()
-                received_assets.append(received_assets_item)
+            for received_assets_type_0_item_data in self.received_assets:
+                received_assets_type_0_item = received_assets_type_0_item_data.to_dict()
+                received_assets.append(received_assets_type_0_item)
+
+        else:
+            received_assets = self.received_assets
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -153,65 +221,202 @@ class TransactionHistoryItemDto:
         from ..models.utxo_dto import UtxoDto
 
         d = dict(src_dict)
-        fee = d.pop("fee", UNSET)
 
-        deposit = d.pop("deposit", UNSET)
+        def _parse_fee(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        _inputs = d.pop("inputs", UNSET)
-        inputs: list[UtxoDto] | Unset = UNSET
-        if _inputs is not UNSET:
-            inputs = []
-            for inputs_item_data in _inputs:
-                inputs_item = UtxoDto.from_dict(inputs_item_data)
+        fee = _parse_fee(d.pop("fee", UNSET))
 
-                inputs.append(inputs_item)
+        def _parse_deposit(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        _outputs = d.pop("outputs", UNSET)
-        outputs: list[UtxoDto] | Unset = UNSET
-        if _outputs is not UNSET:
-            outputs = []
-            for outputs_item_data in _outputs:
-                outputs_item = UtxoDto.from_dict(outputs_item_data)
+        deposit = _parse_deposit(d.pop("deposit", UNSET))
 
-                outputs.append(outputs_item)
+        def _parse_inputs(data: object) -> list[UtxoDto] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                inputs_type_0 = []
+                _inputs_type_0 = data
+                for inputs_type_0_item_data in _inputs_type_0:
+                    inputs_type_0_item = UtxoDto.from_dict(inputs_type_0_item_data)
 
-        metadata = d.pop("metadata", UNSET)
+                    inputs_type_0.append(inputs_type_0_item)
 
-        tx_hash = d.pop("txHash", UNSET)
+                return inputs_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[UtxoDto] | None | Unset, data)
 
-        tx_timestamp = d.pop("txTimestamp", UNSET)
+        inputs = _parse_inputs(d.pop("inputs", UNSET))
 
-        block_epoch = d.pop("block_epoch", UNSET)
+        def _parse_outputs(data: object) -> list[UtxoDto] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                outputs_type_0 = []
+                _outputs_type_0 = data
+                for outputs_type_0_item_data in _outputs_type_0:
+                    outputs_type_0_item = UtxoDto.from_dict(outputs_type_0_item_data)
 
-        tx_size = d.pop("txSize", UNSET)
+                    outputs_type_0.append(outputs_type_0_item)
 
-        block_hash = d.pop("block_hash", UNSET)
+                return outputs_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[UtxoDto] | None | Unset, data)
 
-        block_height = d.pop("block_height", UNSET)
+        outputs = _parse_outputs(d.pop("outputs", UNSET))
 
-        total_output = d.pop("total_output", UNSET)
+        def _parse_metadata(data: object) -> Any | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(Any | None | Unset, data)
 
-        sent_amount = d.pop("sent_amount", UNSET)
+        metadata = _parse_metadata(d.pop("metadata", UNSET))
 
-        received_amount = d.pop("received_amount", UNSET)
+        def _parse_tx_hash(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        _sent_assets = d.pop("sent_assets", UNSET)
-        sent_assets: list[AssetAmountDto] | Unset = UNSET
-        if _sent_assets is not UNSET:
-            sent_assets = []
-            for sent_assets_item_data in _sent_assets:
-                sent_assets_item = AssetAmountDto.from_dict(sent_assets_item_data)
+        tx_hash = _parse_tx_hash(d.pop("txHash", UNSET))
 
-                sent_assets.append(sent_assets_item)
+        def _parse_tx_timestamp(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
 
-        _received_assets = d.pop("received_assets", UNSET)
-        received_assets: list[AssetAmountDto] | Unset = UNSET
-        if _received_assets is not UNSET:
-            received_assets = []
-            for received_assets_item_data in _received_assets:
-                received_assets_item = AssetAmountDto.from_dict(received_assets_item_data)
+        tx_timestamp = _parse_tx_timestamp(d.pop("txTimestamp", UNSET))
 
-                received_assets.append(received_assets_item)
+        def _parse_block_epoch(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        block_epoch = _parse_block_epoch(d.pop("block_epoch", UNSET))
+
+        def _parse_tx_size(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        tx_size = _parse_tx_size(d.pop("txSize", UNSET))
+
+        def _parse_block_hash(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        block_hash = _parse_block_hash(d.pop("block_hash", UNSET))
+
+        def _parse_block_height(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        block_height = _parse_block_height(d.pop("block_height", UNSET))
+
+        def _parse_total_output(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        total_output = _parse_total_output(d.pop("total_output", UNSET))
+
+        def _parse_sent_amount(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        sent_amount = _parse_sent_amount(d.pop("sent_amount", UNSET))
+
+        def _parse_received_amount(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        received_amount = _parse_received_amount(d.pop("received_amount", UNSET))
+
+        def _parse_sent_assets(data: object) -> list[AssetAmountDto] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                sent_assets_type_0 = []
+                _sent_assets_type_0 = data
+                for sent_assets_type_0_item_data in _sent_assets_type_0:
+                    sent_assets_type_0_item = AssetAmountDto.from_dict(sent_assets_type_0_item_data)
+
+                    sent_assets_type_0.append(sent_assets_type_0_item)
+
+                return sent_assets_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[AssetAmountDto] | None | Unset, data)
+
+        sent_assets = _parse_sent_assets(d.pop("sent_assets", UNSET))
+
+        def _parse_received_assets(data: object) -> list[AssetAmountDto] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                received_assets_type_0 = []
+                _received_assets_type_0 = data
+                for received_assets_type_0_item_data in _received_assets_type_0:
+                    received_assets_type_0_item = AssetAmountDto.from_dict(received_assets_type_0_item_data)
+
+                    received_assets_type_0.append(received_assets_type_0_item)
+
+                return received_assets_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[AssetAmountDto] | None | Unset, data)
+
+        received_assets = _parse_received_assets(d.pop("received_assets", UNSET))
 
         transaction_history_item_dto = cls(
             fee=fee,

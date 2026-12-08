@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -19,90 +19,164 @@ T = TypeVar("T", bound="AssetDetailedInformationDto")
 class AssetDetailedInformationDto:
     """
     Attributes:
-        asset (str | Unset):
-        policy_id (str | Unset):
-        asset_name (str | Unset):
-        asset_name_ascii (str | Unset):
-        fingerprint (str | Unset):
-        quantity (str | Unset):
-        initial_mint_tx_hash (str | Unset):
-        mint_cnt (int | Unset):
-        burn_cnt (int | Unset):
-        mint_or_burn_count (int | Unset):
-        creation_time (int | Unset):
-        onchain_metadata (str | Unset): JSON text (a serialised object), not an object: the asset's minting-transaction
-            metadata as the answering provider returns it, e.g. {"721": {...}}. Filled from Koios when the first provider
-            (yaci-store) has no metadata, on a best-effort basis; can remain null when metadata is absent, Koios is
+        asset (None | str | Unset):
+        policy_id (None | str | Unset):
+        asset_name (None | str | Unset):
+        asset_name_ascii (None | str | Unset):
+        fingerprint (None | str | Unset):
+        quantity (None | str | Unset):
+        initial_mint_tx_hash (None | str | Unset):
+        mint_cnt (int | None | Unset):
+        burn_cnt (int | None | Unset):
+        mint_or_burn_count (int | None | Unset):
+        creation_time (int | None | Unset):
+        onchain_metadata (None | str | Unset): JSON text (a serialised object), not an object: the asset's minting-
+            transaction metadata as the answering provider returns it, e.g. {"721": {...}}. Filled from Koios when the first
+            provider (yaci-store) has no metadata, on a best-effort basis; can remain null when metadata is absent, Koios is
             unavailable, or the fill fails. Decoded per-asset form: POST /api/assets/metadata.
-        cip_68_metadata (str | Unset): JSON text, not CBOR: {"<CIP-67 label>": <PlutusData in the detailed JSON schema>}
-            of the CIP-68 reference datum, as Koios returns it. Filled from Koios when the first provider (yaci-store) has
-            no metadata, on a best-effort basis; can remain null when metadata is absent, Koios is unavailable, or the fill
-            fails. Decoded form: POST /api/assets/metadata.
-        metadata (AssetMetadataDto | Unset):
-        latest_mint_tx_hash (str | Unset):
-        latest_mint_time (int | Unset):
-        holders_by_address (int | Unset):
-        holders_by_account (int | Unset):
+        cip_68_metadata (None | str | Unset): JSON text, not CBOR: {"<CIP-67 label>": <PlutusData in the detailed JSON
+            schema>} of the CIP-68 reference datum, as Koios returns it. Filled from Koios when the first provider (yaci-
+            store) has no metadata, on a best-effort basis; can remain null when metadata is absent, Koios is unavailable,
+            or the fill fails. Decoded form: POST /api/assets/metadata.
+        metadata (AssetMetadataDto | None | Unset):
+        latest_mint_tx_hash (None | str | Unset):
+        latest_mint_time (int | None | Unset):
+        holders_by_address (int | None | Unset):
+        holders_by_account (int | None | Unset):
     """
 
-    asset: str | Unset = UNSET
-    policy_id: str | Unset = UNSET
-    asset_name: str | Unset = UNSET
-    asset_name_ascii: str | Unset = UNSET
-    fingerprint: str | Unset = UNSET
-    quantity: str | Unset = UNSET
-    initial_mint_tx_hash: str | Unset = UNSET
-    mint_cnt: int | Unset = UNSET
-    burn_cnt: int | Unset = UNSET
-    mint_or_burn_count: int | Unset = UNSET
-    creation_time: int | Unset = UNSET
-    onchain_metadata: str | Unset = UNSET
-    cip_68_metadata: str | Unset = UNSET
-    metadata: AssetMetadataDto | Unset = UNSET
-    latest_mint_tx_hash: str | Unset = UNSET
-    latest_mint_time: int | Unset = UNSET
-    holders_by_address: int | Unset = UNSET
-    holders_by_account: int | Unset = UNSET
+    asset: None | str | Unset = UNSET
+    policy_id: None | str | Unset = UNSET
+    asset_name: None | str | Unset = UNSET
+    asset_name_ascii: None | str | Unset = UNSET
+    fingerprint: None | str | Unset = UNSET
+    quantity: None | str | Unset = UNSET
+    initial_mint_tx_hash: None | str | Unset = UNSET
+    mint_cnt: int | None | Unset = UNSET
+    burn_cnt: int | None | Unset = UNSET
+    mint_or_burn_count: int | None | Unset = UNSET
+    creation_time: int | None | Unset = UNSET
+    onchain_metadata: None | str | Unset = UNSET
+    cip_68_metadata: None | str | Unset = UNSET
+    metadata: AssetMetadataDto | None | Unset = UNSET
+    latest_mint_tx_hash: None | str | Unset = UNSET
+    latest_mint_time: int | None | Unset = UNSET
+    holders_by_address: int | None | Unset = UNSET
+    holders_by_account: int | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        asset = self.asset
+        from ..models.asset_metadata_dto import AssetMetadataDto
 
-        policy_id = self.policy_id
+        asset: None | str | Unset
+        if isinstance(self.asset, Unset):
+            asset = UNSET
+        else:
+            asset = self.asset
 
-        asset_name = self.asset_name
+        policy_id: None | str | Unset
+        if isinstance(self.policy_id, Unset):
+            policy_id = UNSET
+        else:
+            policy_id = self.policy_id
 
-        asset_name_ascii = self.asset_name_ascii
+        asset_name: None | str | Unset
+        if isinstance(self.asset_name, Unset):
+            asset_name = UNSET
+        else:
+            asset_name = self.asset_name
 
-        fingerprint = self.fingerprint
+        asset_name_ascii: None | str | Unset
+        if isinstance(self.asset_name_ascii, Unset):
+            asset_name_ascii = UNSET
+        else:
+            asset_name_ascii = self.asset_name_ascii
 
-        quantity = self.quantity
+        fingerprint: None | str | Unset
+        if isinstance(self.fingerprint, Unset):
+            fingerprint = UNSET
+        else:
+            fingerprint = self.fingerprint
 
-        initial_mint_tx_hash = self.initial_mint_tx_hash
+        quantity: None | str | Unset
+        if isinstance(self.quantity, Unset):
+            quantity = UNSET
+        else:
+            quantity = self.quantity
 
-        mint_cnt = self.mint_cnt
+        initial_mint_tx_hash: None | str | Unset
+        if isinstance(self.initial_mint_tx_hash, Unset):
+            initial_mint_tx_hash = UNSET
+        else:
+            initial_mint_tx_hash = self.initial_mint_tx_hash
 
-        burn_cnt = self.burn_cnt
+        mint_cnt: int | None | Unset
+        if isinstance(self.mint_cnt, Unset):
+            mint_cnt = UNSET
+        else:
+            mint_cnt = self.mint_cnt
 
-        mint_or_burn_count = self.mint_or_burn_count
+        burn_cnt: int | None | Unset
+        if isinstance(self.burn_cnt, Unset):
+            burn_cnt = UNSET
+        else:
+            burn_cnt = self.burn_cnt
 
-        creation_time = self.creation_time
+        mint_or_burn_count: int | None | Unset
+        if isinstance(self.mint_or_burn_count, Unset):
+            mint_or_burn_count = UNSET
+        else:
+            mint_or_burn_count = self.mint_or_burn_count
 
-        onchain_metadata = self.onchain_metadata
+        creation_time: int | None | Unset
+        if isinstance(self.creation_time, Unset):
+            creation_time = UNSET
+        else:
+            creation_time = self.creation_time
 
-        cip_68_metadata = self.cip_68_metadata
+        onchain_metadata: None | str | Unset
+        if isinstance(self.onchain_metadata, Unset):
+            onchain_metadata = UNSET
+        else:
+            onchain_metadata = self.onchain_metadata
 
-        metadata: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.metadata, Unset):
+        cip_68_metadata: None | str | Unset
+        if isinstance(self.cip_68_metadata, Unset):
+            cip_68_metadata = UNSET
+        else:
+            cip_68_metadata = self.cip_68_metadata
+
+        metadata: dict[str, Any] | None | Unset
+        if isinstance(self.metadata, Unset):
+            metadata = UNSET
+        elif isinstance(self.metadata, AssetMetadataDto):
             metadata = self.metadata.to_dict()
+        else:
+            metadata = self.metadata
 
-        latest_mint_tx_hash = self.latest_mint_tx_hash
+        latest_mint_tx_hash: None | str | Unset
+        if isinstance(self.latest_mint_tx_hash, Unset):
+            latest_mint_tx_hash = UNSET
+        else:
+            latest_mint_tx_hash = self.latest_mint_tx_hash
 
-        latest_mint_time = self.latest_mint_time
+        latest_mint_time: int | None | Unset
+        if isinstance(self.latest_mint_time, Unset):
+            latest_mint_time = UNSET
+        else:
+            latest_mint_time = self.latest_mint_time
 
-        holders_by_address = self.holders_by_address
+        holders_by_address: int | None | Unset
+        if isinstance(self.holders_by_address, Unset):
+            holders_by_address = UNSET
+        else:
+            holders_by_address = self.holders_by_address
 
-        holders_by_account = self.holders_by_account
+        holders_by_account: int | None | Unset
+        if isinstance(self.holders_by_account, Unset):
+            holders_by_account = UNSET
+        else:
+            holders_by_account = self.holders_by_account
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -151,46 +225,176 @@ class AssetDetailedInformationDto:
         from ..models.asset_metadata_dto import AssetMetadataDto
 
         d = dict(src_dict)
-        asset = d.pop("asset", UNSET)
 
-        policy_id = d.pop("policyId", UNSET)
+        def _parse_asset(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        asset_name = d.pop("assetName", UNSET)
+        asset = _parse_asset(d.pop("asset", UNSET))
 
-        asset_name_ascii = d.pop("assetNameAscii", UNSET)
+        def _parse_policy_id(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        fingerprint = d.pop("fingerprint", UNSET)
+        policy_id = _parse_policy_id(d.pop("policyId", UNSET))
 
-        quantity = d.pop("quantity", UNSET)
+        def _parse_asset_name(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        initial_mint_tx_hash = d.pop("initialMintTxHash", UNSET)
+        asset_name = _parse_asset_name(d.pop("assetName", UNSET))
 
-        mint_cnt = d.pop("mintCnt", UNSET)
+        def _parse_asset_name_ascii(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        burn_cnt = d.pop("burnCnt", UNSET)
+        asset_name_ascii = _parse_asset_name_ascii(d.pop("assetNameAscii", UNSET))
 
-        mint_or_burn_count = d.pop("mintOrBurnCount", UNSET)
+        def _parse_fingerprint(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        creation_time = d.pop("creationTime", UNSET)
+        fingerprint = _parse_fingerprint(d.pop("fingerprint", UNSET))
 
-        onchain_metadata = d.pop("onchainMetadata", UNSET)
+        def _parse_quantity(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        cip_68_metadata = d.pop("cip68Metadata", UNSET)
+        quantity = _parse_quantity(d.pop("quantity", UNSET))
 
-        _metadata = d.pop("metadata", UNSET)
-        metadata: AssetMetadataDto | Unset
-        if isinstance(_metadata, Unset):
-            metadata = UNSET
-        else:
-            metadata = AssetMetadataDto.from_dict(_metadata)
+        def _parse_initial_mint_tx_hash(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        latest_mint_tx_hash = d.pop("latestMintTxHash", UNSET)
+        initial_mint_tx_hash = _parse_initial_mint_tx_hash(d.pop("initialMintTxHash", UNSET))
 
-        latest_mint_time = d.pop("latestMintTime", UNSET)
+        def _parse_mint_cnt(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
 
-        holders_by_address = d.pop("holdersByAddress", UNSET)
+        mint_cnt = _parse_mint_cnt(d.pop("mintCnt", UNSET))
 
-        holders_by_account = d.pop("holdersByAccount", UNSET)
+        def _parse_burn_cnt(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        burn_cnt = _parse_burn_cnt(d.pop("burnCnt", UNSET))
+
+        def _parse_mint_or_burn_count(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        mint_or_burn_count = _parse_mint_or_burn_count(d.pop("mintOrBurnCount", UNSET))
+
+        def _parse_creation_time(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        creation_time = _parse_creation_time(d.pop("creationTime", UNSET))
+
+        def _parse_onchain_metadata(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        onchain_metadata = _parse_onchain_metadata(d.pop("onchainMetadata", UNSET))
+
+        def _parse_cip_68_metadata(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        cip_68_metadata = _parse_cip_68_metadata(d.pop("cip68Metadata", UNSET))
+
+        def _parse_metadata(data: object) -> AssetMetadataDto | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                metadata_type_0 = AssetMetadataDto.from_dict(data)
+
+                return metadata_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(AssetMetadataDto | None | Unset, data)
+
+        metadata = _parse_metadata(d.pop("metadata", UNSET))
+
+        def _parse_latest_mint_tx_hash(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        latest_mint_tx_hash = _parse_latest_mint_tx_hash(d.pop("latestMintTxHash", UNSET))
+
+        def _parse_latest_mint_time(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        latest_mint_time = _parse_latest_mint_time(d.pop("latestMintTime", UNSET))
+
+        def _parse_holders_by_address(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        holders_by_address = _parse_holders_by_address(d.pop("holdersByAddress", UNSET))
+
+        def _parse_holders_by_account(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        holders_by_account = _parse_holders_by_account(d.pop("holdersByAccount", UNSET))
 
         asset_detailed_information_dto = cls(
             asset=asset,

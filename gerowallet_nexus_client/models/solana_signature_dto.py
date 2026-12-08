@@ -16,24 +16,32 @@ class SolanaSignatureDto:
     """Transaction signature touching an address
 
     Attributes:
-        signature (str | Unset): Transaction signature (base58, 64 bytes)
-        slot (int | Unset): Slot the transaction landed in Example: 312345678.
+        signature (None | str | Unset): Transaction signature (base58, 64 bytes)
+        slot (int | None | Unset): Slot the transaction landed in Example: 312345678.
         block_time (int | None | Unset): Block time, Unix seconds; null when unknown Example: 1731456000.
-        success (bool | Unset): False when the transaction failed (it still paid its fee)
+        success (bool | None | Unset): False when the transaction failed (it still paid its fee)
         fee (int | None | Unset): Fee in lamports; null when the RPC fallback answered Example: 5000.
     """
 
-    signature: str | Unset = UNSET
-    slot: int | Unset = UNSET
+    signature: None | str | Unset = UNSET
+    slot: int | None | Unset = UNSET
     block_time: int | None | Unset = UNSET
-    success: bool | Unset = UNSET
+    success: bool | None | Unset = UNSET
     fee: int | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        signature = self.signature
+        signature: None | str | Unset
+        if isinstance(self.signature, Unset):
+            signature = UNSET
+        else:
+            signature = self.signature
 
-        slot = self.slot
+        slot: int | None | Unset
+        if isinstance(self.slot, Unset):
+            slot = UNSET
+        else:
+            slot = self.slot
 
         block_time: int | None | Unset
         if isinstance(self.block_time, Unset):
@@ -41,7 +49,11 @@ class SolanaSignatureDto:
         else:
             block_time = self.block_time
 
-        success = self.success
+        success: bool | None | Unset
+        if isinstance(self.success, Unset):
+            success = UNSET
+        else:
+            success = self.success
 
         fee: int | None | Unset
         if isinstance(self.fee, Unset):
@@ -68,9 +80,24 @@ class SolanaSignatureDto:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        signature = d.pop("signature", UNSET)
 
-        slot = d.pop("slot", UNSET)
+        def _parse_signature(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        signature = _parse_signature(d.pop("signature", UNSET))
+
+        def _parse_slot(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        slot = _parse_slot(d.pop("slot", UNSET))
 
         def _parse_block_time(data: object) -> int | None | Unset:
             if data is None:
@@ -81,7 +108,14 @@ class SolanaSignatureDto:
 
         block_time = _parse_block_time(d.pop("blockTime", UNSET))
 
-        success = d.pop("success", UNSET)
+        def _parse_success(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        success = _parse_success(d.pop("success", UNSET))
 
         def _parse_fee(data: object) -> int | None | Unset:
             if data is None:

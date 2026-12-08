@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -20,51 +20,88 @@ class MarketDataLossHarvestToken:
     """A held token with bought lots below their cost at today's price.
 
     Attributes:
-        unit (str | Unset):
-        display_name (str | Unset):
-        held_quantity (float | Unset):
-        current_price_ada (float | Unset):
-        quantity_at_loss (float | Unset):
-        cost_of_quantity_at_loss_ada (float | Unset):
-        unrealized_loss_ada (float | Unset):
-        realized_if_sold_ada (float | Unset):
-        lots_at_loss (list[MarketDataOpenLot] | Unset):
+        unit (None | str | Unset):
+        display_name (None | str | Unset):
+        held_quantity (float | None | Unset):
+        current_price_ada (float | None | Unset):
+        quantity_at_loss (float | None | Unset):
+        cost_of_quantity_at_loss_ada (float | None | Unset):
+        unrealized_loss_ada (float | None | Unset):
+        realized_if_sold_ada (float | None | Unset):
+        lots_at_loss (list[MarketDataOpenLot] | None | Unset):
     """
 
-    unit: str | Unset = UNSET
-    display_name: str | Unset = UNSET
-    held_quantity: float | Unset = UNSET
-    current_price_ada: float | Unset = UNSET
-    quantity_at_loss: float | Unset = UNSET
-    cost_of_quantity_at_loss_ada: float | Unset = UNSET
-    unrealized_loss_ada: float | Unset = UNSET
-    realized_if_sold_ada: float | Unset = UNSET
-    lots_at_loss: list[MarketDataOpenLot] | Unset = UNSET
+    unit: None | str | Unset = UNSET
+    display_name: None | str | Unset = UNSET
+    held_quantity: float | None | Unset = UNSET
+    current_price_ada: float | None | Unset = UNSET
+    quantity_at_loss: float | None | Unset = UNSET
+    cost_of_quantity_at_loss_ada: float | None | Unset = UNSET
+    unrealized_loss_ada: float | None | Unset = UNSET
+    realized_if_sold_ada: float | None | Unset = UNSET
+    lots_at_loss: list[MarketDataOpenLot] | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        unit = self.unit
+        unit: None | str | Unset
+        if isinstance(self.unit, Unset):
+            unit = UNSET
+        else:
+            unit = self.unit
 
-        display_name = self.display_name
+        display_name: None | str | Unset
+        if isinstance(self.display_name, Unset):
+            display_name = UNSET
+        else:
+            display_name = self.display_name
 
-        held_quantity = self.held_quantity
+        held_quantity: float | None | Unset
+        if isinstance(self.held_quantity, Unset):
+            held_quantity = UNSET
+        else:
+            held_quantity = self.held_quantity
 
-        current_price_ada = self.current_price_ada
+        current_price_ada: float | None | Unset
+        if isinstance(self.current_price_ada, Unset):
+            current_price_ada = UNSET
+        else:
+            current_price_ada = self.current_price_ada
 
-        quantity_at_loss = self.quantity_at_loss
+        quantity_at_loss: float | None | Unset
+        if isinstance(self.quantity_at_loss, Unset):
+            quantity_at_loss = UNSET
+        else:
+            quantity_at_loss = self.quantity_at_loss
 
-        cost_of_quantity_at_loss_ada = self.cost_of_quantity_at_loss_ada
+        cost_of_quantity_at_loss_ada: float | None | Unset
+        if isinstance(self.cost_of_quantity_at_loss_ada, Unset):
+            cost_of_quantity_at_loss_ada = UNSET
+        else:
+            cost_of_quantity_at_loss_ada = self.cost_of_quantity_at_loss_ada
 
-        unrealized_loss_ada = self.unrealized_loss_ada
+        unrealized_loss_ada: float | None | Unset
+        if isinstance(self.unrealized_loss_ada, Unset):
+            unrealized_loss_ada = UNSET
+        else:
+            unrealized_loss_ada = self.unrealized_loss_ada
 
-        realized_if_sold_ada = self.realized_if_sold_ada
+        realized_if_sold_ada: float | None | Unset
+        if isinstance(self.realized_if_sold_ada, Unset):
+            realized_if_sold_ada = UNSET
+        else:
+            realized_if_sold_ada = self.realized_if_sold_ada
 
-        lots_at_loss: list[dict[str, Any]] | Unset = UNSET
-        if not isinstance(self.lots_at_loss, Unset):
+        lots_at_loss: list[dict[str, Any]] | None | Unset
+        if isinstance(self.lots_at_loss, Unset):
+            lots_at_loss = UNSET
+        elif isinstance(self.lots_at_loss, list):
             lots_at_loss = []
-            for lots_at_loss_item_data in self.lots_at_loss:
-                lots_at_loss_item = lots_at_loss_item_data.to_dict()
-                lots_at_loss.append(lots_at_loss_item)
+            for lots_at_loss_type_0_item_data in self.lots_at_loss:
+                lots_at_loss_type_0_item = lots_at_loss_type_0_item_data.to_dict()
+                lots_at_loss.append(lots_at_loss_type_0_item)
+
+        else:
+            lots_at_loss = self.lots_at_loss
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -95,30 +132,100 @@ class MarketDataLossHarvestToken:
         from ..models.market_data_open_lot import MarketDataOpenLot
 
         d = dict(src_dict)
-        unit = d.pop("unit", UNSET)
 
-        display_name = d.pop("displayName", UNSET)
+        def _parse_unit(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        held_quantity = d.pop("heldQuantity", UNSET)
+        unit = _parse_unit(d.pop("unit", UNSET))
 
-        current_price_ada = d.pop("currentPriceAda", UNSET)
+        def _parse_display_name(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        quantity_at_loss = d.pop("quantityAtLoss", UNSET)
+        display_name = _parse_display_name(d.pop("displayName", UNSET))
 
-        cost_of_quantity_at_loss_ada = d.pop("costOfQuantityAtLossAda", UNSET)
+        def _parse_held_quantity(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
 
-        unrealized_loss_ada = d.pop("unrealizedLossAda", UNSET)
+        held_quantity = _parse_held_quantity(d.pop("heldQuantity", UNSET))
 
-        realized_if_sold_ada = d.pop("realizedIfSoldAda", UNSET)
+        def _parse_current_price_ada(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
 
-        _lots_at_loss = d.pop("lotsAtLoss", UNSET)
-        lots_at_loss: list[MarketDataOpenLot] | Unset = UNSET
-        if _lots_at_loss is not UNSET:
-            lots_at_loss = []
-            for lots_at_loss_item_data in _lots_at_loss:
-                lots_at_loss_item = MarketDataOpenLot.from_dict(lots_at_loss_item_data)
+        current_price_ada = _parse_current_price_ada(d.pop("currentPriceAda", UNSET))
 
-                lots_at_loss.append(lots_at_loss_item)
+        def _parse_quantity_at_loss(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
+
+        quantity_at_loss = _parse_quantity_at_loss(d.pop("quantityAtLoss", UNSET))
+
+        def _parse_cost_of_quantity_at_loss_ada(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
+
+        cost_of_quantity_at_loss_ada = _parse_cost_of_quantity_at_loss_ada(d.pop("costOfQuantityAtLossAda", UNSET))
+
+        def _parse_unrealized_loss_ada(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
+
+        unrealized_loss_ada = _parse_unrealized_loss_ada(d.pop("unrealizedLossAda", UNSET))
+
+        def _parse_realized_if_sold_ada(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
+
+        realized_if_sold_ada = _parse_realized_if_sold_ada(d.pop("realizedIfSoldAda", UNSET))
+
+        def _parse_lots_at_loss(data: object) -> list[MarketDataOpenLot] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                lots_at_loss_type_0 = []
+                _lots_at_loss_type_0 = data
+                for lots_at_loss_type_0_item_data in _lots_at_loss_type_0:
+                    lots_at_loss_type_0_item = MarketDataOpenLot.from_dict(lots_at_loss_type_0_item_data)
+
+                    lots_at_loss_type_0.append(lots_at_loss_type_0_item)
+
+                return lots_at_loss_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[MarketDataOpenLot] | None | Unset, data)
+
+        lots_at_loss = _parse_lots_at_loss(d.pop("lotsAtLoss", UNSET))
 
         market_data_loss_harvest_token = cls(
             unit=unit,

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -16,23 +16,35 @@ class AccountHistoryDto:
     """A stake account's snapshot for one epoch
 
     Attributes:
-        epoch (int | Unset): Epoch the snapshot was taken for Example: 550.
-        active_stake (str | Unset): Active stake in lovelace at that epoch's snapshot Example: 4108712345678.
-        pool_id (str | Unset): Pool the account was delegated to for that epoch, bech32 Example:
+        epoch (int | None | Unset): Epoch the snapshot was taken for Example: 550.
+        active_stake (None | str | Unset): Active stake in lovelace at that epoch's snapshot Example: 4108712345678.
+        pool_id (None | str | Unset): Pool the account was delegated to for that epoch, bech32 Example:
             pool1pu5jlj4q9w9jlxeu370a3c9myx47md5j5m2str0naunn2q3lkdy.
     """
 
-    epoch: int | Unset = UNSET
-    active_stake: str | Unset = UNSET
-    pool_id: str | Unset = UNSET
+    epoch: int | None | Unset = UNSET
+    active_stake: None | str | Unset = UNSET
+    pool_id: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        epoch = self.epoch
+        epoch: int | None | Unset
+        if isinstance(self.epoch, Unset):
+            epoch = UNSET
+        else:
+            epoch = self.epoch
 
-        active_stake = self.active_stake
+        active_stake: None | str | Unset
+        if isinstance(self.active_stake, Unset):
+            active_stake = UNSET
+        else:
+            active_stake = self.active_stake
 
-        pool_id = self.pool_id
+        pool_id: None | str | Unset
+        if isinstance(self.pool_id, Unset):
+            pool_id = UNSET
+        else:
+            pool_id = self.pool_id
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -49,11 +61,33 @@ class AccountHistoryDto:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        epoch = d.pop("epoch", UNSET)
 
-        active_stake = d.pop("activeStake", UNSET)
+        def _parse_epoch(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
 
-        pool_id = d.pop("poolId", UNSET)
+        epoch = _parse_epoch(d.pop("epoch", UNSET))
+
+        def _parse_active_stake(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        active_stake = _parse_active_stake(d.pop("activeStake", UNSET))
+
+        def _parse_pool_id(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        pool_id = _parse_pool_id(d.pop("poolId", UNSET))
 
         account_history_dto = cls(
             epoch=epoch,

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -19,19 +19,24 @@ T = TypeVar("T", bound="RegistryMetadataResponse")
 class RegistryMetadataResponse:
     """
     Attributes:
-        subjects (list[RegistryAssetMetadataDto] | Unset):
+        subjects (list[RegistryAssetMetadataDto] | None | Unset):
     """
 
-    subjects: list[RegistryAssetMetadataDto] | Unset = UNSET
+    subjects: list[RegistryAssetMetadataDto] | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        subjects: list[dict[str, Any]] | Unset = UNSET
-        if not isinstance(self.subjects, Unset):
+        subjects: list[dict[str, Any]] | None | Unset
+        if isinstance(self.subjects, Unset):
+            subjects = UNSET
+        elif isinstance(self.subjects, list):
             subjects = []
-            for subjects_item_data in self.subjects:
-                subjects_item = subjects_item_data.to_dict()
-                subjects.append(subjects_item)
+            for subjects_type_0_item_data in self.subjects:
+                subjects_type_0_item = subjects_type_0_item_data.to_dict()
+                subjects.append(subjects_type_0_item)
+
+        else:
+            subjects = self.subjects
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -46,14 +51,28 @@ class RegistryMetadataResponse:
         from ..models.registry_asset_metadata_dto import RegistryAssetMetadataDto
 
         d = dict(src_dict)
-        _subjects = d.pop("subjects", UNSET)
-        subjects: list[RegistryAssetMetadataDto] | Unset = UNSET
-        if _subjects is not UNSET:
-            subjects = []
-            for subjects_item_data in _subjects:
-                subjects_item = RegistryAssetMetadataDto.from_dict(subjects_item_data)
 
-                subjects.append(subjects_item)
+        def _parse_subjects(data: object) -> list[RegistryAssetMetadataDto] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                subjects_type_0 = []
+                _subjects_type_0 = data
+                for subjects_type_0_item_data in _subjects_type_0:
+                    subjects_type_0_item = RegistryAssetMetadataDto.from_dict(subjects_type_0_item_data)
+
+                    subjects_type_0.append(subjects_type_0_item)
+
+                return subjects_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[RegistryAssetMetadataDto] | None | Unset, data)
+
+        subjects = _parse_subjects(d.pop("subjects", UNSET))
 
         registry_metadata_response = cls(
             subjects=subjects,

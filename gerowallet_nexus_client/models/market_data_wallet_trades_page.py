@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -22,50 +22,81 @@ class MarketDataWalletTradesPage:
     """One page of the wallet's trades of one token against ADA.
 
     Attributes:
-        stake_address (str | Unset):
-        computed_at (int | Unset): When the list was computed, unix seconds. Pages of one list share it. For a WINDOWED
-            scan, when this page was read.
-        indexed_from (int | Unset): Start of the indexer's own history, unix seconds. Before it, direct pool swaps are
-            not listed (see coverage).
-        items (list[MarketDataWalletTrade] | Unset):
-        next_cursor (str | Unset): Opaque cursor for the next page, null on the last page.
-        coverage (MarketDataWalletTradesCoverage | Unset): What the list includes and what it deliberately leaves out.
-            The same on every page.
-        scan (MarketDataScan | Unset): How the page was read.
+        stake_address (None | str | Unset):
+        computed_at (int | None | Unset): When the list was computed, unix seconds. Pages of one list share it. For a
+            WINDOWED scan, when this page was read.
+        indexed_from (int | None | Unset): Start of the indexer's own history, unix seconds. Before it, direct pool
+            swaps are not listed (see coverage).
+        items (list[MarketDataWalletTrade] | None | Unset):
+        next_cursor (None | str | Unset): Opaque cursor for the next page, null on the last page.
+        coverage (MarketDataWalletTradesCoverage | None | Unset):
+        scan (MarketDataScan | None | Unset):
     """
 
-    stake_address: str | Unset = UNSET
-    computed_at: int | Unset = UNSET
-    indexed_from: int | Unset = UNSET
-    items: list[MarketDataWalletTrade] | Unset = UNSET
-    next_cursor: str | Unset = UNSET
-    coverage: MarketDataWalletTradesCoverage | Unset = UNSET
-    scan: MarketDataScan | Unset = UNSET
+    stake_address: None | str | Unset = UNSET
+    computed_at: int | None | Unset = UNSET
+    indexed_from: int | None | Unset = UNSET
+    items: list[MarketDataWalletTrade] | None | Unset = UNSET
+    next_cursor: None | str | Unset = UNSET
+    coverage: MarketDataWalletTradesCoverage | None | Unset = UNSET
+    scan: MarketDataScan | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        stake_address = self.stake_address
+        from ..models.market_data_scan import MarketDataScan
+        from ..models.market_data_wallet_trades_coverage import MarketDataWalletTradesCoverage
 
-        computed_at = self.computed_at
+        stake_address: None | str | Unset
+        if isinstance(self.stake_address, Unset):
+            stake_address = UNSET
+        else:
+            stake_address = self.stake_address
 
-        indexed_from = self.indexed_from
+        computed_at: int | None | Unset
+        if isinstance(self.computed_at, Unset):
+            computed_at = UNSET
+        else:
+            computed_at = self.computed_at
 
-        items: list[dict[str, Any]] | Unset = UNSET
-        if not isinstance(self.items, Unset):
+        indexed_from: int | None | Unset
+        if isinstance(self.indexed_from, Unset):
+            indexed_from = UNSET
+        else:
+            indexed_from = self.indexed_from
+
+        items: list[dict[str, Any]] | None | Unset
+        if isinstance(self.items, Unset):
+            items = UNSET
+        elif isinstance(self.items, list):
             items = []
-            for items_item_data in self.items:
-                items_item = items_item_data.to_dict()
-                items.append(items_item)
+            for items_type_0_item_data in self.items:
+                items_type_0_item = items_type_0_item_data.to_dict()
+                items.append(items_type_0_item)
 
-        next_cursor = self.next_cursor
+        else:
+            items = self.items
 
-        coverage: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.coverage, Unset):
+        next_cursor: None | str | Unset
+        if isinstance(self.next_cursor, Unset):
+            next_cursor = UNSET
+        else:
+            next_cursor = self.next_cursor
+
+        coverage: dict[str, Any] | None | Unset
+        if isinstance(self.coverage, Unset):
+            coverage = UNSET
+        elif isinstance(self.coverage, MarketDataWalletTradesCoverage):
             coverage = self.coverage.to_dict()
+        else:
+            coverage = self.coverage
 
-        scan: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.scan, Unset):
+        scan: dict[str, Any] | None | Unset
+        if isinstance(self.scan, Unset):
+            scan = UNSET
+        elif isinstance(self.scan, MarketDataScan):
             scan = self.scan.to_dict()
+        else:
+            scan = self.scan
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -94,36 +125,98 @@ class MarketDataWalletTradesPage:
         from ..models.market_data_wallet_trades_coverage import MarketDataWalletTradesCoverage
 
         d = dict(src_dict)
-        stake_address = d.pop("stakeAddress", UNSET)
 
-        computed_at = d.pop("computedAt", UNSET)
+        def _parse_stake_address(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        indexed_from = d.pop("indexedFrom", UNSET)
+        stake_address = _parse_stake_address(d.pop("stakeAddress", UNSET))
 
-        _items = d.pop("items", UNSET)
-        items: list[MarketDataWalletTrade] | Unset = UNSET
-        if _items is not UNSET:
-            items = []
-            for items_item_data in _items:
-                items_item = MarketDataWalletTrade.from_dict(items_item_data)
+        def _parse_computed_at(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
 
-                items.append(items_item)
+        computed_at = _parse_computed_at(d.pop("computedAt", UNSET))
 
-        next_cursor = d.pop("nextCursor", UNSET)
+        def _parse_indexed_from(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
 
-        _coverage = d.pop("coverage", UNSET)
-        coverage: MarketDataWalletTradesCoverage | Unset
-        if isinstance(_coverage, Unset):
-            coverage = UNSET
-        else:
-            coverage = MarketDataWalletTradesCoverage.from_dict(_coverage)
+        indexed_from = _parse_indexed_from(d.pop("indexedFrom", UNSET))
 
-        _scan = d.pop("scan", UNSET)
-        scan: MarketDataScan | Unset
-        if isinstance(_scan, Unset):
-            scan = UNSET
-        else:
-            scan = MarketDataScan.from_dict(_scan)
+        def _parse_items(data: object) -> list[MarketDataWalletTrade] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                items_type_0 = []
+                _items_type_0 = data
+                for items_type_0_item_data in _items_type_0:
+                    items_type_0_item = MarketDataWalletTrade.from_dict(items_type_0_item_data)
+
+                    items_type_0.append(items_type_0_item)
+
+                return items_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[MarketDataWalletTrade] | None | Unset, data)
+
+        items = _parse_items(d.pop("items", UNSET))
+
+        def _parse_next_cursor(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        next_cursor = _parse_next_cursor(d.pop("nextCursor", UNSET))
+
+        def _parse_coverage(data: object) -> MarketDataWalletTradesCoverage | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                coverage_type_0 = MarketDataWalletTradesCoverage.from_dict(data)
+
+                return coverage_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(MarketDataWalletTradesCoverage | None | Unset, data)
+
+        coverage = _parse_coverage(d.pop("coverage", UNSET))
+
+        def _parse_scan(data: object) -> MarketDataScan | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                scan_type_0 = MarketDataScan.from_dict(data)
+
+                return scan_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(MarketDataScan | None | Unset, data)
+
+        scan = _parse_scan(d.pop("scan", UNSET))
 
         market_data_wallet_trades_page = cls(
             stake_address=stake_address,

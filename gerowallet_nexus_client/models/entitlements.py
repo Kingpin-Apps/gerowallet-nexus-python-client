@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -16,15 +16,19 @@ class Entitlements:
     """Add-on grants carried by the key itself.
 
     Attributes:
-        transaction_builder (bool | Unset): The key's own transactionBuilder grant: true granted, false denied, null
-            when the key inherits from the owner's subscription instead.
+        transaction_builder (bool | None | Unset): The key's own transactionBuilder grant: true granted, false denied,
+            null when the key inherits from the owner's subscription instead.
     """
 
-    transaction_builder: bool | Unset = UNSET
+    transaction_builder: bool | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        transaction_builder = self.transaction_builder
+        transaction_builder: bool | None | Unset
+        if isinstance(self.transaction_builder, Unset):
+            transaction_builder = UNSET
+        else:
+            transaction_builder = self.transaction_builder
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -37,7 +41,15 @@ class Entitlements:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        transaction_builder = d.pop("transactionBuilder", UNSET)
+
+        def _parse_transaction_builder(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        transaction_builder = _parse_transaction_builder(d.pop("transactionBuilder", UNSET))
 
         entitlements = cls(
             transaction_builder=transaction_builder,

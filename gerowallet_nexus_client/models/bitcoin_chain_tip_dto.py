@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -16,50 +16,90 @@ class BitcoinChainTipDto:
     """Bitcoin chain tip and sync state
 
     Attributes:
-        chain (str | Unset): Network identifier (main, test, signet, regtest, testnet4)
-        blocks (int | Unset): Block height of the local best chain
-        headers (int | Unset): Header height (may be ahead of blocks during sync)
-        bestblockhash (str | Unset): Best block hash
-        time (int | Unset): Block timestamp at the tip (epoch seconds)
-        difficulty (float | Unset): Difficulty at the tip
-        verificationprogress (float | Unset): Estimated proportion of chain verified, 0..1
-        initialblockdownload (bool | Unset): True while the node is in initial block download
-        chainwork (str | Unset): Cumulative chainwork as hex
-        pruned (bool | Unset): Whether bitcoind is pruned
+        chain (None | str | Unset): Network identifier (main, test, signet, regtest, testnet4)
+        blocks (int | None | Unset): Block height of the local best chain
+        headers (int | None | Unset): Header height (may be ahead of blocks during sync)
+        bestblockhash (None | str | Unset): Best block hash
+        time (int | None | Unset): Block timestamp at the tip (epoch seconds)
+        difficulty (float | None | Unset): Difficulty at the tip
+        verificationprogress (float | None | Unset): Estimated proportion of chain verified, 0..1
+        initialblockdownload (bool | None | Unset): True while the node is in initial block download
+        chainwork (None | str | Unset): Cumulative chainwork as hex
+        pruned (bool | None | Unset): Whether bitcoind is pruned
     """
 
-    chain: str | Unset = UNSET
-    blocks: int | Unset = UNSET
-    headers: int | Unset = UNSET
-    bestblockhash: str | Unset = UNSET
-    time: int | Unset = UNSET
-    difficulty: float | Unset = UNSET
-    verificationprogress: float | Unset = UNSET
-    initialblockdownload: bool | Unset = UNSET
-    chainwork: str | Unset = UNSET
-    pruned: bool | Unset = UNSET
+    chain: None | str | Unset = UNSET
+    blocks: int | None | Unset = UNSET
+    headers: int | None | Unset = UNSET
+    bestblockhash: None | str | Unset = UNSET
+    time: int | None | Unset = UNSET
+    difficulty: float | None | Unset = UNSET
+    verificationprogress: float | None | Unset = UNSET
+    initialblockdownload: bool | None | Unset = UNSET
+    chainwork: None | str | Unset = UNSET
+    pruned: bool | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        chain = self.chain
+        chain: None | str | Unset
+        if isinstance(self.chain, Unset):
+            chain = UNSET
+        else:
+            chain = self.chain
 
-        blocks = self.blocks
+        blocks: int | None | Unset
+        if isinstance(self.blocks, Unset):
+            blocks = UNSET
+        else:
+            blocks = self.blocks
 
-        headers = self.headers
+        headers: int | None | Unset
+        if isinstance(self.headers, Unset):
+            headers = UNSET
+        else:
+            headers = self.headers
 
-        bestblockhash = self.bestblockhash
+        bestblockhash: None | str | Unset
+        if isinstance(self.bestblockhash, Unset):
+            bestblockhash = UNSET
+        else:
+            bestblockhash = self.bestblockhash
 
-        time = self.time
+        time: int | None | Unset
+        if isinstance(self.time, Unset):
+            time = UNSET
+        else:
+            time = self.time
 
-        difficulty = self.difficulty
+        difficulty: float | None | Unset
+        if isinstance(self.difficulty, Unset):
+            difficulty = UNSET
+        else:
+            difficulty = self.difficulty
 
-        verificationprogress = self.verificationprogress
+        verificationprogress: float | None | Unset
+        if isinstance(self.verificationprogress, Unset):
+            verificationprogress = UNSET
+        else:
+            verificationprogress = self.verificationprogress
 
-        initialblockdownload = self.initialblockdownload
+        initialblockdownload: bool | None | Unset
+        if isinstance(self.initialblockdownload, Unset):
+            initialblockdownload = UNSET
+        else:
+            initialblockdownload = self.initialblockdownload
 
-        chainwork = self.chainwork
+        chainwork: None | str | Unset
+        if isinstance(self.chainwork, Unset):
+            chainwork = UNSET
+        else:
+            chainwork = self.chainwork
 
-        pruned = self.pruned
+        pruned: bool | None | Unset
+        if isinstance(self.pruned, Unset):
+            pruned = UNSET
+        else:
+            pruned = self.pruned
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -90,25 +130,96 @@ class BitcoinChainTipDto:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        chain = d.pop("chain", UNSET)
 
-        blocks = d.pop("blocks", UNSET)
+        def _parse_chain(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        headers = d.pop("headers", UNSET)
+        chain = _parse_chain(d.pop("chain", UNSET))
 
-        bestblockhash = d.pop("bestblockhash", UNSET)
+        def _parse_blocks(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
 
-        time = d.pop("time", UNSET)
+        blocks = _parse_blocks(d.pop("blocks", UNSET))
 
-        difficulty = d.pop("difficulty", UNSET)
+        def _parse_headers(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
 
-        verificationprogress = d.pop("verificationprogress", UNSET)
+        headers = _parse_headers(d.pop("headers", UNSET))
 
-        initialblockdownload = d.pop("initialblockdownload", UNSET)
+        def _parse_bestblockhash(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        chainwork = d.pop("chainwork", UNSET)
+        bestblockhash = _parse_bestblockhash(d.pop("bestblockhash", UNSET))
 
-        pruned = d.pop("pruned", UNSET)
+        def _parse_time(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        time = _parse_time(d.pop("time", UNSET))
+
+        def _parse_difficulty(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
+
+        difficulty = _parse_difficulty(d.pop("difficulty", UNSET))
+
+        def _parse_verificationprogress(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
+
+        verificationprogress = _parse_verificationprogress(d.pop("verificationprogress", UNSET))
+
+        def _parse_initialblockdownload(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        initialblockdownload = _parse_initialblockdownload(d.pop("initialblockdownload", UNSET))
+
+        def _parse_chainwork(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        chainwork = _parse_chainwork(d.pop("chainwork", UNSET))
+
+        def _parse_pruned(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        pruned = _parse_pruned(d.pop("pruned", UNSET))
 
         bitcoin_chain_tip_dto = cls(
             chain=chain,

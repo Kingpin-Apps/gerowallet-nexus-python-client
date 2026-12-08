@@ -21,33 +21,47 @@ class SolanaSimulationDto:
     """Simulation of a transaction: outcome, logs and the requested accounts before and after
 
     Attributes:
-        slot (int | Unset): Slot the simulation ran at Example: 312345679.
-        success (bool | Unset):
-        err (Any | Unset):
+        slot (int | None | Unset): Slot the simulation ran at Example: 312345679.
+        success (bool | None | Unset):
+        err (Any | None | Unset): The runtime error when success is false, as returned by RPC
         logs (list[str] | None | Unset): Program log lines (the node truncates long logs)
         units_consumed (int | None | Unset): Compute units the transaction consumed
-        before (SolanaAccountsDto | Unset): Accounts read together at one slot (commitment: confirmed), in the order
-            requested
+        before (None | SolanaAccountsDto | Unset): The requested accounts as they were before the simulation (read just
+            before it)
         after (list[SolanaAccountDto] | None | Unset): The requested accounts as the simulation left them (at `slot`),
             in the order requested. Null when the simulation failed. An account the transaction did not load is given as it
             was before (unchanged); a closed account appears with 0 lamports
     """
 
-    slot: int | Unset = UNSET
-    success: bool | Unset = UNSET
-    err: Any | Unset = UNSET
+    slot: int | None | Unset = UNSET
+    success: bool | None | Unset = UNSET
+    err: Any | None | Unset = UNSET
     logs: list[str] | None | Unset = UNSET
     units_consumed: int | None | Unset = UNSET
-    before: SolanaAccountsDto | Unset = UNSET
+    before: None | SolanaAccountsDto | Unset = UNSET
     after: list[SolanaAccountDto] | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        slot = self.slot
+        from ..models.solana_accounts_dto import SolanaAccountsDto
 
-        success = self.success
+        slot: int | None | Unset
+        if isinstance(self.slot, Unset):
+            slot = UNSET
+        else:
+            slot = self.slot
 
-        err = self.err
+        success: bool | None | Unset
+        if isinstance(self.success, Unset):
+            success = UNSET
+        else:
+            success = self.success
+
+        err: Any | None | Unset
+        if isinstance(self.err, Unset):
+            err = UNSET
+        else:
+            err = self.err
 
         logs: list[str] | None | Unset
         if isinstance(self.logs, Unset):
@@ -64,9 +78,13 @@ class SolanaSimulationDto:
         else:
             units_consumed = self.units_consumed
 
-        before: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.before, Unset):
+        before: dict[str, Any] | None | Unset
+        if isinstance(self.before, Unset):
+            before = UNSET
+        elif isinstance(self.before, SolanaAccountsDto):
             before = self.before.to_dict()
+        else:
+            before = self.before
 
         after: list[dict[str, Any]] | None | Unset
         if isinstance(self.after, Unset):
@@ -106,11 +124,33 @@ class SolanaSimulationDto:
         from ..models.solana_accounts_dto import SolanaAccountsDto
 
         d = dict(src_dict)
-        slot = d.pop("slot", UNSET)
 
-        success = d.pop("success", UNSET)
+        def _parse_slot(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
 
-        err = d.pop("err", UNSET)
+        slot = _parse_slot(d.pop("slot", UNSET))
+
+        def _parse_success(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        success = _parse_success(d.pop("success", UNSET))
+
+        def _parse_err(data: object) -> Any | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(Any | None | Unset, data)
+
+        err = _parse_err(d.pop("err", UNSET))
 
         def _parse_logs(data: object) -> list[str] | None | Unset:
             if data is None:
@@ -138,12 +178,22 @@ class SolanaSimulationDto:
 
         units_consumed = _parse_units_consumed(d.pop("unitsConsumed", UNSET))
 
-        _before = d.pop("before", UNSET)
-        before: SolanaAccountsDto | Unset
-        if isinstance(_before, Unset):
-            before = UNSET
-        else:
-            before = SolanaAccountsDto.from_dict(_before)
+        def _parse_before(data: object) -> None | SolanaAccountsDto | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                before_type_0 = SolanaAccountsDto.from_dict(data)
+
+                return before_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | SolanaAccountsDto | Unset, data)
+
+        before = _parse_before(d.pop("before", UNSET))
 
         def _parse_after(data: object) -> list[SolanaAccountDto] | None | Unset:
             if data is None:

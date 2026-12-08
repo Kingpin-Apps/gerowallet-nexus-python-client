@@ -6,17 +6,12 @@ from typing import Any, TypeVar
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-T = TypeVar("T", bound="BulkDatumsResponseDtoData")
+T = TypeVar("T", bound="TaxBalancesResponseUtxoType0")
 
 
 @_attrs_define
-class BulkDatumsResponseDtoData:
-    """Datum hash to hex-encoded CBOR. Every requested hash is present; a hash with no datum on chain maps to null.
-
-    Example:
-        {'5a595ce795815e81d22a1a522cf3987d546dc5bb016de61b002edd63a5413ec4': 'd8799f00ff'}
-
-    """
+class TaxBalancesResponseUtxoType0:
+    """Raw units per unit (lovelace, or policy id + asset name hex), as integer strings"""
 
     additional_properties: dict[str, str] = _attrs_field(init=False, factory=dict)
 
@@ -30,10 +25,10 @@ class BulkDatumsResponseDtoData:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        bulk_datums_response_dto_data = cls()
+        tax_balances_response_utxo_type_0 = cls()
 
-        bulk_datums_response_dto_data.additional_properties = d
-        return bulk_datums_response_dto_data
+        tax_balances_response_utxo_type_0.additional_properties = d
+        return tax_balances_response_utxo_type_0
 
     @property
     def additional_keys(self) -> list[str]:

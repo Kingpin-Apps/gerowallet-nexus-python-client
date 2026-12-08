@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -19,19 +19,24 @@ T = TypeVar("T", bound="MarketDataTaxOrderOutputsRequest")
 class MarketDataTaxOrderOutputsRequest:
     """
     Attributes:
-        out_refs (list[MarketDataOutRefDto] | Unset):
+        out_refs (list[MarketDataOutRefDto] | None | Unset):
     """
 
-    out_refs: list[MarketDataOutRefDto] | Unset = UNSET
+    out_refs: list[MarketDataOutRefDto] | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        out_refs: list[dict[str, Any]] | Unset = UNSET
-        if not isinstance(self.out_refs, Unset):
+        out_refs: list[dict[str, Any]] | None | Unset
+        if isinstance(self.out_refs, Unset):
+            out_refs = UNSET
+        elif isinstance(self.out_refs, list):
             out_refs = []
-            for out_refs_item_data in self.out_refs:
-                out_refs_item = out_refs_item_data.to_dict()
-                out_refs.append(out_refs_item)
+            for out_refs_type_0_item_data in self.out_refs:
+                out_refs_type_0_item = out_refs_type_0_item_data.to_dict()
+                out_refs.append(out_refs_type_0_item)
+
+        else:
+            out_refs = self.out_refs
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -46,14 +51,28 @@ class MarketDataTaxOrderOutputsRequest:
         from ..models.market_data_out_ref_dto import MarketDataOutRefDto
 
         d = dict(src_dict)
-        _out_refs = d.pop("outRefs", UNSET)
-        out_refs: list[MarketDataOutRefDto] | Unset = UNSET
-        if _out_refs is not UNSET:
-            out_refs = []
-            for out_refs_item_data in _out_refs:
-                out_refs_item = MarketDataOutRefDto.from_dict(out_refs_item_data)
 
-                out_refs.append(out_refs_item)
+        def _parse_out_refs(data: object) -> list[MarketDataOutRefDto] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                out_refs_type_0 = []
+                _out_refs_type_0 = data
+                for out_refs_type_0_item_data in _out_refs_type_0:
+                    out_refs_type_0_item = MarketDataOutRefDto.from_dict(out_refs_type_0_item_data)
+
+                    out_refs_type_0.append(out_refs_type_0_item)
+
+                return out_refs_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[MarketDataOutRefDto] | None | Unset, data)
+
+        out_refs = _parse_out_refs(d.pop("outRefs", UNSET))
 
         market_data_tax_order_outputs_request = cls(
             out_refs=out_refs,

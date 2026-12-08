@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -20,38 +20,60 @@ T = TypeVar("T", bound="MarketDataTaxClassifyResponse")
 class MarketDataTaxClassifyResponse:
     """
     Attributes:
-        stake_address (str | Unset):
-        indexed_from (int | Unset):
-        rule_version (int | Unset):
-        trades (list[MarketDataWalletTrade] | Unset):
-        coverage (MarketDataWalletTradesCoverage | Unset): What the list includes and what it deliberately leaves out.
-            The same on every page.
+        stake_address (None | str | Unset):
+        indexed_from (int | None | Unset):
+        rule_version (int | None | Unset):
+        trades (list[MarketDataWalletTrade] | None | Unset):
+        coverage (MarketDataWalletTradesCoverage | None | Unset):
     """
 
-    stake_address: str | Unset = UNSET
-    indexed_from: int | Unset = UNSET
-    rule_version: int | Unset = UNSET
-    trades: list[MarketDataWalletTrade] | Unset = UNSET
-    coverage: MarketDataWalletTradesCoverage | Unset = UNSET
+    stake_address: None | str | Unset = UNSET
+    indexed_from: int | None | Unset = UNSET
+    rule_version: int | None | Unset = UNSET
+    trades: list[MarketDataWalletTrade] | None | Unset = UNSET
+    coverage: MarketDataWalletTradesCoverage | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        stake_address = self.stake_address
+        from ..models.market_data_wallet_trades_coverage import MarketDataWalletTradesCoverage
 
-        indexed_from = self.indexed_from
+        stake_address: None | str | Unset
+        if isinstance(self.stake_address, Unset):
+            stake_address = UNSET
+        else:
+            stake_address = self.stake_address
 
-        rule_version = self.rule_version
+        indexed_from: int | None | Unset
+        if isinstance(self.indexed_from, Unset):
+            indexed_from = UNSET
+        else:
+            indexed_from = self.indexed_from
 
-        trades: list[dict[str, Any]] | Unset = UNSET
-        if not isinstance(self.trades, Unset):
+        rule_version: int | None | Unset
+        if isinstance(self.rule_version, Unset):
+            rule_version = UNSET
+        else:
+            rule_version = self.rule_version
+
+        trades: list[dict[str, Any]] | None | Unset
+        if isinstance(self.trades, Unset):
+            trades = UNSET
+        elif isinstance(self.trades, list):
             trades = []
-            for trades_item_data in self.trades:
-                trades_item = trades_item_data.to_dict()
-                trades.append(trades_item)
+            for trades_type_0_item_data in self.trades:
+                trades_type_0_item = trades_type_0_item_data.to_dict()
+                trades.append(trades_type_0_item)
 
-        coverage: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.coverage, Unset):
+        else:
+            trades = self.trades
+
+        coverage: dict[str, Any] | None | Unset
+        if isinstance(self.coverage, Unset):
+            coverage = UNSET
+        elif isinstance(self.coverage, MarketDataWalletTradesCoverage):
             coverage = self.coverage.to_dict()
+        else:
+            coverage = self.coverage
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -75,27 +97,72 @@ class MarketDataTaxClassifyResponse:
         from ..models.market_data_wallet_trades_coverage import MarketDataWalletTradesCoverage
 
         d = dict(src_dict)
-        stake_address = d.pop("stakeAddress", UNSET)
 
-        indexed_from = d.pop("indexedFrom", UNSET)
+        def _parse_stake_address(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        rule_version = d.pop("ruleVersion", UNSET)
+        stake_address = _parse_stake_address(d.pop("stakeAddress", UNSET))
 
-        _trades = d.pop("trades", UNSET)
-        trades: list[MarketDataWalletTrade] | Unset = UNSET
-        if _trades is not UNSET:
-            trades = []
-            for trades_item_data in _trades:
-                trades_item = MarketDataWalletTrade.from_dict(trades_item_data)
+        def _parse_indexed_from(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
 
-                trades.append(trades_item)
+        indexed_from = _parse_indexed_from(d.pop("indexedFrom", UNSET))
 
-        _coverage = d.pop("coverage", UNSET)
-        coverage: MarketDataWalletTradesCoverage | Unset
-        if isinstance(_coverage, Unset):
-            coverage = UNSET
-        else:
-            coverage = MarketDataWalletTradesCoverage.from_dict(_coverage)
+        def _parse_rule_version(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        rule_version = _parse_rule_version(d.pop("ruleVersion", UNSET))
+
+        def _parse_trades(data: object) -> list[MarketDataWalletTrade] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                trades_type_0 = []
+                _trades_type_0 = data
+                for trades_type_0_item_data in _trades_type_0:
+                    trades_type_0_item = MarketDataWalletTrade.from_dict(trades_type_0_item_data)
+
+                    trades_type_0.append(trades_type_0_item)
+
+                return trades_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[MarketDataWalletTrade] | None | Unset, data)
+
+        trades = _parse_trades(d.pop("trades", UNSET))
+
+        def _parse_coverage(data: object) -> MarketDataWalletTradesCoverage | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                coverage_type_0 = MarketDataWalletTradesCoverage.from_dict(data)
+
+                return coverage_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(MarketDataWalletTradesCoverage | None | Unset, data)
+
+        coverage = _parse_coverage(d.pop("coverage", UNSET))
 
         market_data_tax_classify_response = cls(
             stake_address=stake_address,

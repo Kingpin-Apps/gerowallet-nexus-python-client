@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -19,19 +19,24 @@ T = TypeVar("T", bound="DustRegistrationsResponse")
 class DustRegistrationsResponse:
     """
     Attributes:
-        registrations (list[DustRegistrationUtxoDto] | Unset):
+        registrations (list[DustRegistrationUtxoDto] | None | Unset):
     """
 
-    registrations: list[DustRegistrationUtxoDto] | Unset = UNSET
+    registrations: list[DustRegistrationUtxoDto] | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        registrations: list[dict[str, Any]] | Unset = UNSET
-        if not isinstance(self.registrations, Unset):
+        registrations: list[dict[str, Any]] | None | Unset
+        if isinstance(self.registrations, Unset):
+            registrations = UNSET
+        elif isinstance(self.registrations, list):
             registrations = []
-            for registrations_item_data in self.registrations:
-                registrations_item = registrations_item_data.to_dict()
-                registrations.append(registrations_item)
+            for registrations_type_0_item_data in self.registrations:
+                registrations_type_0_item = registrations_type_0_item_data.to_dict()
+                registrations.append(registrations_type_0_item)
+
+        else:
+            registrations = self.registrations
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -46,14 +51,28 @@ class DustRegistrationsResponse:
         from ..models.dust_registration_utxo_dto import DustRegistrationUtxoDto
 
         d = dict(src_dict)
-        _registrations = d.pop("registrations", UNSET)
-        registrations: list[DustRegistrationUtxoDto] | Unset = UNSET
-        if _registrations is not UNSET:
-            registrations = []
-            for registrations_item_data in _registrations:
-                registrations_item = DustRegistrationUtxoDto.from_dict(registrations_item_data)
 
-                registrations.append(registrations_item)
+        def _parse_registrations(data: object) -> list[DustRegistrationUtxoDto] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                registrations_type_0 = []
+                _registrations_type_0 = data
+                for registrations_type_0_item_data in _registrations_type_0:
+                    registrations_type_0_item = DustRegistrationUtxoDto.from_dict(registrations_type_0_item_data)
+
+                    registrations_type_0.append(registrations_type_0_item)
+
+                return registrations_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[DustRegistrationUtxoDto] | None | Unset, data)
+
+        registrations = _parse_registrations(d.pop("registrations", UNSET))
 
         dust_registrations_response = cls(
             registrations=registrations,

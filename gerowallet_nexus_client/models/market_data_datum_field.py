@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -16,20 +16,28 @@ T = TypeVar("T", bound="MarketDataDatumField")
 class MarketDataDatumField:
     """
     Attributes:
-        index (int | Unset):
-        name (str | Unset):
+        index (int | None | Unset):
+        name (None | str | Unset):
         type_ (MarketDataDatumFieldType | Unset):
     """
 
-    index: int | Unset = UNSET
-    name: str | Unset = UNSET
+    index: int | None | Unset = UNSET
+    name: None | str | Unset = UNSET
     type_: MarketDataDatumFieldType | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        index = self.index
+        index: int | None | Unset
+        if isinstance(self.index, Unset):
+            index = UNSET
+        else:
+            index = self.index
 
-        name = self.name
+        name: None | str | Unset
+        if isinstance(self.name, Unset):
+            name = UNSET
+        else:
+            name = self.name
 
         type_: str | Unset = UNSET
         if not isinstance(self.type_, Unset):
@@ -50,9 +58,24 @@ class MarketDataDatumField:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        index = d.pop("index", UNSET)
 
-        name = d.pop("name", UNSET)
+        def _parse_index(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        index = _parse_index(d.pop("index", UNSET))
+
+        def _parse_name(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        name = _parse_name(d.pop("name", UNSET))
 
         _type_ = d.pop("type", UNSET)
         type_: MarketDataDatumFieldType | Unset

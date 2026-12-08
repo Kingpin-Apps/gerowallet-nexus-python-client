@@ -21,9 +21,9 @@ class MidnightNetworkStatusDto:
     """Midnight network status for wallets: write gate, ledger, indexer tip and minimum client builds.
 
     Attributes:
-        network (str | Unset): Network slug Example: midnight-mainnet.
-        writes_open (bool | Unset): Whether the write routes (tx/build-unshielded, tx/submit, tx/prove-and-submit,
-            tx/submit-proven, dust/build-night-registration, dust/submit-night-registration) accept this caller now
+        network (None | str | Unset): Network slug Example: midnight-mainnet.
+        writes_open (bool | None | Unset): Whether the write routes (tx/build-unshielded, tx/submit, tx/prove-and-
+            submit, tx/submit-proven, dust/build-night-registration, dust/submit-night-registration) accept this caller now
         reason (None | str | Unset): Why writes are closed, the same value as the 501's reason (NETWORK_UPGRADING; more
             values may be added); null while writes are open Example: NETWORK_UPGRADING.
         message (None | str | Unset): A sentence a wallet can show while writes are closed; null while they are open
@@ -31,28 +31,40 @@ class MidnightNetworkStatusDto:
             9); null when it could not be read Example: 9.
         protocol_version (int | None | Unset): The chain's protocol version at tip, as the indexer Nexus reads reports
             it; it lags ledger while that indexer is behind a ledger upgrade Example: 2001100.
-        tip (MidnightStatusTip | Unset): The last tip read from the indexer Nexus reads
-        settled (bool | Unset): True when that tip is at most 30 seconds old: the indexer Nexus reads is current. False
-            while it is behind the chain or unreadable (the same rule as the DUST reads' settled)
-        min_client_version (MidnightMinClientVersion | Unset): The oldest wallet build per platform that may write; null
-            fields mean no minimum
+        tip (MidnightStatusTip | None | Unset): The last tip read from the indexer Nexus reads; null until one has been
+            read
+        settled (bool | None | Unset): True when that tip is at most 30 seconds old: the indexer Nexus reads is current.
+            False while it is behind the chain or unreadable (the same rule as the DUST reads' settled)
+        min_client_version (MidnightMinClientVersion | None | Unset): The oldest wallet build per platform that may
+            write; null fields mean no minimum
     """
 
-    network: str | Unset = UNSET
-    writes_open: bool | Unset = UNSET
+    network: None | str | Unset = UNSET
+    writes_open: bool | None | Unset = UNSET
     reason: None | str | Unset = UNSET
     message: None | str | Unset = UNSET
     ledger: int | None | Unset = UNSET
     protocol_version: int | None | Unset = UNSET
-    tip: MidnightStatusTip | Unset = UNSET
-    settled: bool | Unset = UNSET
-    min_client_version: MidnightMinClientVersion | Unset = UNSET
+    tip: MidnightStatusTip | None | Unset = UNSET
+    settled: bool | None | Unset = UNSET
+    min_client_version: MidnightMinClientVersion | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        network = self.network
+        from ..models.midnight_min_client_version import MidnightMinClientVersion
+        from ..models.midnight_status_tip import MidnightStatusTip
 
-        writes_open = self.writes_open
+        network: None | str | Unset
+        if isinstance(self.network, Unset):
+            network = UNSET
+        else:
+            network = self.network
+
+        writes_open: bool | None | Unset
+        if isinstance(self.writes_open, Unset):
+            writes_open = UNSET
+        else:
+            writes_open = self.writes_open
 
         reason: None | str | Unset
         if isinstance(self.reason, Unset):
@@ -78,15 +90,27 @@ class MidnightNetworkStatusDto:
         else:
             protocol_version = self.protocol_version
 
-        tip: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.tip, Unset):
+        tip: dict[str, Any] | None | Unset
+        if isinstance(self.tip, Unset):
+            tip = UNSET
+        elif isinstance(self.tip, MidnightStatusTip):
             tip = self.tip.to_dict()
+        else:
+            tip = self.tip
 
-        settled = self.settled
+        settled: bool | None | Unset
+        if isinstance(self.settled, Unset):
+            settled = UNSET
+        else:
+            settled = self.settled
 
-        min_client_version: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.min_client_version, Unset):
+        min_client_version: dict[str, Any] | None | Unset
+        if isinstance(self.min_client_version, Unset):
+            min_client_version = UNSET
+        elif isinstance(self.min_client_version, MidnightMinClientVersion):
             min_client_version = self.min_client_version.to_dict()
+        else:
+            min_client_version = self.min_client_version
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -118,9 +142,24 @@ class MidnightNetworkStatusDto:
         from ..models.midnight_status_tip import MidnightStatusTip
 
         d = dict(src_dict)
-        network = d.pop("network", UNSET)
 
-        writes_open = d.pop("writesOpen", UNSET)
+        def _parse_network(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        network = _parse_network(d.pop("network", UNSET))
+
+        def _parse_writes_open(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        writes_open = _parse_writes_open(d.pop("writesOpen", UNSET))
 
         def _parse_reason(data: object) -> None | str | Unset:
             if data is None:
@@ -158,21 +197,48 @@ class MidnightNetworkStatusDto:
 
         protocol_version = _parse_protocol_version(d.pop("protocolVersion", UNSET))
 
-        _tip = d.pop("tip", UNSET)
-        tip: MidnightStatusTip | Unset
-        if isinstance(_tip, Unset):
-            tip = UNSET
-        else:
-            tip = MidnightStatusTip.from_dict(_tip)
+        def _parse_tip(data: object) -> MidnightStatusTip | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                tip_type_0 = MidnightStatusTip.from_dict(data)
 
-        settled = d.pop("settled", UNSET)
+                return tip_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(MidnightStatusTip | None | Unset, data)
 
-        _min_client_version = d.pop("minClientVersion", UNSET)
-        min_client_version: MidnightMinClientVersion | Unset
-        if isinstance(_min_client_version, Unset):
-            min_client_version = UNSET
-        else:
-            min_client_version = MidnightMinClientVersion.from_dict(_min_client_version)
+        tip = _parse_tip(d.pop("tip", UNSET))
+
+        def _parse_settled(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        settled = _parse_settled(d.pop("settled", UNSET))
+
+        def _parse_min_client_version(data: object) -> MidnightMinClientVersion | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                min_client_version_type_0 = MidnightMinClientVersion.from_dict(data)
+
+                return min_client_version_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(MidnightMinClientVersion | None | Unset, data)
+
+        min_client_version = _parse_min_client_version(d.pop("minClientVersion", UNSET))
 
         midnight_network_status_dto = cls(
             network=network,

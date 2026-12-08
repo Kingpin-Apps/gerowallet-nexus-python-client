@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -15,22 +15,34 @@ T = TypeVar("T", bound="TxCertificate")
 class TxCertificate:
     """
     Attributes:
-        index (int | Unset):
-        type_ (str | Unset):
-        info (Any | Unset):
+        index (int | None | Unset):
+        type_ (None | str | Unset):
+        info (Any | None | Unset):
     """
 
-    index: int | Unset = UNSET
-    type_: str | Unset = UNSET
-    info: Any | Unset = UNSET
+    index: int | None | Unset = UNSET
+    type_: None | str | Unset = UNSET
+    info: Any | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        index = self.index
+        index: int | None | Unset
+        if isinstance(self.index, Unset):
+            index = UNSET
+        else:
+            index = self.index
 
-        type_ = self.type_
+        type_: None | str | Unset
+        if isinstance(self.type_, Unset):
+            type_ = UNSET
+        else:
+            type_ = self.type_
 
-        info = self.info
+        info: Any | None | Unset
+        if isinstance(self.info, Unset):
+            info = UNSET
+        else:
+            info = self.info
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -47,11 +59,33 @@ class TxCertificate:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        index = d.pop("index", UNSET)
 
-        type_ = d.pop("type", UNSET)
+        def _parse_index(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
 
-        info = d.pop("info", UNSET)
+        index = _parse_index(d.pop("index", UNSET))
+
+        def _parse_type_(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        type_ = _parse_type_(d.pop("type", UNSET))
+
+        def _parse_info(data: object) -> Any | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(Any | None | Unset, data)
+
+        info = _parse_info(d.pop("info", UNSET))
 
         tx_certificate = cls(
             index=index,

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -15,18 +15,26 @@ T = TypeVar("T", bound="ExUnitsDto")
 class ExUnitsDto:
     """
     Attributes:
-        mem (int | Unset):
-        steps (int | Unset):
+        mem (int | None | Unset):
+        steps (int | None | Unset):
     """
 
-    mem: int | Unset = UNSET
-    steps: int | Unset = UNSET
+    mem: int | None | Unset = UNSET
+    steps: int | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        mem = self.mem
+        mem: int | None | Unset
+        if isinstance(self.mem, Unset):
+            mem = UNSET
+        else:
+            mem = self.mem
 
-        steps = self.steps
+        steps: int | None | Unset
+        if isinstance(self.steps, Unset):
+            steps = UNSET
+        else:
+            steps = self.steps
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -41,9 +49,24 @@ class ExUnitsDto:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        mem = d.pop("mem", UNSET)
 
-        steps = d.pop("steps", UNSET)
+        def _parse_mem(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        mem = _parse_mem(d.pop("mem", UNSET))
+
+        def _parse_steps(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        steps = _parse_steps(d.pop("steps", UNSET))
 
         ex_units_dto = cls(
             mem=mem,

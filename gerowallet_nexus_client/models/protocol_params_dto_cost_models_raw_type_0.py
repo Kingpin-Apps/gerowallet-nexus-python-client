@@ -6,11 +6,11 @@ from typing import Any, TypeVar, cast
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-T = TypeVar("T", bound="ProtocolParamsDtoCostModelsRaw")
+T = TypeVar("T", bound="ProtocolParamsDtoCostModelsRawType0")
 
 
 @_attrs_define
-class ProtocolParamsDtoCostModelsRaw:
+class ProtocolParamsDtoCostModelsRawType0:
     """Plutus cost models per language as ordered arrays — the form the node, Ogmios, Koios and transaction builders use.
     Pass these to any builder that computes a script integrity hash (Mesh's network parameter takes number[][]); letting
     a builder fall back to its own bundled cost models is a common cause of a transaction the node then rejects for a
@@ -32,7 +32,7 @@ class ProtocolParamsDtoCostModelsRaw:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        protocol_params_dto_cost_models_raw = cls()
+        protocol_params_dto_cost_models_raw_type_0 = cls()
 
         additional_properties = {}
         for prop_name, prop_dict in d.items():
@@ -40,8 +40,8 @@ class ProtocolParamsDtoCostModelsRaw:
 
             additional_properties[prop_name] = additional_property
 
-        protocol_params_dto_cost_models_raw.additional_properties = additional_properties
-        return protocol_params_dto_cost_models_raw
+        protocol_params_dto_cost_models_raw_type_0.additional_properties = additional_properties
+        return protocol_params_dto_cost_models_raw_type_0
 
     @property
     def additional_keys(self) -> list[str]:

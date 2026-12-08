@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -16,27 +16,43 @@ class Problem:
     """One named thing that is wrong, what it means, and how to fix it.
 
     Attributes:
-        code (str | Unset): A fixed, documented code. The whole set is listed on PartnerSelfCheckService.PROBLEM_CODES.
-            Example: ORIGIN_NOT_REGISTERED.
-        severity (str | Unset): error, warning or info. Example: error.
-        message (str | Unset): What is wrong, stated about the caller's own system.
-        fix (str | Unset): The action that fixes it.
+        code (None | str | Unset): A fixed, documented code. The whole set is listed on
+            PartnerSelfCheckService.PROBLEM_CODES. Example: ORIGIN_NOT_REGISTERED.
+        severity (None | str | Unset): error, warning or info. Example: error.
+        message (None | str | Unset): What is wrong, stated about the caller's own system.
+        fix (None | str | Unset): The action that fixes it.
     """
 
-    code: str | Unset = UNSET
-    severity: str | Unset = UNSET
-    message: str | Unset = UNSET
-    fix: str | Unset = UNSET
+    code: None | str | Unset = UNSET
+    severity: None | str | Unset = UNSET
+    message: None | str | Unset = UNSET
+    fix: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        code = self.code
+        code: None | str | Unset
+        if isinstance(self.code, Unset):
+            code = UNSET
+        else:
+            code = self.code
 
-        severity = self.severity
+        severity: None | str | Unset
+        if isinstance(self.severity, Unset):
+            severity = UNSET
+        else:
+            severity = self.severity
 
-        message = self.message
+        message: None | str | Unset
+        if isinstance(self.message, Unset):
+            message = UNSET
+        else:
+            message = self.message
 
-        fix = self.fix
+        fix: None | str | Unset
+        if isinstance(self.fix, Unset):
+            fix = UNSET
+        else:
+            fix = self.fix
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -55,13 +71,42 @@ class Problem:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        code = d.pop("code", UNSET)
 
-        severity = d.pop("severity", UNSET)
+        def _parse_code(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        message = d.pop("message", UNSET)
+        code = _parse_code(d.pop("code", UNSET))
 
-        fix = d.pop("fix", UNSET)
+        def _parse_severity(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        severity = _parse_severity(d.pop("severity", UNSET))
+
+        def _parse_message(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        message = _parse_message(d.pop("message", UNSET))
+
+        def _parse_fix(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        fix = _parse_fix(d.pop("fix", UNSET))
 
         problem = cls(
             code=code,

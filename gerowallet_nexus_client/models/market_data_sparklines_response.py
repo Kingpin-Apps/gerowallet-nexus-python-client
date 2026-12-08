@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -9,7 +9,7 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.market_data_sparklines_response_data import MarketDataSparklinesResponseData
+    from ..models.market_data_sparklines_response_data_type_0 import MarketDataSparklinesResponseDataType0
 
 
 T = TypeVar("T", bound="MarketDataSparklinesResponse")
@@ -19,24 +19,38 @@ T = TypeVar("T", bound="MarketDataSparklinesResponse")
 class MarketDataSparklinesResponse:
     """
     Attributes:
-        window (str | Unset):
-        points (int | Unset):
-        data (MarketDataSparklinesResponseData | Unset):
+        window (None | str | Unset):
+        points (int | None | Unset):
+        data (MarketDataSparklinesResponseDataType0 | None | Unset):
     """
 
-    window: str | Unset = UNSET
-    points: int | Unset = UNSET
-    data: MarketDataSparklinesResponseData | Unset = UNSET
+    window: None | str | Unset = UNSET
+    points: int | None | Unset = UNSET
+    data: MarketDataSparklinesResponseDataType0 | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        window = self.window
+        from ..models.market_data_sparklines_response_data_type_0 import MarketDataSparklinesResponseDataType0
 
-        points = self.points
+        window: None | str | Unset
+        if isinstance(self.window, Unset):
+            window = UNSET
+        else:
+            window = self.window
 
-        data: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.data, Unset):
+        points: int | None | Unset
+        if isinstance(self.points, Unset):
+            points = UNSET
+        else:
+            points = self.points
+
+        data: dict[str, Any] | None | Unset
+        if isinstance(self.data, Unset):
+            data = UNSET
+        elif isinstance(self.data, MarketDataSparklinesResponseDataType0):
             data = self.data.to_dict()
+        else:
+            data = self.data
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -52,19 +66,44 @@ class MarketDataSparklinesResponse:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.market_data_sparklines_response_data import MarketDataSparklinesResponseData
+        from ..models.market_data_sparklines_response_data_type_0 import MarketDataSparklinesResponseDataType0
 
         d = dict(src_dict)
-        window = d.pop("window", UNSET)
 
-        points = d.pop("points", UNSET)
+        def _parse_window(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        _data = d.pop("data", UNSET)
-        data: MarketDataSparklinesResponseData | Unset
-        if isinstance(_data, Unset):
-            data = UNSET
-        else:
-            data = MarketDataSparklinesResponseData.from_dict(_data)
+        window = _parse_window(d.pop("window", UNSET))
+
+        def _parse_points(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        points = _parse_points(d.pop("points", UNSET))
+
+        def _parse_data(data: object) -> MarketDataSparklinesResponseDataType0 | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                data_type_0 = MarketDataSparklinesResponseDataType0.from_dict(data)
+
+                return data_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(MarketDataSparklinesResponseDataType0 | None | Unset, data)
+
+        data = _parse_data(d.pop("data", UNSET))
 
         market_data_sparklines_response = cls(
             window=window,

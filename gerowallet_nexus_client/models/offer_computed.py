@@ -19,46 +19,73 @@ T = TypeVar("T", bound="OfferComputed")
 class OfferComputed:
     """
     Attributes:
-        gives (list[TokenLeg] | Unset):
-        wants (list[TokenLeg] | Unset):
-        expires_at (str | Unset):
-        input_nullifiers (list[str] | Unset):
-        first_seen_at (str | Unset):
-        status (str | Unset):
+        gives (list[TokenLeg] | None | Unset):
+        wants (list[TokenLeg] | None | Unset):
+        expires_at (None | str | Unset):
+        input_nullifiers (list[str] | None | Unset):
+        first_seen_at (None | str | Unset):
+        status (None | str | Unset):
     """
 
-    gives: list[TokenLeg] | Unset = UNSET
-    wants: list[TokenLeg] | Unset = UNSET
-    expires_at: str | Unset = UNSET
-    input_nullifiers: list[str] | Unset = UNSET
-    first_seen_at: str | Unset = UNSET
-    status: str | Unset = UNSET
+    gives: list[TokenLeg] | None | Unset = UNSET
+    wants: list[TokenLeg] | None | Unset = UNSET
+    expires_at: None | str | Unset = UNSET
+    input_nullifiers: list[str] | None | Unset = UNSET
+    first_seen_at: None | str | Unset = UNSET
+    status: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        gives: list[dict[str, Any]] | Unset = UNSET
-        if not isinstance(self.gives, Unset):
+        gives: list[dict[str, Any]] | None | Unset
+        if isinstance(self.gives, Unset):
+            gives = UNSET
+        elif isinstance(self.gives, list):
             gives = []
-            for gives_item_data in self.gives:
-                gives_item = gives_item_data.to_dict()
-                gives.append(gives_item)
+            for gives_type_0_item_data in self.gives:
+                gives_type_0_item = gives_type_0_item_data.to_dict()
+                gives.append(gives_type_0_item)
 
-        wants: list[dict[str, Any]] | Unset = UNSET
-        if not isinstance(self.wants, Unset):
+        else:
+            gives = self.gives
+
+        wants: list[dict[str, Any]] | None | Unset
+        if isinstance(self.wants, Unset):
+            wants = UNSET
+        elif isinstance(self.wants, list):
             wants = []
-            for wants_item_data in self.wants:
-                wants_item = wants_item_data.to_dict()
-                wants.append(wants_item)
+            for wants_type_0_item_data in self.wants:
+                wants_type_0_item = wants_type_0_item_data.to_dict()
+                wants.append(wants_type_0_item)
 
-        expires_at = self.expires_at
+        else:
+            wants = self.wants
 
-        input_nullifiers: list[str] | Unset = UNSET
-        if not isinstance(self.input_nullifiers, Unset):
+        expires_at: None | str | Unset
+        if isinstance(self.expires_at, Unset):
+            expires_at = UNSET
+        else:
+            expires_at = self.expires_at
+
+        input_nullifiers: list[str] | None | Unset
+        if isinstance(self.input_nullifiers, Unset):
+            input_nullifiers = UNSET
+        elif isinstance(self.input_nullifiers, list):
             input_nullifiers = self.input_nullifiers
 
-        first_seen_at = self.first_seen_at
+        else:
+            input_nullifiers = self.input_nullifiers
 
-        status = self.status
+        first_seen_at: None | str | Unset
+        if isinstance(self.first_seen_at, Unset):
+            first_seen_at = UNSET
+        else:
+            first_seen_at = self.first_seen_at
+
+        status: None | str | Unset
+        if isinstance(self.status, Unset):
+            status = UNSET
+        else:
+            status = self.status
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -83,31 +110,94 @@ class OfferComputed:
         from ..models.token_leg import TokenLeg
 
         d = dict(src_dict)
-        _gives = d.pop("gives", UNSET)
-        gives: list[TokenLeg] | Unset = UNSET
-        if _gives is not UNSET:
-            gives = []
-            for gives_item_data in _gives:
-                gives_item = TokenLeg.from_dict(gives_item_data)
 
-                gives.append(gives_item)
+        def _parse_gives(data: object) -> list[TokenLeg] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                gives_type_0 = []
+                _gives_type_0 = data
+                for gives_type_0_item_data in _gives_type_0:
+                    gives_type_0_item = TokenLeg.from_dict(gives_type_0_item_data)
 
-        _wants = d.pop("wants", UNSET)
-        wants: list[TokenLeg] | Unset = UNSET
-        if _wants is not UNSET:
-            wants = []
-            for wants_item_data in _wants:
-                wants_item = TokenLeg.from_dict(wants_item_data)
+                    gives_type_0.append(gives_type_0_item)
 
-                wants.append(wants_item)
+                return gives_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[TokenLeg] | None | Unset, data)
 
-        expires_at = d.pop("expiresAt", UNSET)
+        gives = _parse_gives(d.pop("gives", UNSET))
 
-        input_nullifiers = cast(list[str], d.pop("inputNullifiers", UNSET))
+        def _parse_wants(data: object) -> list[TokenLeg] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                wants_type_0 = []
+                _wants_type_0 = data
+                for wants_type_0_item_data in _wants_type_0:
+                    wants_type_0_item = TokenLeg.from_dict(wants_type_0_item_data)
 
-        first_seen_at = d.pop("firstSeenAt", UNSET)
+                    wants_type_0.append(wants_type_0_item)
 
-        status = d.pop("status", UNSET)
+                return wants_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[TokenLeg] | None | Unset, data)
+
+        wants = _parse_wants(d.pop("wants", UNSET))
+
+        def _parse_expires_at(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        expires_at = _parse_expires_at(d.pop("expiresAt", UNSET))
+
+        def _parse_input_nullifiers(data: object) -> list[str] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                input_nullifiers_type_0 = cast(list[str], data)
+
+                return input_nullifiers_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[str] | None | Unset, data)
+
+        input_nullifiers = _parse_input_nullifiers(d.pop("inputNullifiers", UNSET))
+
+        def _parse_first_seen_at(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        first_seen_at = _parse_first_seen_at(d.pop("firstSeenAt", UNSET))
+
+        def _parse_status(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        status = _parse_status(d.pop("status", UNSET))
 
         offer_computed = cls(
             gives=gives,

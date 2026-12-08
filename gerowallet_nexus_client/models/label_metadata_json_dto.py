@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -15,18 +15,26 @@ T = TypeVar("T", bound="LabelMetadataJsonDto")
 class LabelMetadataJsonDto:
     """
     Attributes:
-        tx_hash (str | Unset):
-        json (Any | Unset):
+        tx_hash (None | str | Unset):
+        json (Any | None | Unset):
     """
 
-    tx_hash: str | Unset = UNSET
-    json: Any | Unset = UNSET
+    tx_hash: None | str | Unset = UNSET
+    json: Any | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        tx_hash = self.tx_hash
+        tx_hash: None | str | Unset
+        if isinstance(self.tx_hash, Unset):
+            tx_hash = UNSET
+        else:
+            tx_hash = self.tx_hash
 
-        json = self.json
+        json: Any | None | Unset
+        if isinstance(self.json, Unset):
+            json = UNSET
+        else:
+            json = self.json
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -41,9 +49,24 @@ class LabelMetadataJsonDto:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        tx_hash = d.pop("txHash", UNSET)
 
-        json = d.pop("json", UNSET)
+        def _parse_tx_hash(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        tx_hash = _parse_tx_hash(d.pop("txHash", UNSET))
+
+        def _parse_json(data: object) -> Any | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(Any | None | Unset, data)
+
+        json = _parse_json(d.pop("json", UNSET))
 
         label_metadata_json_dto = cls(
             tx_hash=tx_hash,

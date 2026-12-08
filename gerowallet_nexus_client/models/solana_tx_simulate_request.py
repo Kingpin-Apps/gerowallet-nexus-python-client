@@ -17,18 +17,23 @@ class SolanaTxSimulateRequest:
     Attributes:
         transaction (str): Wire-format transaction, base64 (at most 1232 bytes decoded). Signatures are not checked, so
             an unsigned transaction (zeroed signatures) simulates too
-        accounts (list[str] | Unset): Accounts to report before and after the simulation, at most 32
+        accounts (list[str] | None | Unset): Accounts to report before and after the simulation, at most 32
     """
 
     transaction: str
-    accounts: list[str] | Unset = UNSET
+    accounts: list[str] | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         transaction = self.transaction
 
-        accounts: list[str] | Unset = UNSET
-        if not isinstance(self.accounts, Unset):
+        accounts: list[str] | None | Unset
+        if isinstance(self.accounts, Unset):
+            accounts = UNSET
+        elif isinstance(self.accounts, list):
+            accounts = self.accounts
+
+        else:
             accounts = self.accounts
 
         field_dict: dict[str, Any] = {}
@@ -48,7 +53,22 @@ class SolanaTxSimulateRequest:
         d = dict(src_dict)
         transaction = d.pop("transaction")
 
-        accounts = cast(list[str], d.pop("accounts", UNSET))
+        def _parse_accounts(data: object) -> list[str] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                accounts_type_0 = cast(list[str], data)
+
+                return accounts_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[str] | None | Unset, data)
+
+        accounts = _parse_accounts(d.pop("accounts", UNSET))
 
         solana_tx_simulate_request = cls(
             transaction=transaction,

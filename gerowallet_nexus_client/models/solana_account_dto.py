@@ -16,30 +16,39 @@ class SolanaAccountDto:
     """A Solana account: owner program, balance and, when the node can decode it, its parsed data
 
     Attributes:
-        address (str | Unset): Base58 address Example: 9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM.
-        exists (bool | Unset): False when the account does not exist (all other fields are then null)
+        address (None | str | Unset): Base58 address Example: 9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM.
+        exists (bool | None | Unset): False when the account does not exist (all other fields are then null)
         lamports (int | None | Unset): Balance in lamports Example: 2039280.
         owner (None | str | Unset): Owner program (base58) Example: TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA.
         executable (bool | None | Unset): Whether the account is an executable program
         space (int | None | Unset): Data length in bytes
         program (None | str | Unset): Parsing program name as the node reports it, e.g. spl-token, address-lookup-table
-        parsed (Any | Unset):
+        parsed (Any | None | Unset): Decoded data as the node reports it ({type, info}); null when it cannot decode the
+            account
     """
 
-    address: str | Unset = UNSET
-    exists: bool | Unset = UNSET
+    address: None | str | Unset = UNSET
+    exists: bool | None | Unset = UNSET
     lamports: int | None | Unset = UNSET
     owner: None | str | Unset = UNSET
     executable: bool | None | Unset = UNSET
     space: int | None | Unset = UNSET
     program: None | str | Unset = UNSET
-    parsed: Any | Unset = UNSET
+    parsed: Any | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        address = self.address
+        address: None | str | Unset
+        if isinstance(self.address, Unset):
+            address = UNSET
+        else:
+            address = self.address
 
-        exists = self.exists
+        exists: bool | None | Unset
+        if isinstance(self.exists, Unset):
+            exists = UNSET
+        else:
+            exists = self.exists
 
         lamports: int | None | Unset
         if isinstance(self.lamports, Unset):
@@ -71,7 +80,11 @@ class SolanaAccountDto:
         else:
             program = self.program
 
-        parsed = self.parsed
+        parsed: Any | None | Unset
+        if isinstance(self.parsed, Unset):
+            parsed = UNSET
+        else:
+            parsed = self.parsed
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -98,9 +111,24 @@ class SolanaAccountDto:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        address = d.pop("address", UNSET)
 
-        exists = d.pop("exists", UNSET)
+        def _parse_address(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        address = _parse_address(d.pop("address", UNSET))
+
+        def _parse_exists(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        exists = _parse_exists(d.pop("exists", UNSET))
 
         def _parse_lamports(data: object) -> int | None | Unset:
             if data is None:
@@ -147,7 +175,14 @@ class SolanaAccountDto:
 
         program = _parse_program(d.pop("program", UNSET))
 
-        parsed = d.pop("parsed", UNSET)
+        def _parse_parsed(data: object) -> Any | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(Any | None | Unset, data)
+
+        parsed = _parse_parsed(d.pop("parsed", UNSET))
 
         solana_account_dto = cls(
             address=address,

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -15,82 +15,149 @@ T = TypeVar("T", bound="MarketDataWalletPnl")
 class MarketDataWalletPnl:
     """
     Attributes:
-        unit (str | Unset):
-        display_name (str | Unset):
-        current_quantity (float | Unset): The wallet's live balance of the token, in display units (decimals applied).
-        avg_cost_basis_ada (float | Unset): Average ADA cost per token of the bought lots the wallet still holds, after
-            earlier sales took lots by the requested costBasisMethod (oldest first under AVERAGE). Null when nothing held
-            was bought: the holding came in by transfer, airdrop or reward, or every bought lot has been sold.
-        current_price_ada (float | Unset):
-        realized_pnl_ada (float | Unset):
-        unrealized_pnl_ada (float | Unset):
-        total_pnl_ada (float | Unset):
-        unknown_cost_quantity (float | Unset): Held quantity whose acquisition predates the indexed history. Null when
-            there is none, which is the normal case now that every wallet's full history is fetched.
-        swap_acquired_quantity (float | Unset): Total quantity ever bought with a known ADA cost, sold lots included.
-        received_quantity (float | Unset): Total quantity ever received without a buy (transfers in, airdrops, rewards,
-            loan collateral coming back), counted at zero cost. Not reduced by sales or transfers out.
-        zero_cost_quantity (float | Unset): How much of currentQuantity is held at zero cost: received by transfer,
-            airdrop or reward rather than bought, or not traceable to a buy. Its whole value counts as profit, so a token
-            moved in from the user's own other wallet shows inflated P&L; ask for both wallets in one multi-wallet P&L call
-            to net such transfers out. Null when every held unit was bought. May count slightly too much, never too little.
-        total_sold_quantity (float | Unset):
-        total_sold_ada (float | Unset):
-        avg_sell_price_ada (float | Unset):
-        cost_basis_complete (bool | Unset): False only when part of the holding predates the indexed history
+        unit (None | str | Unset):
+        display_name (None | str | Unset):
+        current_quantity (float | None | Unset): The wallet's live balance of the token, in display units (decimals
+            applied).
+        avg_cost_basis_ada (float | None | Unset): Average ADA cost per token of the bought lots the wallet still holds,
+            after earlier sales took lots by the requested costBasisMethod (oldest first under AVERAGE). Null when nothing
+            held was bought: the holding came in by transfer, airdrop or reward, or every bought lot has been sold.
+        current_price_ada (float | None | Unset):
+        realized_pnl_ada (float | None | Unset):
+        unrealized_pnl_ada (float | None | Unset):
+        total_pnl_ada (float | None | Unset):
+        unknown_cost_quantity (float | None | Unset): Held quantity whose acquisition predates the indexed history. Null
+            when there is none, which is the normal case now that every wallet's full history is fetched.
+        swap_acquired_quantity (float | None | Unset): Total quantity ever bought with a known ADA cost, sold lots
+            included.
+        received_quantity (float | None | Unset): Total quantity ever received without a buy (transfers in, airdrops,
+            rewards, loan collateral coming back), counted at zero cost. Not reduced by sales or transfers out.
+        zero_cost_quantity (float | None | Unset): How much of currentQuantity is held at zero cost: received by
+            transfer, airdrop or reward rather than bought, or not traceable to a buy. Its whole value counts as profit, so
+            a token moved in from the user's own other wallet shows inflated P&L; ask for both wallets in one multi-wallet
+            P&L call to net such transfers out. Null when every held unit was bought. May count slightly too much, never too
+            little.
+        total_sold_quantity (float | None | Unset):
+        total_sold_ada (float | None | Unset):
+        avg_sell_price_ada (float | None | Unset):
+        cost_basis_complete (bool | None | Unset): False only when part of the holding predates the indexed history
             (unknownCostQuantity). Zero-cost holdings do not make it false; check zeroCostQuantity for those.
     """
 
-    unit: str | Unset = UNSET
-    display_name: str | Unset = UNSET
-    current_quantity: float | Unset = UNSET
-    avg_cost_basis_ada: float | Unset = UNSET
-    current_price_ada: float | Unset = UNSET
-    realized_pnl_ada: float | Unset = UNSET
-    unrealized_pnl_ada: float | Unset = UNSET
-    total_pnl_ada: float | Unset = UNSET
-    unknown_cost_quantity: float | Unset = UNSET
-    swap_acquired_quantity: float | Unset = UNSET
-    received_quantity: float | Unset = UNSET
-    zero_cost_quantity: float | Unset = UNSET
-    total_sold_quantity: float | Unset = UNSET
-    total_sold_ada: float | Unset = UNSET
-    avg_sell_price_ada: float | Unset = UNSET
-    cost_basis_complete: bool | Unset = UNSET
+    unit: None | str | Unset = UNSET
+    display_name: None | str | Unset = UNSET
+    current_quantity: float | None | Unset = UNSET
+    avg_cost_basis_ada: float | None | Unset = UNSET
+    current_price_ada: float | None | Unset = UNSET
+    realized_pnl_ada: float | None | Unset = UNSET
+    unrealized_pnl_ada: float | None | Unset = UNSET
+    total_pnl_ada: float | None | Unset = UNSET
+    unknown_cost_quantity: float | None | Unset = UNSET
+    swap_acquired_quantity: float | None | Unset = UNSET
+    received_quantity: float | None | Unset = UNSET
+    zero_cost_quantity: float | None | Unset = UNSET
+    total_sold_quantity: float | None | Unset = UNSET
+    total_sold_ada: float | None | Unset = UNSET
+    avg_sell_price_ada: float | None | Unset = UNSET
+    cost_basis_complete: bool | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        unit = self.unit
+        unit: None | str | Unset
+        if isinstance(self.unit, Unset):
+            unit = UNSET
+        else:
+            unit = self.unit
 
-        display_name = self.display_name
+        display_name: None | str | Unset
+        if isinstance(self.display_name, Unset):
+            display_name = UNSET
+        else:
+            display_name = self.display_name
 
-        current_quantity = self.current_quantity
+        current_quantity: float | None | Unset
+        if isinstance(self.current_quantity, Unset):
+            current_quantity = UNSET
+        else:
+            current_quantity = self.current_quantity
 
-        avg_cost_basis_ada = self.avg_cost_basis_ada
+        avg_cost_basis_ada: float | None | Unset
+        if isinstance(self.avg_cost_basis_ada, Unset):
+            avg_cost_basis_ada = UNSET
+        else:
+            avg_cost_basis_ada = self.avg_cost_basis_ada
 
-        current_price_ada = self.current_price_ada
+        current_price_ada: float | None | Unset
+        if isinstance(self.current_price_ada, Unset):
+            current_price_ada = UNSET
+        else:
+            current_price_ada = self.current_price_ada
 
-        realized_pnl_ada = self.realized_pnl_ada
+        realized_pnl_ada: float | None | Unset
+        if isinstance(self.realized_pnl_ada, Unset):
+            realized_pnl_ada = UNSET
+        else:
+            realized_pnl_ada = self.realized_pnl_ada
 
-        unrealized_pnl_ada = self.unrealized_pnl_ada
+        unrealized_pnl_ada: float | None | Unset
+        if isinstance(self.unrealized_pnl_ada, Unset):
+            unrealized_pnl_ada = UNSET
+        else:
+            unrealized_pnl_ada = self.unrealized_pnl_ada
 
-        total_pnl_ada = self.total_pnl_ada
+        total_pnl_ada: float | None | Unset
+        if isinstance(self.total_pnl_ada, Unset):
+            total_pnl_ada = UNSET
+        else:
+            total_pnl_ada = self.total_pnl_ada
 
-        unknown_cost_quantity = self.unknown_cost_quantity
+        unknown_cost_quantity: float | None | Unset
+        if isinstance(self.unknown_cost_quantity, Unset):
+            unknown_cost_quantity = UNSET
+        else:
+            unknown_cost_quantity = self.unknown_cost_quantity
 
-        swap_acquired_quantity = self.swap_acquired_quantity
+        swap_acquired_quantity: float | None | Unset
+        if isinstance(self.swap_acquired_quantity, Unset):
+            swap_acquired_quantity = UNSET
+        else:
+            swap_acquired_quantity = self.swap_acquired_quantity
 
-        received_quantity = self.received_quantity
+        received_quantity: float | None | Unset
+        if isinstance(self.received_quantity, Unset):
+            received_quantity = UNSET
+        else:
+            received_quantity = self.received_quantity
 
-        zero_cost_quantity = self.zero_cost_quantity
+        zero_cost_quantity: float | None | Unset
+        if isinstance(self.zero_cost_quantity, Unset):
+            zero_cost_quantity = UNSET
+        else:
+            zero_cost_quantity = self.zero_cost_quantity
 
-        total_sold_quantity = self.total_sold_quantity
+        total_sold_quantity: float | None | Unset
+        if isinstance(self.total_sold_quantity, Unset):
+            total_sold_quantity = UNSET
+        else:
+            total_sold_quantity = self.total_sold_quantity
 
-        total_sold_ada = self.total_sold_ada
+        total_sold_ada: float | None | Unset
+        if isinstance(self.total_sold_ada, Unset):
+            total_sold_ada = UNSET
+        else:
+            total_sold_ada = self.total_sold_ada
 
-        avg_sell_price_ada = self.avg_sell_price_ada
+        avg_sell_price_ada: float | None | Unset
+        if isinstance(self.avg_sell_price_ada, Unset):
+            avg_sell_price_ada = UNSET
+        else:
+            avg_sell_price_ada = self.avg_sell_price_ada
 
-        cost_basis_complete = self.cost_basis_complete
+        cost_basis_complete: bool | None | Unset
+        if isinstance(self.cost_basis_complete, Unset):
+            cost_basis_complete = UNSET
+        else:
+            cost_basis_complete = self.cost_basis_complete
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -133,37 +200,150 @@ class MarketDataWalletPnl:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        unit = d.pop("unit", UNSET)
 
-        display_name = d.pop("displayName", UNSET)
+        def _parse_unit(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        current_quantity = d.pop("currentQuantity", UNSET)
+        unit = _parse_unit(d.pop("unit", UNSET))
 
-        avg_cost_basis_ada = d.pop("avgCostBasisAda", UNSET)
+        def _parse_display_name(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        current_price_ada = d.pop("currentPriceAda", UNSET)
+        display_name = _parse_display_name(d.pop("displayName", UNSET))
 
-        realized_pnl_ada = d.pop("realizedPnlAda", UNSET)
+        def _parse_current_quantity(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
 
-        unrealized_pnl_ada = d.pop("unrealizedPnlAda", UNSET)
+        current_quantity = _parse_current_quantity(d.pop("currentQuantity", UNSET))
 
-        total_pnl_ada = d.pop("totalPnlAda", UNSET)
+        def _parse_avg_cost_basis_ada(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
 
-        unknown_cost_quantity = d.pop("unknownCostQuantity", UNSET)
+        avg_cost_basis_ada = _parse_avg_cost_basis_ada(d.pop("avgCostBasisAda", UNSET))
 
-        swap_acquired_quantity = d.pop("swapAcquiredQuantity", UNSET)
+        def _parse_current_price_ada(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
 
-        received_quantity = d.pop("receivedQuantity", UNSET)
+        current_price_ada = _parse_current_price_ada(d.pop("currentPriceAda", UNSET))
 
-        zero_cost_quantity = d.pop("zeroCostQuantity", UNSET)
+        def _parse_realized_pnl_ada(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
 
-        total_sold_quantity = d.pop("totalSoldQuantity", UNSET)
+        realized_pnl_ada = _parse_realized_pnl_ada(d.pop("realizedPnlAda", UNSET))
 
-        total_sold_ada = d.pop("totalSoldAda", UNSET)
+        def _parse_unrealized_pnl_ada(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
 
-        avg_sell_price_ada = d.pop("avgSellPriceAda", UNSET)
+        unrealized_pnl_ada = _parse_unrealized_pnl_ada(d.pop("unrealizedPnlAda", UNSET))
 
-        cost_basis_complete = d.pop("costBasisComplete", UNSET)
+        def _parse_total_pnl_ada(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
+
+        total_pnl_ada = _parse_total_pnl_ada(d.pop("totalPnlAda", UNSET))
+
+        def _parse_unknown_cost_quantity(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
+
+        unknown_cost_quantity = _parse_unknown_cost_quantity(d.pop("unknownCostQuantity", UNSET))
+
+        def _parse_swap_acquired_quantity(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
+
+        swap_acquired_quantity = _parse_swap_acquired_quantity(d.pop("swapAcquiredQuantity", UNSET))
+
+        def _parse_received_quantity(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
+
+        received_quantity = _parse_received_quantity(d.pop("receivedQuantity", UNSET))
+
+        def _parse_zero_cost_quantity(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
+
+        zero_cost_quantity = _parse_zero_cost_quantity(d.pop("zeroCostQuantity", UNSET))
+
+        def _parse_total_sold_quantity(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
+
+        total_sold_quantity = _parse_total_sold_quantity(d.pop("totalSoldQuantity", UNSET))
+
+        def _parse_total_sold_ada(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
+
+        total_sold_ada = _parse_total_sold_ada(d.pop("totalSoldAda", UNSET))
+
+        def _parse_avg_sell_price_ada(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
+
+        avg_sell_price_ada = _parse_avg_sell_price_ada(d.pop("avgSellPriceAda", UNSET))
+
+        def _parse_cost_basis_complete(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        cost_basis_complete = _parse_cost_basis_complete(d.pop("costBasisComplete", UNSET))
 
         market_data_wallet_pnl = cls(
             unit=unit,

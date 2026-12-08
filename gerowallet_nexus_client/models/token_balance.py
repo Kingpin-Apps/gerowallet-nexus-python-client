@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -15,34 +15,58 @@ T = TypeVar("T", bound="TokenBalance")
 class TokenBalance:
     """
     Attributes:
-        contract (str | Unset):
-        balance (str | Unset):
-        symbol (str | Unset):
-        name (str | Unset):
-        decimals (int | Unset):
-        logo (str | Unset):
+        contract (None | str | Unset):
+        balance (None | str | Unset):
+        symbol (None | str | Unset):
+        name (None | str | Unset):
+        decimals (int | None | Unset):
+        logo (None | str | Unset):
     """
 
-    contract: str | Unset = UNSET
-    balance: str | Unset = UNSET
-    symbol: str | Unset = UNSET
-    name: str | Unset = UNSET
-    decimals: int | Unset = UNSET
-    logo: str | Unset = UNSET
+    contract: None | str | Unset = UNSET
+    balance: None | str | Unset = UNSET
+    symbol: None | str | Unset = UNSET
+    name: None | str | Unset = UNSET
+    decimals: int | None | Unset = UNSET
+    logo: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        contract = self.contract
+        contract: None | str | Unset
+        if isinstance(self.contract, Unset):
+            contract = UNSET
+        else:
+            contract = self.contract
 
-        balance = self.balance
+        balance: None | str | Unset
+        if isinstance(self.balance, Unset):
+            balance = UNSET
+        else:
+            balance = self.balance
 
-        symbol = self.symbol
+        symbol: None | str | Unset
+        if isinstance(self.symbol, Unset):
+            symbol = UNSET
+        else:
+            symbol = self.symbol
 
-        name = self.name
+        name: None | str | Unset
+        if isinstance(self.name, Unset):
+            name = UNSET
+        else:
+            name = self.name
 
-        decimals = self.decimals
+        decimals: int | None | Unset
+        if isinstance(self.decimals, Unset):
+            decimals = UNSET
+        else:
+            decimals = self.decimals
 
-        logo = self.logo
+        logo: None | str | Unset
+        if isinstance(self.logo, Unset):
+            logo = UNSET
+        else:
+            logo = self.logo
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -65,17 +89,60 @@ class TokenBalance:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        contract = d.pop("contract", UNSET)
 
-        balance = d.pop("balance", UNSET)
+        def _parse_contract(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        symbol = d.pop("symbol", UNSET)
+        contract = _parse_contract(d.pop("contract", UNSET))
 
-        name = d.pop("name", UNSET)
+        def _parse_balance(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        decimals = d.pop("decimals", UNSET)
+        balance = _parse_balance(d.pop("balance", UNSET))
 
-        logo = d.pop("logo", UNSET)
+        def _parse_symbol(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        symbol = _parse_symbol(d.pop("symbol", UNSET))
+
+        def _parse_name(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        name = _parse_name(d.pop("name", UNSET))
+
+        def _parse_decimals(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        decimals = _parse_decimals(d.pop("decimals", UNSET))
+
+        def _parse_logo(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        logo = _parse_logo(d.pop("logo", UNSET))
 
         token_balance = cls(
             contract=contract,

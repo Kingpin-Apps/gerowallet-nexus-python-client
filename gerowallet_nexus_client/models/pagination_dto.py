@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -15,34 +15,58 @@ T = TypeVar("T", bound="PaginationDto")
 class PaginationDto:
     """
     Attributes:
-        page (int | Unset):
-        page_size (int | Unset):
-        total_items (int | Unset):
-        total_pages (int | Unset):
-        has_next (bool | Unset):
-        has_previous (bool | Unset):
+        page (int | None | Unset):
+        page_size (int | None | Unset):
+        total_items (int | None | Unset):
+        total_pages (int | None | Unset):
+        has_next (bool | None | Unset):
+        has_previous (bool | None | Unset):
     """
 
-    page: int | Unset = UNSET
-    page_size: int | Unset = UNSET
-    total_items: int | Unset = UNSET
-    total_pages: int | Unset = UNSET
-    has_next: bool | Unset = UNSET
-    has_previous: bool | Unset = UNSET
+    page: int | None | Unset = UNSET
+    page_size: int | None | Unset = UNSET
+    total_items: int | None | Unset = UNSET
+    total_pages: int | None | Unset = UNSET
+    has_next: bool | None | Unset = UNSET
+    has_previous: bool | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        page = self.page
+        page: int | None | Unset
+        if isinstance(self.page, Unset):
+            page = UNSET
+        else:
+            page = self.page
 
-        page_size = self.page_size
+        page_size: int | None | Unset
+        if isinstance(self.page_size, Unset):
+            page_size = UNSET
+        else:
+            page_size = self.page_size
 
-        total_items = self.total_items
+        total_items: int | None | Unset
+        if isinstance(self.total_items, Unset):
+            total_items = UNSET
+        else:
+            total_items = self.total_items
 
-        total_pages = self.total_pages
+        total_pages: int | None | Unset
+        if isinstance(self.total_pages, Unset):
+            total_pages = UNSET
+        else:
+            total_pages = self.total_pages
 
-        has_next = self.has_next
+        has_next: bool | None | Unset
+        if isinstance(self.has_next, Unset):
+            has_next = UNSET
+        else:
+            has_next = self.has_next
 
-        has_previous = self.has_previous
+        has_previous: bool | None | Unset
+        if isinstance(self.has_previous, Unset):
+            has_previous = UNSET
+        else:
+            has_previous = self.has_previous
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -65,17 +89,60 @@ class PaginationDto:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        page = d.pop("page", UNSET)
 
-        page_size = d.pop("pageSize", UNSET)
+        def _parse_page(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
 
-        total_items = d.pop("totalItems", UNSET)
+        page = _parse_page(d.pop("page", UNSET))
 
-        total_pages = d.pop("totalPages", UNSET)
+        def _parse_page_size(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
 
-        has_next = d.pop("hasNext", UNSET)
+        page_size = _parse_page_size(d.pop("pageSize", UNSET))
 
-        has_previous = d.pop("hasPrevious", UNSET)
+        def _parse_total_items(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        total_items = _parse_total_items(d.pop("totalItems", UNSET))
+
+        def _parse_total_pages(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        total_pages = _parse_total_pages(d.pop("totalPages", UNSET))
+
+        def _parse_has_next(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        has_next = _parse_has_next(d.pop("hasNext", UNSET))
+
+        def _parse_has_previous(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        has_previous = _parse_has_previous(d.pop("hasPrevious", UNSET))
 
         pagination_dto = cls(
             page=page,

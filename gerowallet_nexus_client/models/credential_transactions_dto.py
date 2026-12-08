@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -20,26 +20,35 @@ class CredentialTransactionsDto:
     """Transactions touching one payment credential
 
     Attributes:
-        credential (str | Unset): The payment credential exactly as it appeared in the request Example:
+        credential (None | str | Unset): The payment credential exactly as it appeared in the request Example:
             87be75696aea59b41b36415d0b7c8b7a0c21fe3dd5a63939acfbc3a0.
-        transactions (list[CredentialTransactionDto] | Unset): Distinct transactions touching any address under the
-            credential, newest first, capped at the request's limit for this credential alone. Empty when the credential has
-            no history in the window.
+        transactions (list[CredentialTransactionDto] | None | Unset): Distinct transactions touching any address under
+            the credential, newest first, capped at the request's limit for this credential alone. Empty when the credential
+            has no history in the window.
     """
 
-    credential: str | Unset = UNSET
-    transactions: list[CredentialTransactionDto] | Unset = UNSET
+    credential: None | str | Unset = UNSET
+    transactions: list[CredentialTransactionDto] | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        credential = self.credential
+        credential: None | str | Unset
+        if isinstance(self.credential, Unset):
+            credential = UNSET
+        else:
+            credential = self.credential
 
-        transactions: list[dict[str, Any]] | Unset = UNSET
-        if not isinstance(self.transactions, Unset):
+        transactions: list[dict[str, Any]] | None | Unset
+        if isinstance(self.transactions, Unset):
+            transactions = UNSET
+        elif isinstance(self.transactions, list):
             transactions = []
-            for transactions_item_data in self.transactions:
-                transactions_item = transactions_item_data.to_dict()
-                transactions.append(transactions_item)
+            for transactions_type_0_item_data in self.transactions:
+                transactions_type_0_item = transactions_type_0_item_data.to_dict()
+                transactions.append(transactions_type_0_item)
+
+        else:
+            transactions = self.transactions
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -56,16 +65,37 @@ class CredentialTransactionsDto:
         from ..models.credential_transaction_dto import CredentialTransactionDto
 
         d = dict(src_dict)
-        credential = d.pop("credential", UNSET)
 
-        _transactions = d.pop("transactions", UNSET)
-        transactions: list[CredentialTransactionDto] | Unset = UNSET
-        if _transactions is not UNSET:
-            transactions = []
-            for transactions_item_data in _transactions:
-                transactions_item = CredentialTransactionDto.from_dict(transactions_item_data)
+        def _parse_credential(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-                transactions.append(transactions_item)
+        credential = _parse_credential(d.pop("credential", UNSET))
+
+        def _parse_transactions(data: object) -> list[CredentialTransactionDto] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                transactions_type_0 = []
+                _transactions_type_0 = data
+                for transactions_type_0_item_data in _transactions_type_0:
+                    transactions_type_0_item = CredentialTransactionDto.from_dict(transactions_type_0_item_data)
+
+                    transactions_type_0.append(transactions_type_0_item)
+
+                return transactions_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[CredentialTransactionDto] | None | Unset, data)
+
+        transactions = _parse_transactions(d.pop("transactions", UNSET))
 
         credential_transactions_dto = cls(
             credential=credential,

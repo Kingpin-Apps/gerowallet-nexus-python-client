@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -15,14 +15,18 @@ T = TypeVar("T", bound="MarketDataRoutePolicy")
 class MarketDataRoutePolicy:
     """
     Attributes:
-        unrestricted (bool | Unset):
+        unrestricted (bool | None | Unset):
     """
 
-    unrestricted: bool | Unset = UNSET
+    unrestricted: bool | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        unrestricted = self.unrestricted
+        unrestricted: bool | None | Unset
+        if isinstance(self.unrestricted, Unset):
+            unrestricted = UNSET
+        else:
+            unrestricted = self.unrestricted
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -35,7 +39,15 @@ class MarketDataRoutePolicy:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        unrestricted = d.pop("unrestricted", UNSET)
+
+        def _parse_unrestricted(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        unrestricted = _parse_unrestricted(d.pop("unrestricted", UNSET))
 
         market_data_route_policy = cls(
             unrestricted=unrestricted,

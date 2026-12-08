@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -19,14 +19,14 @@ class BuildNightDustRegistrationTxRequest:
         public_key_hex (str):
         address_hex (str):
         dust_receiver_address_bech32 (str):
-        ttl_ms (int | Unset):
+        ttl_ms (int | None | Unset):
     """
 
     from_address: str
     public_key_hex: str
     address_hex: str
     dust_receiver_address_bech32: str
-    ttl_ms: int | Unset = UNSET
+    ttl_ms: int | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -38,7 +38,11 @@ class BuildNightDustRegistrationTxRequest:
 
         dust_receiver_address_bech32 = self.dust_receiver_address_bech32
 
-        ttl_ms = self.ttl_ms
+        ttl_ms: int | None | Unset
+        if isinstance(self.ttl_ms, Unset):
+            ttl_ms = UNSET
+        else:
+            ttl_ms = self.ttl_ms
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -66,7 +70,14 @@ class BuildNightDustRegistrationTxRequest:
 
         dust_receiver_address_bech32 = d.pop("dust_receiver_address_bech32")
 
-        ttl_ms = d.pop("ttl_ms", UNSET)
+        def _parse_ttl_ms(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        ttl_ms = _parse_ttl_ms(d.pop("ttl_ms", UNSET))
 
         build_night_dust_registration_tx_request = cls(
             from_address=from_address,

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -16,24 +16,36 @@ T = TypeVar("T", bound="MarketDataReference")
 class MarketDataReference:
     """
     Attributes:
-        price_ada (float | Unset):
-        candle_start_epoch_sec (int | Unset):
-        candle_end_epoch_sec (int | Unset):
+        price_ada (float | None | Unset):
+        candle_start_epoch_sec (int | None | Unset):
+        candle_end_epoch_sec (int | None | Unset):
         status (MarketDataReferenceStatus | Unset):
     """
 
-    price_ada: float | Unset = UNSET
-    candle_start_epoch_sec: int | Unset = UNSET
-    candle_end_epoch_sec: int | Unset = UNSET
+    price_ada: float | None | Unset = UNSET
+    candle_start_epoch_sec: int | None | Unset = UNSET
+    candle_end_epoch_sec: int | None | Unset = UNSET
     status: MarketDataReferenceStatus | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        price_ada = self.price_ada
+        price_ada: float | None | Unset
+        if isinstance(self.price_ada, Unset):
+            price_ada = UNSET
+        else:
+            price_ada = self.price_ada
 
-        candle_start_epoch_sec = self.candle_start_epoch_sec
+        candle_start_epoch_sec: int | None | Unset
+        if isinstance(self.candle_start_epoch_sec, Unset):
+            candle_start_epoch_sec = UNSET
+        else:
+            candle_start_epoch_sec = self.candle_start_epoch_sec
 
-        candle_end_epoch_sec = self.candle_end_epoch_sec
+        candle_end_epoch_sec: int | None | Unset
+        if isinstance(self.candle_end_epoch_sec, Unset):
+            candle_end_epoch_sec = UNSET
+        else:
+            candle_end_epoch_sec = self.candle_end_epoch_sec
 
         status: str | Unset = UNSET
         if not isinstance(self.status, Unset):
@@ -56,11 +68,33 @@ class MarketDataReference:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        price_ada = d.pop("priceAda", UNSET)
 
-        candle_start_epoch_sec = d.pop("candleStartEpochSec", UNSET)
+        def _parse_price_ada(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
 
-        candle_end_epoch_sec = d.pop("candleEndEpochSec", UNSET)
+        price_ada = _parse_price_ada(d.pop("priceAda", UNSET))
+
+        def _parse_candle_start_epoch_sec(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        candle_start_epoch_sec = _parse_candle_start_epoch_sec(d.pop("candleStartEpochSec", UNSET))
+
+        def _parse_candle_end_epoch_sec(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        candle_end_epoch_sec = _parse_candle_end_epoch_sec(d.pop("candleEndEpochSec", UNSET))
 
         _status = d.pop("status", UNSET)
         status: MarketDataReferenceStatus | Unset

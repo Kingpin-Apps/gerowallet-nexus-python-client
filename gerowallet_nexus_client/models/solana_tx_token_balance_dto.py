@@ -16,26 +16,34 @@ class SolanaTxTokenBalanceDto:
     """Token balance of one account before or after a transaction
 
     Attributes:
-        account_index (int | Unset): Index into accountKeys
-        mint (str | Unset):
+        account_index (int | None | Unset): Index into accountKeys
+        mint (None | str | Unset):
         owner (None | str | Unset):
         program_id (None | str | Unset):
-        amount (str | Unset): Raw amount in base units, as a decimal string (u64)
-        decimals (int | Unset):
+        amount (None | str | Unset): Raw amount in base units, as a decimal string (u64)
+        decimals (int | None | Unset):
     """
 
-    account_index: int | Unset = UNSET
-    mint: str | Unset = UNSET
+    account_index: int | None | Unset = UNSET
+    mint: None | str | Unset = UNSET
     owner: None | str | Unset = UNSET
     program_id: None | str | Unset = UNSET
-    amount: str | Unset = UNSET
-    decimals: int | Unset = UNSET
+    amount: None | str | Unset = UNSET
+    decimals: int | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        account_index = self.account_index
+        account_index: int | None | Unset
+        if isinstance(self.account_index, Unset):
+            account_index = UNSET
+        else:
+            account_index = self.account_index
 
-        mint = self.mint
+        mint: None | str | Unset
+        if isinstance(self.mint, Unset):
+            mint = UNSET
+        else:
+            mint = self.mint
 
         owner: None | str | Unset
         if isinstance(self.owner, Unset):
@@ -49,9 +57,17 @@ class SolanaTxTokenBalanceDto:
         else:
             program_id = self.program_id
 
-        amount = self.amount
+        amount: None | str | Unset
+        if isinstance(self.amount, Unset):
+            amount = UNSET
+        else:
+            amount = self.amount
 
-        decimals = self.decimals
+        decimals: int | None | Unset
+        if isinstance(self.decimals, Unset):
+            decimals = UNSET
+        else:
+            decimals = self.decimals
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -74,9 +90,24 @@ class SolanaTxTokenBalanceDto:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        account_index = d.pop("accountIndex", UNSET)
 
-        mint = d.pop("mint", UNSET)
+        def _parse_account_index(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        account_index = _parse_account_index(d.pop("accountIndex", UNSET))
+
+        def _parse_mint(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        mint = _parse_mint(d.pop("mint", UNSET))
 
         def _parse_owner(data: object) -> None | str | Unset:
             if data is None:
@@ -96,9 +127,23 @@ class SolanaTxTokenBalanceDto:
 
         program_id = _parse_program_id(d.pop("programId", UNSET))
 
-        amount = d.pop("amount", UNSET)
+        def _parse_amount(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        decimals = d.pop("decimals", UNSET)
+        amount = _parse_amount(d.pop("amount", UNSET))
+
+        def _parse_decimals(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        decimals = _parse_decimals(d.pop("decimals", UNSET))
 
         solana_tx_token_balance_dto = cls(
             account_index=account_index,

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -15,18 +15,26 @@ T = TypeVar("T", bound="Transfer")
 class Transfer:
     """
     Attributes:
-        from_wallet (str | Unset):
-        to_wallet (str | Unset):
+        from_wallet (None | str | Unset):
+        to_wallet (None | str | Unset):
     """
 
-    from_wallet: str | Unset = UNSET
-    to_wallet: str | Unset = UNSET
+    from_wallet: None | str | Unset = UNSET
+    to_wallet: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        from_wallet = self.from_wallet
+        from_wallet: None | str | Unset
+        if isinstance(self.from_wallet, Unset):
+            from_wallet = UNSET
+        else:
+            from_wallet = self.from_wallet
 
-        to_wallet = self.to_wallet
+        to_wallet: None | str | Unset
+        if isinstance(self.to_wallet, Unset):
+            to_wallet = UNSET
+        else:
+            to_wallet = self.to_wallet
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -41,9 +49,24 @@ class Transfer:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        from_wallet = d.pop("fromWallet", UNSET)
 
-        to_wallet = d.pop("toWallet", UNSET)
+        def _parse_from_wallet(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        from_wallet = _parse_from_wallet(d.pop("fromWallet", UNSET))
+
+        def _parse_to_wallet(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        to_wallet = _parse_to_wallet(d.pop("toWallet", UNSET))
 
         transfer = cls(
             from_wallet=from_wallet,

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -16,18 +16,26 @@ class MarketDataIndexedUtxos:
     """The wallet's indexed UTxOs: exact up to the limit, a lower bound above it.
 
     Attributes:
-        exact (int | Unset): Exact count, for a STANDARD wallet.
-        at_least (int | Unset): Lower bound, for a LARGE wallet.
+        exact (int | None | Unset): Exact count, for a STANDARD wallet.
+        at_least (int | None | Unset): Lower bound, for a LARGE wallet.
     """
 
-    exact: int | Unset = UNSET
-    at_least: int | Unset = UNSET
+    exact: int | None | Unset = UNSET
+    at_least: int | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        exact = self.exact
+        exact: int | None | Unset
+        if isinstance(self.exact, Unset):
+            exact = UNSET
+        else:
+            exact = self.exact
 
-        at_least = self.at_least
+        at_least: int | None | Unset
+        if isinstance(self.at_least, Unset):
+            at_least = UNSET
+        else:
+            at_least = self.at_least
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -42,9 +50,24 @@ class MarketDataIndexedUtxos:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        exact = d.pop("exact", UNSET)
 
-        at_least = d.pop("atLeast", UNSET)
+        def _parse_exact(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        exact = _parse_exact(d.pop("exact", UNSET))
+
+        def _parse_at_least(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        at_least = _parse_at_least(d.pop("atLeast", UNSET))
 
         market_data_indexed_utxos = cls(
             exact=exact,

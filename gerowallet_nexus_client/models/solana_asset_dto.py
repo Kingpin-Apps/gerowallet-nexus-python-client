@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -22,67 +22,115 @@ class SolanaAssetDto:
     """A compressed NFT or Metaplex Core asset
 
     Attributes:
-        id (str | Unset): The asset id (base58)
+        id (None | str | Unset): The asset id (base58)
         kind (SolanaAssetDtoKind | Unset): compressed (Bubblegum) or core (Metaplex Core)
-        name (str | Unset):
-        symbol (str | Unset):
-        image (str | Unset):
-        animation_url (str | Unset):
-        description (str | Unset):
-        external_url (str | Unset):
-        collection (Collection | Unset):
-        attributes (list[Attribute] | Unset): Up to 32 attributes
-        frozen (bool | Unset):
-        mutable (bool | Unset):
+        name (None | str | Unset):
+        symbol (None | str | Unset):
+        image (None | str | Unset):
+        animation_url (None | str | Unset):
+        description (None | str | Unset):
+        external_url (None | str | Unset):
+        collection (Collection | None | Unset): The collection the asset belongs to. DAS lists only verified
+            collections.
+        attributes (list[Attribute] | None | Unset): Up to 32 attributes
+        frozen (bool | None | Unset):
+        mutable (bool | None | Unset):
     """
 
-    id: str | Unset = UNSET
+    id: None | str | Unset = UNSET
     kind: SolanaAssetDtoKind | Unset = UNSET
-    name: str | Unset = UNSET
-    symbol: str | Unset = UNSET
-    image: str | Unset = UNSET
-    animation_url: str | Unset = UNSET
-    description: str | Unset = UNSET
-    external_url: str | Unset = UNSET
-    collection: Collection | Unset = UNSET
-    attributes: list[Attribute] | Unset = UNSET
-    frozen: bool | Unset = UNSET
-    mutable: bool | Unset = UNSET
+    name: None | str | Unset = UNSET
+    symbol: None | str | Unset = UNSET
+    image: None | str | Unset = UNSET
+    animation_url: None | str | Unset = UNSET
+    description: None | str | Unset = UNSET
+    external_url: None | str | Unset = UNSET
+    collection: Collection | None | Unset = UNSET
+    attributes: list[Attribute] | None | Unset = UNSET
+    frozen: bool | None | Unset = UNSET
+    mutable: bool | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        id = self.id
+        from ..models.collection import Collection
+
+        id: None | str | Unset
+        if isinstance(self.id, Unset):
+            id = UNSET
+        else:
+            id = self.id
 
         kind: str | Unset = UNSET
         if not isinstance(self.kind, Unset):
             kind = self.kind.value
 
-        name = self.name
+        name: None | str | Unset
+        if isinstance(self.name, Unset):
+            name = UNSET
+        else:
+            name = self.name
 
-        symbol = self.symbol
+        symbol: None | str | Unset
+        if isinstance(self.symbol, Unset):
+            symbol = UNSET
+        else:
+            symbol = self.symbol
 
-        image = self.image
+        image: None | str | Unset
+        if isinstance(self.image, Unset):
+            image = UNSET
+        else:
+            image = self.image
 
-        animation_url = self.animation_url
+        animation_url: None | str | Unset
+        if isinstance(self.animation_url, Unset):
+            animation_url = UNSET
+        else:
+            animation_url = self.animation_url
 
-        description = self.description
+        description: None | str | Unset
+        if isinstance(self.description, Unset):
+            description = UNSET
+        else:
+            description = self.description
 
-        external_url = self.external_url
+        external_url: None | str | Unset
+        if isinstance(self.external_url, Unset):
+            external_url = UNSET
+        else:
+            external_url = self.external_url
 
-        collection: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.collection, Unset):
+        collection: dict[str, Any] | None | Unset
+        if isinstance(self.collection, Unset):
+            collection = UNSET
+        elif isinstance(self.collection, Collection):
             collection = self.collection.to_dict()
+        else:
+            collection = self.collection
 
-        attributes: list[dict[str, Any]] | Unset = UNSET
-        if not isinstance(self.attributes, Unset):
+        attributes: list[dict[str, Any]] | None | Unset
+        if isinstance(self.attributes, Unset):
+            attributes = UNSET
+        elif isinstance(self.attributes, list):
             attributes = []
-            for attributes_item_data in self.attributes:
-                attributes_item = attributes_item_data.to_dict()
-                attributes.append(attributes_item)
+            for attributes_type_0_item_data in self.attributes:
+                attributes_type_0_item = attributes_type_0_item_data.to_dict()
+                attributes.append(attributes_type_0_item)
 
-        frozen = self.frozen
+        else:
+            attributes = self.attributes
 
-        mutable = self.mutable
+        frozen: bool | None | Unset
+        if isinstance(self.frozen, Unset):
+            frozen = UNSET
+        else:
+            frozen = self.frozen
+
+        mutable: bool | None | Unset
+        if isinstance(self.mutable, Unset):
+            mutable = UNSET
+        else:
+            mutable = self.mutable
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -120,7 +168,15 @@ class SolanaAssetDto:
         from ..models.collection import Collection
 
         d = dict(src_dict)
-        id = d.pop("id", UNSET)
+
+        def _parse_id(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        id = _parse_id(d.pop("id", UNSET))
 
         _kind = d.pop("kind", UNSET)
         kind: SolanaAssetDtoKind | Unset
@@ -129,37 +185,116 @@ class SolanaAssetDto:
         else:
             kind = SolanaAssetDtoKind(_kind)
 
-        name = d.pop("name", UNSET)
+        def _parse_name(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        symbol = d.pop("symbol", UNSET)
+        name = _parse_name(d.pop("name", UNSET))
 
-        image = d.pop("image", UNSET)
+        def _parse_symbol(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        animation_url = d.pop("animationUrl", UNSET)
+        symbol = _parse_symbol(d.pop("symbol", UNSET))
 
-        description = d.pop("description", UNSET)
+        def _parse_image(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        external_url = d.pop("externalUrl", UNSET)
+        image = _parse_image(d.pop("image", UNSET))
 
-        _collection = d.pop("collection", UNSET)
-        collection: Collection | Unset
-        if isinstance(_collection, Unset):
-            collection = UNSET
-        else:
-            collection = Collection.from_dict(_collection)
+        def _parse_animation_url(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        _attributes = d.pop("attributes", UNSET)
-        attributes: list[Attribute] | Unset = UNSET
-        if _attributes is not UNSET:
-            attributes = []
-            for attributes_item_data in _attributes:
-                attributes_item = Attribute.from_dict(attributes_item_data)
+        animation_url = _parse_animation_url(d.pop("animationUrl", UNSET))
 
-                attributes.append(attributes_item)
+        def _parse_description(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        frozen = d.pop("frozen", UNSET)
+        description = _parse_description(d.pop("description", UNSET))
 
-        mutable = d.pop("mutable", UNSET)
+        def _parse_external_url(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        external_url = _parse_external_url(d.pop("externalUrl", UNSET))
+
+        def _parse_collection(data: object) -> Collection | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                collection_type_0 = Collection.from_dict(data)
+
+                return collection_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(Collection | None | Unset, data)
+
+        collection = _parse_collection(d.pop("collection", UNSET))
+
+        def _parse_attributes(data: object) -> list[Attribute] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                attributes_type_0 = []
+                _attributes_type_0 = data
+                for attributes_type_0_item_data in _attributes_type_0:
+                    attributes_type_0_item = Attribute.from_dict(attributes_type_0_item_data)
+
+                    attributes_type_0.append(attributes_type_0_item)
+
+                return attributes_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[Attribute] | None | Unset, data)
+
+        attributes = _parse_attributes(d.pop("attributes", UNSET))
+
+        def _parse_frozen(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        frozen = _parse_frozen(d.pop("frozen", UNSET))
+
+        def _parse_mutable(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        mutable = _parse_mutable(d.pop("mutable", UNSET))
 
         solana_asset_dto = cls(
             id=id,

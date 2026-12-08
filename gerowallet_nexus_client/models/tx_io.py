@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -22,59 +22,98 @@ T = TypeVar("T", bound="TxIO")
 class TxIO:
     """
     Attributes:
-        payment_address (TxPaymentAddress | Unset):
-        stake_address (str | Unset):
-        tx_hash (str | Unset):
-        tx_index (int | Unset):
-        value (str | Unset):
-        datum_hash (str | Unset):
-        inline_datum (InlineDatum | Unset):
-        reference_script (ReferenceScript | Unset): CIP-33 reference script carried by the UTxO, encoded identically
-            whichever provider served it. `bytes` is the script exactly as the ledger hashes it, so blake2b-224(language tag
-            || bytes) equals `hash`.
-        assets (list[Asset] | Unset):
+        payment_address (None | TxPaymentAddress | Unset):
+        stake_address (None | str | Unset):
+        tx_hash (None | str | Unset):
+        tx_index (int | None | Unset):
+        value (None | str | Unset):
+        datum_hash (None | str | Unset):
+        inline_datum (InlineDatum | None | Unset):
+        reference_script (None | ReferenceScript | Unset):
+        assets (list[Asset] | None | Unset):
     """
 
-    payment_address: TxPaymentAddress | Unset = UNSET
-    stake_address: str | Unset = UNSET
-    tx_hash: str | Unset = UNSET
-    tx_index: int | Unset = UNSET
-    value: str | Unset = UNSET
-    datum_hash: str | Unset = UNSET
-    inline_datum: InlineDatum | Unset = UNSET
-    reference_script: ReferenceScript | Unset = UNSET
-    assets: list[Asset] | Unset = UNSET
+    payment_address: None | TxPaymentAddress | Unset = UNSET
+    stake_address: None | str | Unset = UNSET
+    tx_hash: None | str | Unset = UNSET
+    tx_index: int | None | Unset = UNSET
+    value: None | str | Unset = UNSET
+    datum_hash: None | str | Unset = UNSET
+    inline_datum: InlineDatum | None | Unset = UNSET
+    reference_script: None | ReferenceScript | Unset = UNSET
+    assets: list[Asset] | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        payment_address: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.payment_address, Unset):
+        from ..models.inline_datum import InlineDatum
+        from ..models.reference_script import ReferenceScript
+        from ..models.tx_payment_address import TxPaymentAddress
+
+        payment_address: dict[str, Any] | None | Unset
+        if isinstance(self.payment_address, Unset):
+            payment_address = UNSET
+        elif isinstance(self.payment_address, TxPaymentAddress):
             payment_address = self.payment_address.to_dict()
+        else:
+            payment_address = self.payment_address
 
-        stake_address = self.stake_address
+        stake_address: None | str | Unset
+        if isinstance(self.stake_address, Unset):
+            stake_address = UNSET
+        else:
+            stake_address = self.stake_address
 
-        tx_hash = self.tx_hash
+        tx_hash: None | str | Unset
+        if isinstance(self.tx_hash, Unset):
+            tx_hash = UNSET
+        else:
+            tx_hash = self.tx_hash
 
-        tx_index = self.tx_index
+        tx_index: int | None | Unset
+        if isinstance(self.tx_index, Unset):
+            tx_index = UNSET
+        else:
+            tx_index = self.tx_index
 
-        value = self.value
+        value: None | str | Unset
+        if isinstance(self.value, Unset):
+            value = UNSET
+        else:
+            value = self.value
 
-        datum_hash = self.datum_hash
+        datum_hash: None | str | Unset
+        if isinstance(self.datum_hash, Unset):
+            datum_hash = UNSET
+        else:
+            datum_hash = self.datum_hash
 
-        inline_datum: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.inline_datum, Unset):
+        inline_datum: dict[str, Any] | None | Unset
+        if isinstance(self.inline_datum, Unset):
+            inline_datum = UNSET
+        elif isinstance(self.inline_datum, InlineDatum):
             inline_datum = self.inline_datum.to_dict()
+        else:
+            inline_datum = self.inline_datum
 
-        reference_script: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.reference_script, Unset):
+        reference_script: dict[str, Any] | None | Unset
+        if isinstance(self.reference_script, Unset):
+            reference_script = UNSET
+        elif isinstance(self.reference_script, ReferenceScript):
             reference_script = self.reference_script.to_dict()
+        else:
+            reference_script = self.reference_script
 
-        assets: list[dict[str, Any]] | Unset = UNSET
-        if not isinstance(self.assets, Unset):
+        assets: list[dict[str, Any]] | None | Unset
+        if isinstance(self.assets, Unset):
+            assets = UNSET
+        elif isinstance(self.assets, list):
             assets = []
-            for assets_item_data in self.assets:
-                assets_item = assets_item_data.to_dict()
-                assets.append(assets_item)
+            for assets_type_0_item_data in self.assets:
+                assets_type_0_item = assets_type_0_item_data.to_dict()
+                assets.append(assets_type_0_item)
+
+        else:
+            assets = self.assets
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -108,45 +147,124 @@ class TxIO:
         from ..models.tx_payment_address import TxPaymentAddress
 
         d = dict(src_dict)
-        _payment_address = d.pop("payment_address", UNSET)
-        payment_address: TxPaymentAddress | Unset
-        if isinstance(_payment_address, Unset):
-            payment_address = UNSET
-        else:
-            payment_address = TxPaymentAddress.from_dict(_payment_address)
 
-        stake_address = d.pop("stake_address", UNSET)
+        def _parse_payment_address(data: object) -> None | TxPaymentAddress | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                payment_address_type_0 = TxPaymentAddress.from_dict(data)
 
-        tx_hash = d.pop("txHash", UNSET)
+                return payment_address_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | TxPaymentAddress | Unset, data)
 
-        tx_index = d.pop("txIndex", UNSET)
+        payment_address = _parse_payment_address(d.pop("payment_address", UNSET))
 
-        value = d.pop("value", UNSET)
+        def _parse_stake_address(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        datum_hash = d.pop("datum_hash", UNSET)
+        stake_address = _parse_stake_address(d.pop("stake_address", UNSET))
 
-        _inline_datum = d.pop("inline_datum", UNSET)
-        inline_datum: InlineDatum | Unset
-        if isinstance(_inline_datum, Unset):
-            inline_datum = UNSET
-        else:
-            inline_datum = InlineDatum.from_dict(_inline_datum)
+        def _parse_tx_hash(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        _reference_script = d.pop("reference_script", UNSET)
-        reference_script: ReferenceScript | Unset
-        if isinstance(_reference_script, Unset):
-            reference_script = UNSET
-        else:
-            reference_script = ReferenceScript.from_dict(_reference_script)
+        tx_hash = _parse_tx_hash(d.pop("txHash", UNSET))
 
-        _assets = d.pop("assets", UNSET)
-        assets: list[Asset] | Unset = UNSET
-        if _assets is not UNSET:
-            assets = []
-            for assets_item_data in _assets:
-                assets_item = Asset.from_dict(assets_item_data)
+        def _parse_tx_index(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
 
-                assets.append(assets_item)
+        tx_index = _parse_tx_index(d.pop("txIndex", UNSET))
+
+        def _parse_value(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        value = _parse_value(d.pop("value", UNSET))
+
+        def _parse_datum_hash(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        datum_hash = _parse_datum_hash(d.pop("datum_hash", UNSET))
+
+        def _parse_inline_datum(data: object) -> InlineDatum | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                inline_datum_type_0 = InlineDatum.from_dict(data)
+
+                return inline_datum_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(InlineDatum | None | Unset, data)
+
+        inline_datum = _parse_inline_datum(d.pop("inline_datum", UNSET))
+
+        def _parse_reference_script(data: object) -> None | ReferenceScript | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                reference_script_type_0 = ReferenceScript.from_dict(data)
+
+                return reference_script_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | ReferenceScript | Unset, data)
+
+        reference_script = _parse_reference_script(d.pop("reference_script", UNSET))
+
+        def _parse_assets(data: object) -> list[Asset] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                assets_type_0 = []
+                _assets_type_0 = data
+                for assets_type_0_item_data in _assets_type_0:
+                    assets_type_0_item = Asset.from_dict(assets_type_0_item_data)
+
+                    assets_type_0.append(assets_type_0_item)
+
+                return assets_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[Asset] | None | Unset, data)
+
+        assets = _parse_assets(d.pop("assets", UNSET))
 
         tx_io = cls(
             payment_address=payment_address,

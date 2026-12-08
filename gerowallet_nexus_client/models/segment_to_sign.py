@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -16,24 +16,32 @@ T = TypeVar("T", bound="SegmentToSign")
 class SegmentToSign:
     """
     Attributes:
-        index (int | Unset):
+        index (int | None | Unset):
         role (SegmentToSignRole | Unset):
-        data_hex (str | Unset):
+        data_hex (None | str | Unset):
     """
 
-    index: int | Unset = UNSET
+    index: int | None | Unset = UNSET
     role: SegmentToSignRole | Unset = UNSET
-    data_hex: str | Unset = UNSET
+    data_hex: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        index = self.index
+        index: int | None | Unset
+        if isinstance(self.index, Unset):
+            index = UNSET
+        else:
+            index = self.index
 
         role: str | Unset = UNSET
         if not isinstance(self.role, Unset):
             role = self.role.value
 
-        data_hex = self.data_hex
+        data_hex: None | str | Unset
+        if isinstance(self.data_hex, Unset):
+            data_hex = UNSET
+        else:
+            data_hex = self.data_hex
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -50,7 +58,15 @@ class SegmentToSign:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        index = d.pop("index", UNSET)
+
+        def _parse_index(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        index = _parse_index(d.pop("index", UNSET))
 
         _role = d.pop("role", UNSET)
         role: SegmentToSignRole | Unset
@@ -59,7 +75,14 @@ class SegmentToSign:
         else:
             role = SegmentToSignRole(_role)
 
-        data_hex = d.pop("dataHex", UNSET)
+        def _parse_data_hex(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        data_hex = _parse_data_hex(d.pop("dataHex", UNSET))
 
         segment_to_sign = cls(
             index=index,

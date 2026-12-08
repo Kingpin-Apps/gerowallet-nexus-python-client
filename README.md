@@ -34,7 +34,7 @@ For a ready-made PyCardano chain context, use `NexusChainContext` from [pccontex
 
 ## The spec
 
-`openapi.json` is built from Nexus's published document (`scripts/upstream-openapi.json`) by `scripts/fix-openapi.py`. It is the same document [swift-nexus-api](https://github.com/Kingpin-Apps/swift-nexus-api) uses. `just regenerate` passes it through `scripts/python-spec.py` first, which declares the CBOR submit body as binary for the Python generator.
+`openapi.json` is built from Nexus's published document (`scripts/upstream-openapi.json`) by `scripts/fix-openapi.py`. It is the same document [swift-nexus-api](https://github.com/Kingpin-Apps/swift-nexus-api) uses. `just regenerate` passes it through `scripts/python-spec.py` first. That script makes every optional property nullable, because Nexus answers `null` for many optional fields the document declares non-nullable, and it declares the CBOR submit body as binary.
 
 ```bash
 curl -sS -o scripts/upstream-openapi.json https://nexus.gerowallet.io/v3/api-docs

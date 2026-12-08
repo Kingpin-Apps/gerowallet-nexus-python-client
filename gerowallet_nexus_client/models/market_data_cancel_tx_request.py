@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -19,41 +19,68 @@ T = TypeVar("T", bound="MarketDataCancelTxRequest")
 class MarketDataCancelTxRequest:
     """
     Attributes:
-        order_tx_hash (str | Unset):
-        order_output_index (int | Unset):
-        owner_address (str | Unset):
-        change_address (str | Unset):
-        utxos (list[MarketDataUtxoInput] | Unset):
-        collateral_utxo (MarketDataUtxoInput | Unset):
+        order_tx_hash (None | str | Unset):
+        order_output_index (int | None | Unset):
+        owner_address (None | str | Unset):
+        change_address (None | str | Unset):
+        utxos (list[MarketDataUtxoInput] | None | Unset):
+        collateral_utxo (MarketDataUtxoInput | None | Unset):
     """
 
-    order_tx_hash: str | Unset = UNSET
-    order_output_index: int | Unset = UNSET
-    owner_address: str | Unset = UNSET
-    change_address: str | Unset = UNSET
-    utxos: list[MarketDataUtxoInput] | Unset = UNSET
-    collateral_utxo: MarketDataUtxoInput | Unset = UNSET
+    order_tx_hash: None | str | Unset = UNSET
+    order_output_index: int | None | Unset = UNSET
+    owner_address: None | str | Unset = UNSET
+    change_address: None | str | Unset = UNSET
+    utxos: list[MarketDataUtxoInput] | None | Unset = UNSET
+    collateral_utxo: MarketDataUtxoInput | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        order_tx_hash = self.order_tx_hash
+        from ..models.market_data_utxo_input import MarketDataUtxoInput
 
-        order_output_index = self.order_output_index
+        order_tx_hash: None | str | Unset
+        if isinstance(self.order_tx_hash, Unset):
+            order_tx_hash = UNSET
+        else:
+            order_tx_hash = self.order_tx_hash
 
-        owner_address = self.owner_address
+        order_output_index: int | None | Unset
+        if isinstance(self.order_output_index, Unset):
+            order_output_index = UNSET
+        else:
+            order_output_index = self.order_output_index
 
-        change_address = self.change_address
+        owner_address: None | str | Unset
+        if isinstance(self.owner_address, Unset):
+            owner_address = UNSET
+        else:
+            owner_address = self.owner_address
 
-        utxos: list[dict[str, Any]] | Unset = UNSET
-        if not isinstance(self.utxos, Unset):
+        change_address: None | str | Unset
+        if isinstance(self.change_address, Unset):
+            change_address = UNSET
+        else:
+            change_address = self.change_address
+
+        utxos: list[dict[str, Any]] | None | Unset
+        if isinstance(self.utxos, Unset):
+            utxos = UNSET
+        elif isinstance(self.utxos, list):
             utxos = []
-            for utxos_item_data in self.utxos:
-                utxos_item = utxos_item_data.to_dict()
-                utxos.append(utxos_item)
+            for utxos_type_0_item_data in self.utxos:
+                utxos_type_0_item = utxos_type_0_item_data.to_dict()
+                utxos.append(utxos_type_0_item)
 
-        collateral_utxo: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.collateral_utxo, Unset):
+        else:
+            utxos = self.utxos
+
+        collateral_utxo: dict[str, Any] | None | Unset
+        if isinstance(self.collateral_utxo, Unset):
+            collateral_utxo = UNSET
+        elif isinstance(self.collateral_utxo, MarketDataUtxoInput):
             collateral_utxo = self.collateral_utxo.to_dict()
+        else:
+            collateral_utxo = self.collateral_utxo
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -78,29 +105,81 @@ class MarketDataCancelTxRequest:
         from ..models.market_data_utxo_input import MarketDataUtxoInput
 
         d = dict(src_dict)
-        order_tx_hash = d.pop("orderTxHash", UNSET)
 
-        order_output_index = d.pop("orderOutputIndex", UNSET)
+        def _parse_order_tx_hash(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        owner_address = d.pop("ownerAddress", UNSET)
+        order_tx_hash = _parse_order_tx_hash(d.pop("orderTxHash", UNSET))
 
-        change_address = d.pop("changeAddress", UNSET)
+        def _parse_order_output_index(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
 
-        _utxos = d.pop("utxos", UNSET)
-        utxos: list[MarketDataUtxoInput] | Unset = UNSET
-        if _utxos is not UNSET:
-            utxos = []
-            for utxos_item_data in _utxos:
-                utxos_item = MarketDataUtxoInput.from_dict(utxos_item_data)
+        order_output_index = _parse_order_output_index(d.pop("orderOutputIndex", UNSET))
 
-                utxos.append(utxos_item)
+        def _parse_owner_address(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        _collateral_utxo = d.pop("collateralUtxo", UNSET)
-        collateral_utxo: MarketDataUtxoInput | Unset
-        if isinstance(_collateral_utxo, Unset):
-            collateral_utxo = UNSET
-        else:
-            collateral_utxo = MarketDataUtxoInput.from_dict(_collateral_utxo)
+        owner_address = _parse_owner_address(d.pop("ownerAddress", UNSET))
+
+        def _parse_change_address(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        change_address = _parse_change_address(d.pop("changeAddress", UNSET))
+
+        def _parse_utxos(data: object) -> list[MarketDataUtxoInput] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                utxos_type_0 = []
+                _utxos_type_0 = data
+                for utxos_type_0_item_data in _utxos_type_0:
+                    utxos_type_0_item = MarketDataUtxoInput.from_dict(utxos_type_0_item_data)
+
+                    utxos_type_0.append(utxos_type_0_item)
+
+                return utxos_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[MarketDataUtxoInput] | None | Unset, data)
+
+        utxos = _parse_utxos(d.pop("utxos", UNSET))
+
+        def _parse_collateral_utxo(data: object) -> MarketDataUtxoInput | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                collateral_utxo_type_0 = MarketDataUtxoInput.from_dict(data)
+
+                return collateral_utxo_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(MarketDataUtxoInput | None | Unset, data)
+
+        collateral_utxo = _parse_collateral_utxo(d.pop("collateralUtxo", UNSET))
 
         market_data_cancel_tx_request = cls(
             order_tx_hash=order_tx_hash,

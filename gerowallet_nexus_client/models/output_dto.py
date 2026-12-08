@@ -19,57 +19,99 @@ T = TypeVar("T", bound="OutputDto")
 class OutputDto:
     """
     Attributes:
-        outpoint (str | Unset):
-        address (str | Unset):
-        value (int | Unset):
-        script_pubkey (str | Unset):
-        spent (bool | Unset):
-        transaction (str | Unset):
-        indexed (bool | Unset):
-        confirmations (int | Unset):
-        inscriptions (list[str] | Unset):
-        runes (list[RuneBalanceDto] | Unset):
+        outpoint (None | str | Unset):
+        address (None | str | Unset):
+        value (int | None | Unset):
+        script_pubkey (None | str | Unset):
+        spent (bool | None | Unset):
+        transaction (None | str | Unset):
+        indexed (bool | None | Unset):
+        confirmations (int | None | Unset):
+        inscriptions (list[str] | None | Unset):
+        runes (list[RuneBalanceDto] | None | Unset):
     """
 
-    outpoint: str | Unset = UNSET
-    address: str | Unset = UNSET
-    value: int | Unset = UNSET
-    script_pubkey: str | Unset = UNSET
-    spent: bool | Unset = UNSET
-    transaction: str | Unset = UNSET
-    indexed: bool | Unset = UNSET
-    confirmations: int | Unset = UNSET
-    inscriptions: list[str] | Unset = UNSET
-    runes: list[RuneBalanceDto] | Unset = UNSET
+    outpoint: None | str | Unset = UNSET
+    address: None | str | Unset = UNSET
+    value: int | None | Unset = UNSET
+    script_pubkey: None | str | Unset = UNSET
+    spent: bool | None | Unset = UNSET
+    transaction: None | str | Unset = UNSET
+    indexed: bool | None | Unset = UNSET
+    confirmations: int | None | Unset = UNSET
+    inscriptions: list[str] | None | Unset = UNSET
+    runes: list[RuneBalanceDto] | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        outpoint = self.outpoint
+        outpoint: None | str | Unset
+        if isinstance(self.outpoint, Unset):
+            outpoint = UNSET
+        else:
+            outpoint = self.outpoint
 
-        address = self.address
+        address: None | str | Unset
+        if isinstance(self.address, Unset):
+            address = UNSET
+        else:
+            address = self.address
 
-        value = self.value
+        value: int | None | Unset
+        if isinstance(self.value, Unset):
+            value = UNSET
+        else:
+            value = self.value
 
-        script_pubkey = self.script_pubkey
+        script_pubkey: None | str | Unset
+        if isinstance(self.script_pubkey, Unset):
+            script_pubkey = UNSET
+        else:
+            script_pubkey = self.script_pubkey
 
-        spent = self.spent
+        spent: bool | None | Unset
+        if isinstance(self.spent, Unset):
+            spent = UNSET
+        else:
+            spent = self.spent
 
-        transaction = self.transaction
+        transaction: None | str | Unset
+        if isinstance(self.transaction, Unset):
+            transaction = UNSET
+        else:
+            transaction = self.transaction
 
-        indexed = self.indexed
+        indexed: bool | None | Unset
+        if isinstance(self.indexed, Unset):
+            indexed = UNSET
+        else:
+            indexed = self.indexed
 
-        confirmations = self.confirmations
+        confirmations: int | None | Unset
+        if isinstance(self.confirmations, Unset):
+            confirmations = UNSET
+        else:
+            confirmations = self.confirmations
 
-        inscriptions: list[str] | Unset = UNSET
-        if not isinstance(self.inscriptions, Unset):
+        inscriptions: list[str] | None | Unset
+        if isinstance(self.inscriptions, Unset):
+            inscriptions = UNSET
+        elif isinstance(self.inscriptions, list):
             inscriptions = self.inscriptions
 
-        runes: list[dict[str, Any]] | Unset = UNSET
-        if not isinstance(self.runes, Unset):
+        else:
+            inscriptions = self.inscriptions
+
+        runes: list[dict[str, Any]] | None | Unset
+        if isinstance(self.runes, Unset):
+            runes = UNSET
+        elif isinstance(self.runes, list):
             runes = []
-            for runes_item_data in self.runes:
-                runes_item = runes_item_data.to_dict()
-                runes.append(runes_item)
+            for runes_type_0_item_data in self.runes:
+                runes_type_0_item = runes_type_0_item_data.to_dict()
+                runes.append(runes_type_0_item)
+
+        else:
+            runes = self.runes
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -102,32 +144,117 @@ class OutputDto:
         from ..models.rune_balance_dto import RuneBalanceDto
 
         d = dict(src_dict)
-        outpoint = d.pop("outpoint", UNSET)
 
-        address = d.pop("address", UNSET)
+        def _parse_outpoint(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        value = d.pop("value", UNSET)
+        outpoint = _parse_outpoint(d.pop("outpoint", UNSET))
 
-        script_pubkey = d.pop("scriptPubkey", UNSET)
+        def _parse_address(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        spent = d.pop("spent", UNSET)
+        address = _parse_address(d.pop("address", UNSET))
 
-        transaction = d.pop("transaction", UNSET)
+        def _parse_value(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
 
-        indexed = d.pop("indexed", UNSET)
+        value = _parse_value(d.pop("value", UNSET))
 
-        confirmations = d.pop("confirmations", UNSET)
+        def _parse_script_pubkey(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        inscriptions = cast(list[str], d.pop("inscriptions", UNSET))
+        script_pubkey = _parse_script_pubkey(d.pop("scriptPubkey", UNSET))
 
-        _runes = d.pop("runes", UNSET)
-        runes: list[RuneBalanceDto] | Unset = UNSET
-        if _runes is not UNSET:
-            runes = []
-            for runes_item_data in _runes:
-                runes_item = RuneBalanceDto.from_dict(runes_item_data)
+        def _parse_spent(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
 
-                runes.append(runes_item)
+        spent = _parse_spent(d.pop("spent", UNSET))
+
+        def _parse_transaction(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        transaction = _parse_transaction(d.pop("transaction", UNSET))
+
+        def _parse_indexed(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        indexed = _parse_indexed(d.pop("indexed", UNSET))
+
+        def _parse_confirmations(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        confirmations = _parse_confirmations(d.pop("confirmations", UNSET))
+
+        def _parse_inscriptions(data: object) -> list[str] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                inscriptions_type_0 = cast(list[str], data)
+
+                return inscriptions_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[str] | None | Unset, data)
+
+        inscriptions = _parse_inscriptions(d.pop("inscriptions", UNSET))
+
+        def _parse_runes(data: object) -> list[RuneBalanceDto] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                runes_type_0 = []
+                _runes_type_0 = data
+                for runes_type_0_item_data in _runes_type_0:
+                    runes_type_0_item = RuneBalanceDto.from_dict(runes_type_0_item_data)
+
+                    runes_type_0.append(runes_type_0_item)
+
+                return runes_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[RuneBalanceDto] | None | Unset, data)
+
+        runes = _parse_runes(d.pop("runes", UNSET))
 
         output_dto = cls(
             outpoint=outpoint,

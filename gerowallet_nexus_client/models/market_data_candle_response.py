@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -15,38 +15,66 @@ T = TypeVar("T", bound="MarketDataCandleResponse")
 class MarketDataCandleResponse:
     """
     Attributes:
-        time (int | Unset):
-        open_ (float | Unset):
-        high (float | Unset):
-        low (float | Unset):
-        close (float | Unset):
-        volume (float | Unset):
-        currency (str | Unset):
+        time (int | None | Unset):
+        open_ (float | None | Unset):
+        high (float | None | Unset):
+        low (float | None | Unset):
+        close (float | None | Unset):
+        volume (float | None | Unset):
+        currency (None | str | Unset):
     """
 
-    time: int | Unset = UNSET
-    open_: float | Unset = UNSET
-    high: float | Unset = UNSET
-    low: float | Unset = UNSET
-    close: float | Unset = UNSET
-    volume: float | Unset = UNSET
-    currency: str | Unset = UNSET
+    time: int | None | Unset = UNSET
+    open_: float | None | Unset = UNSET
+    high: float | None | Unset = UNSET
+    low: float | None | Unset = UNSET
+    close: float | None | Unset = UNSET
+    volume: float | None | Unset = UNSET
+    currency: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        time = self.time
+        time: int | None | Unset
+        if isinstance(self.time, Unset):
+            time = UNSET
+        else:
+            time = self.time
 
-        open_ = self.open_
+        open_: float | None | Unset
+        if isinstance(self.open_, Unset):
+            open_ = UNSET
+        else:
+            open_ = self.open_
 
-        high = self.high
+        high: float | None | Unset
+        if isinstance(self.high, Unset):
+            high = UNSET
+        else:
+            high = self.high
 
-        low = self.low
+        low: float | None | Unset
+        if isinstance(self.low, Unset):
+            low = UNSET
+        else:
+            low = self.low
 
-        close = self.close
+        close: float | None | Unset
+        if isinstance(self.close, Unset):
+            close = UNSET
+        else:
+            close = self.close
 
-        volume = self.volume
+        volume: float | None | Unset
+        if isinstance(self.volume, Unset):
+            volume = UNSET
+        else:
+            volume = self.volume
 
-        currency = self.currency
+        currency: None | str | Unset
+        if isinstance(self.currency, Unset):
+            currency = UNSET
+        else:
+            currency = self.currency
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -71,19 +99,69 @@ class MarketDataCandleResponse:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        time = d.pop("time", UNSET)
 
-        open_ = d.pop("open", UNSET)
+        def _parse_time(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
 
-        high = d.pop("high", UNSET)
+        time = _parse_time(d.pop("time", UNSET))
 
-        low = d.pop("low", UNSET)
+        def _parse_open_(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
 
-        close = d.pop("close", UNSET)
+        open_ = _parse_open_(d.pop("open", UNSET))
 
-        volume = d.pop("volume", UNSET)
+        def _parse_high(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
 
-        currency = d.pop("currency", UNSET)
+        high = _parse_high(d.pop("high", UNSET))
+
+        def _parse_low(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
+
+        low = _parse_low(d.pop("low", UNSET))
+
+        def _parse_close(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
+
+        close = _parse_close(d.pop("close", UNSET))
+
+        def _parse_volume(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
+
+        volume = _parse_volume(d.pop("volume", UNSET))
+
+        def _parse_currency(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        currency = _parse_currency(d.pop("currency", UNSET))
 
         market_data_candle_response = cls(
             time=time,

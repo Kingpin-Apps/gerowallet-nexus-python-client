@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -19,72 +19,134 @@ T = TypeVar("T", bound="RuneDto")
 class RuneDto:
     """
     Attributes:
-        id (str | Unset):
-        name (str | Unset):
-        symbol (str | Unset):
-        divisibility (int | Unset):
-        block (int | Unset):
-        etching (str | Unset):
-        mints (int | Unset):
-        number (int | Unset):
-        premine (int | Unset):
-        burned (int | Unset):
-        timestamp (int | Unset):
-        turbo (bool | Unset):
-        mintable (bool | Unset):
-        parent (str | Unset):
-        terms (RuneTermsDto | Unset):
+        id (None | str | Unset):
+        name (None | str | Unset):
+        symbol (None | str | Unset):
+        divisibility (int | None | Unset):
+        block (int | None | Unset):
+        etching (None | str | Unset):
+        mints (int | None | Unset):
+        number (int | None | Unset):
+        premine (int | None | Unset):
+        burned (int | None | Unset):
+        timestamp (int | None | Unset):
+        turbo (bool | None | Unset):
+        mintable (bool | None | Unset):
+        parent (None | str | Unset):
+        terms (None | RuneTermsDto | Unset):
     """
 
-    id: str | Unset = UNSET
-    name: str | Unset = UNSET
-    symbol: str | Unset = UNSET
-    divisibility: int | Unset = UNSET
-    block: int | Unset = UNSET
-    etching: str | Unset = UNSET
-    mints: int | Unset = UNSET
-    number: int | Unset = UNSET
-    premine: int | Unset = UNSET
-    burned: int | Unset = UNSET
-    timestamp: int | Unset = UNSET
-    turbo: bool | Unset = UNSET
-    mintable: bool | Unset = UNSET
-    parent: str | Unset = UNSET
-    terms: RuneTermsDto | Unset = UNSET
+    id: None | str | Unset = UNSET
+    name: None | str | Unset = UNSET
+    symbol: None | str | Unset = UNSET
+    divisibility: int | None | Unset = UNSET
+    block: int | None | Unset = UNSET
+    etching: None | str | Unset = UNSET
+    mints: int | None | Unset = UNSET
+    number: int | None | Unset = UNSET
+    premine: int | None | Unset = UNSET
+    burned: int | None | Unset = UNSET
+    timestamp: int | None | Unset = UNSET
+    turbo: bool | None | Unset = UNSET
+    mintable: bool | None | Unset = UNSET
+    parent: None | str | Unset = UNSET
+    terms: None | RuneTermsDto | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        id = self.id
+        from ..models.rune_terms_dto import RuneTermsDto
 
-        name = self.name
+        id: None | str | Unset
+        if isinstance(self.id, Unset):
+            id = UNSET
+        else:
+            id = self.id
 
-        symbol = self.symbol
+        name: None | str | Unset
+        if isinstance(self.name, Unset):
+            name = UNSET
+        else:
+            name = self.name
 
-        divisibility = self.divisibility
+        symbol: None | str | Unset
+        if isinstance(self.symbol, Unset):
+            symbol = UNSET
+        else:
+            symbol = self.symbol
 
-        block = self.block
+        divisibility: int | None | Unset
+        if isinstance(self.divisibility, Unset):
+            divisibility = UNSET
+        else:
+            divisibility = self.divisibility
 
-        etching = self.etching
+        block: int | None | Unset
+        if isinstance(self.block, Unset):
+            block = UNSET
+        else:
+            block = self.block
 
-        mints = self.mints
+        etching: None | str | Unset
+        if isinstance(self.etching, Unset):
+            etching = UNSET
+        else:
+            etching = self.etching
 
-        number = self.number
+        mints: int | None | Unset
+        if isinstance(self.mints, Unset):
+            mints = UNSET
+        else:
+            mints = self.mints
 
-        premine = self.premine
+        number: int | None | Unset
+        if isinstance(self.number, Unset):
+            number = UNSET
+        else:
+            number = self.number
 
-        burned = self.burned
+        premine: int | None | Unset
+        if isinstance(self.premine, Unset):
+            premine = UNSET
+        else:
+            premine = self.premine
 
-        timestamp = self.timestamp
+        burned: int | None | Unset
+        if isinstance(self.burned, Unset):
+            burned = UNSET
+        else:
+            burned = self.burned
 
-        turbo = self.turbo
+        timestamp: int | None | Unset
+        if isinstance(self.timestamp, Unset):
+            timestamp = UNSET
+        else:
+            timestamp = self.timestamp
 
-        mintable = self.mintable
+        turbo: bool | None | Unset
+        if isinstance(self.turbo, Unset):
+            turbo = UNSET
+        else:
+            turbo = self.turbo
 
-        parent = self.parent
+        mintable: bool | None | Unset
+        if isinstance(self.mintable, Unset):
+            mintable = UNSET
+        else:
+            mintable = self.mintable
 
-        terms: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.terms, Unset):
+        parent: None | str | Unset
+        if isinstance(self.parent, Unset):
+            parent = UNSET
+        else:
+            parent = self.parent
+
+        terms: dict[str, Any] | None | Unset
+        if isinstance(self.terms, Unset):
+            terms = UNSET
+        elif isinstance(self.terms, RuneTermsDto):
             terms = self.terms.to_dict()
+        else:
+            terms = self.terms
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -127,40 +189,149 @@ class RuneDto:
         from ..models.rune_terms_dto import RuneTermsDto
 
         d = dict(src_dict)
-        id = d.pop("id", UNSET)
 
-        name = d.pop("name", UNSET)
+        def _parse_id(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        symbol = d.pop("symbol", UNSET)
+        id = _parse_id(d.pop("id", UNSET))
 
-        divisibility = d.pop("divisibility", UNSET)
+        def _parse_name(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        block = d.pop("block", UNSET)
+        name = _parse_name(d.pop("name", UNSET))
 
-        etching = d.pop("etching", UNSET)
+        def _parse_symbol(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        mints = d.pop("mints", UNSET)
+        symbol = _parse_symbol(d.pop("symbol", UNSET))
 
-        number = d.pop("number", UNSET)
+        def _parse_divisibility(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
 
-        premine = d.pop("premine", UNSET)
+        divisibility = _parse_divisibility(d.pop("divisibility", UNSET))
 
-        burned = d.pop("burned", UNSET)
+        def _parse_block(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
 
-        timestamp = d.pop("timestamp", UNSET)
+        block = _parse_block(d.pop("block", UNSET))
 
-        turbo = d.pop("turbo", UNSET)
+        def _parse_etching(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        mintable = d.pop("mintable", UNSET)
+        etching = _parse_etching(d.pop("etching", UNSET))
 
-        parent = d.pop("parent", UNSET)
+        def _parse_mints(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
 
-        _terms = d.pop("terms", UNSET)
-        terms: RuneTermsDto | Unset
-        if isinstance(_terms, Unset):
-            terms = UNSET
-        else:
-            terms = RuneTermsDto.from_dict(_terms)
+        mints = _parse_mints(d.pop("mints", UNSET))
+
+        def _parse_number(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        number = _parse_number(d.pop("number", UNSET))
+
+        def _parse_premine(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        premine = _parse_premine(d.pop("premine", UNSET))
+
+        def _parse_burned(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        burned = _parse_burned(d.pop("burned", UNSET))
+
+        def _parse_timestamp(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        timestamp = _parse_timestamp(d.pop("timestamp", UNSET))
+
+        def _parse_turbo(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        turbo = _parse_turbo(d.pop("turbo", UNSET))
+
+        def _parse_mintable(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        mintable = _parse_mintable(d.pop("mintable", UNSET))
+
+        def _parse_parent(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        parent = _parse_parent(d.pop("parent", UNSET))
+
+        def _parse_terms(data: object) -> None | RuneTermsDto | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                terms_type_0 = RuneTermsDto.from_dict(data)
+
+                return terms_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | RuneTermsDto | Unset, data)
+
+        terms = _parse_terms(d.pop("terms", UNSET))
 
         rune_dto = cls(
             id=id,

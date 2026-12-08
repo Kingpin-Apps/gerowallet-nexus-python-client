@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -19,124 +19,234 @@ T = TypeVar("T", bound="BlockDto")
 class BlockDto:
     """
     Attributes:
-        time (int | Unset):
-        height (int | Unset):
-        number (int | Unset):
-        hash_ (str | Unset):
-        slot (int | Unset):
-        epoch (int | Unset):
-        era (str | Unset):
-        epoch_slot (int | Unset):
-        slot_leader (str | Unset):
-        size (int | Unset):
-        tx_count (int | Unset):
-        output (str | Unset):
-        fees (str | Unset):
-        block_vrf (str | Unset):
-        op_cert (str | Unset):
-        op_cert_counter (int | Unset):
-        op_cert_kes_period (int | Unset):
-        op_cert_sigma (str | Unset):
-        previous_block (str | Unset):
-        next_block (str | Unset):
-        confirmations (int | Unset):
-        issuer_vkey (str | Unset):
-        nonce_vrf (VrfDto | Unset):
-        leader_vrf (VrfDto | Unset):
-        vrf_result (VrfDto | Unset):
-        block_body_hash (str | Unset):
-        protocol_version (str | Unset):
+        time (int | None | Unset):
+        height (int | None | Unset):
+        number (int | None | Unset):
+        hash_ (None | str | Unset):
+        slot (int | None | Unset):
+        epoch (int | None | Unset):
+        era (None | str | Unset):
+        epoch_slot (int | None | Unset):
+        slot_leader (None | str | Unset):
+        size (int | None | Unset):
+        tx_count (int | None | Unset):
+        output (None | str | Unset):
+        fees (None | str | Unset):
+        block_vrf (None | str | Unset):
+        op_cert (None | str | Unset):
+        op_cert_counter (int | None | Unset):
+        op_cert_kes_period (int | None | Unset):
+        op_cert_sigma (None | str | Unset):
+        previous_block (None | str | Unset):
+        next_block (None | str | Unset):
+        confirmations (int | None | Unset):
+        issuer_vkey (None | str | Unset):
+        nonce_vrf (None | Unset | VrfDto):
+        leader_vrf (None | Unset | VrfDto):
+        vrf_result (None | Unset | VrfDto):
+        block_body_hash (None | str | Unset):
+        protocol_version (None | str | Unset):
     """
 
-    time: int | Unset = UNSET
-    height: int | Unset = UNSET
-    number: int | Unset = UNSET
-    hash_: str | Unset = UNSET
-    slot: int | Unset = UNSET
-    epoch: int | Unset = UNSET
-    era: str | Unset = UNSET
-    epoch_slot: int | Unset = UNSET
-    slot_leader: str | Unset = UNSET
-    size: int | Unset = UNSET
-    tx_count: int | Unset = UNSET
-    output: str | Unset = UNSET
-    fees: str | Unset = UNSET
-    block_vrf: str | Unset = UNSET
-    op_cert: str | Unset = UNSET
-    op_cert_counter: int | Unset = UNSET
-    op_cert_kes_period: int | Unset = UNSET
-    op_cert_sigma: str | Unset = UNSET
-    previous_block: str | Unset = UNSET
-    next_block: str | Unset = UNSET
-    confirmations: int | Unset = UNSET
-    issuer_vkey: str | Unset = UNSET
-    nonce_vrf: VrfDto | Unset = UNSET
-    leader_vrf: VrfDto | Unset = UNSET
-    vrf_result: VrfDto | Unset = UNSET
-    block_body_hash: str | Unset = UNSET
-    protocol_version: str | Unset = UNSET
+    time: int | None | Unset = UNSET
+    height: int | None | Unset = UNSET
+    number: int | None | Unset = UNSET
+    hash_: None | str | Unset = UNSET
+    slot: int | None | Unset = UNSET
+    epoch: int | None | Unset = UNSET
+    era: None | str | Unset = UNSET
+    epoch_slot: int | None | Unset = UNSET
+    slot_leader: None | str | Unset = UNSET
+    size: int | None | Unset = UNSET
+    tx_count: int | None | Unset = UNSET
+    output: None | str | Unset = UNSET
+    fees: None | str | Unset = UNSET
+    block_vrf: None | str | Unset = UNSET
+    op_cert: None | str | Unset = UNSET
+    op_cert_counter: int | None | Unset = UNSET
+    op_cert_kes_period: int | None | Unset = UNSET
+    op_cert_sigma: None | str | Unset = UNSET
+    previous_block: None | str | Unset = UNSET
+    next_block: None | str | Unset = UNSET
+    confirmations: int | None | Unset = UNSET
+    issuer_vkey: None | str | Unset = UNSET
+    nonce_vrf: None | Unset | VrfDto = UNSET
+    leader_vrf: None | Unset | VrfDto = UNSET
+    vrf_result: None | Unset | VrfDto = UNSET
+    block_body_hash: None | str | Unset = UNSET
+    protocol_version: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        time = self.time
+        from ..models.vrf_dto import VrfDto
 
-        height = self.height
+        time: int | None | Unset
+        if isinstance(self.time, Unset):
+            time = UNSET
+        else:
+            time = self.time
 
-        number = self.number
+        height: int | None | Unset
+        if isinstance(self.height, Unset):
+            height = UNSET
+        else:
+            height = self.height
 
-        hash_ = self.hash_
+        number: int | None | Unset
+        if isinstance(self.number, Unset):
+            number = UNSET
+        else:
+            number = self.number
 
-        slot = self.slot
+        hash_: None | str | Unset
+        if isinstance(self.hash_, Unset):
+            hash_ = UNSET
+        else:
+            hash_ = self.hash_
 
-        epoch = self.epoch
+        slot: int | None | Unset
+        if isinstance(self.slot, Unset):
+            slot = UNSET
+        else:
+            slot = self.slot
 
-        era = self.era
+        epoch: int | None | Unset
+        if isinstance(self.epoch, Unset):
+            epoch = UNSET
+        else:
+            epoch = self.epoch
 
-        epoch_slot = self.epoch_slot
+        era: None | str | Unset
+        if isinstance(self.era, Unset):
+            era = UNSET
+        else:
+            era = self.era
 
-        slot_leader = self.slot_leader
+        epoch_slot: int | None | Unset
+        if isinstance(self.epoch_slot, Unset):
+            epoch_slot = UNSET
+        else:
+            epoch_slot = self.epoch_slot
 
-        size = self.size
+        slot_leader: None | str | Unset
+        if isinstance(self.slot_leader, Unset):
+            slot_leader = UNSET
+        else:
+            slot_leader = self.slot_leader
 
-        tx_count = self.tx_count
+        size: int | None | Unset
+        if isinstance(self.size, Unset):
+            size = UNSET
+        else:
+            size = self.size
 
-        output = self.output
+        tx_count: int | None | Unset
+        if isinstance(self.tx_count, Unset):
+            tx_count = UNSET
+        else:
+            tx_count = self.tx_count
 
-        fees = self.fees
+        output: None | str | Unset
+        if isinstance(self.output, Unset):
+            output = UNSET
+        else:
+            output = self.output
 
-        block_vrf = self.block_vrf
+        fees: None | str | Unset
+        if isinstance(self.fees, Unset):
+            fees = UNSET
+        else:
+            fees = self.fees
 
-        op_cert = self.op_cert
+        block_vrf: None | str | Unset
+        if isinstance(self.block_vrf, Unset):
+            block_vrf = UNSET
+        else:
+            block_vrf = self.block_vrf
 
-        op_cert_counter = self.op_cert_counter
+        op_cert: None | str | Unset
+        if isinstance(self.op_cert, Unset):
+            op_cert = UNSET
+        else:
+            op_cert = self.op_cert
 
-        op_cert_kes_period = self.op_cert_kes_period
+        op_cert_counter: int | None | Unset
+        if isinstance(self.op_cert_counter, Unset):
+            op_cert_counter = UNSET
+        else:
+            op_cert_counter = self.op_cert_counter
 
-        op_cert_sigma = self.op_cert_sigma
+        op_cert_kes_period: int | None | Unset
+        if isinstance(self.op_cert_kes_period, Unset):
+            op_cert_kes_period = UNSET
+        else:
+            op_cert_kes_period = self.op_cert_kes_period
 
-        previous_block = self.previous_block
+        op_cert_sigma: None | str | Unset
+        if isinstance(self.op_cert_sigma, Unset):
+            op_cert_sigma = UNSET
+        else:
+            op_cert_sigma = self.op_cert_sigma
 
-        next_block = self.next_block
+        previous_block: None | str | Unset
+        if isinstance(self.previous_block, Unset):
+            previous_block = UNSET
+        else:
+            previous_block = self.previous_block
 
-        confirmations = self.confirmations
+        next_block: None | str | Unset
+        if isinstance(self.next_block, Unset):
+            next_block = UNSET
+        else:
+            next_block = self.next_block
 
-        issuer_vkey = self.issuer_vkey
+        confirmations: int | None | Unset
+        if isinstance(self.confirmations, Unset):
+            confirmations = UNSET
+        else:
+            confirmations = self.confirmations
 
-        nonce_vrf: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.nonce_vrf, Unset):
+        issuer_vkey: None | str | Unset
+        if isinstance(self.issuer_vkey, Unset):
+            issuer_vkey = UNSET
+        else:
+            issuer_vkey = self.issuer_vkey
+
+        nonce_vrf: dict[str, Any] | None | Unset
+        if isinstance(self.nonce_vrf, Unset):
+            nonce_vrf = UNSET
+        elif isinstance(self.nonce_vrf, VrfDto):
             nonce_vrf = self.nonce_vrf.to_dict()
+        else:
+            nonce_vrf = self.nonce_vrf
 
-        leader_vrf: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.leader_vrf, Unset):
+        leader_vrf: dict[str, Any] | None | Unset
+        if isinstance(self.leader_vrf, Unset):
+            leader_vrf = UNSET
+        elif isinstance(self.leader_vrf, VrfDto):
             leader_vrf = self.leader_vrf.to_dict()
+        else:
+            leader_vrf = self.leader_vrf
 
-        vrf_result: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.vrf_result, Unset):
+        vrf_result: dict[str, Any] | None | Unset
+        if isinstance(self.vrf_result, Unset):
+            vrf_result = UNSET
+        elif isinstance(self.vrf_result, VrfDto):
             vrf_result = self.vrf_result.to_dict()
+        else:
+            vrf_result = self.vrf_result
 
-        block_body_hash = self.block_body_hash
+        block_body_hash: None | str | Unset
+        if isinstance(self.block_body_hash, Unset):
+            block_body_hash = UNSET
+        else:
+            block_body_hash = self.block_body_hash
 
-        protocol_version = self.protocol_version
+        protocol_version: None | str | Unset
+        if isinstance(self.protocol_version, Unset):
+            protocol_version = UNSET
+        else:
+            protocol_version = self.protocol_version
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -203,74 +313,273 @@ class BlockDto:
         from ..models.vrf_dto import VrfDto
 
         d = dict(src_dict)
-        time = d.pop("time", UNSET)
 
-        height = d.pop("height", UNSET)
+        def _parse_time(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
 
-        number = d.pop("number", UNSET)
+        time = _parse_time(d.pop("time", UNSET))
 
-        hash_ = d.pop("hash", UNSET)
+        def _parse_height(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
 
-        slot = d.pop("slot", UNSET)
+        height = _parse_height(d.pop("height", UNSET))
 
-        epoch = d.pop("epoch", UNSET)
+        def _parse_number(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
 
-        era = d.pop("era", UNSET)
+        number = _parse_number(d.pop("number", UNSET))
 
-        epoch_slot = d.pop("epoch_slot", UNSET)
+        def _parse_hash_(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        slot_leader = d.pop("slot_leader", UNSET)
+        hash_ = _parse_hash_(d.pop("hash", UNSET))
 
-        size = d.pop("size", UNSET)
+        def _parse_slot(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
 
-        tx_count = d.pop("tx_count", UNSET)
+        slot = _parse_slot(d.pop("slot", UNSET))
 
-        output = d.pop("output", UNSET)
+        def _parse_epoch(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
 
-        fees = d.pop("fees", UNSET)
+        epoch = _parse_epoch(d.pop("epoch", UNSET))
 
-        block_vrf = d.pop("block_vrf", UNSET)
+        def _parse_era(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        op_cert = d.pop("op_cert", UNSET)
+        era = _parse_era(d.pop("era", UNSET))
 
-        op_cert_counter = d.pop("op_cert_counter", UNSET)
+        def _parse_epoch_slot(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
 
-        op_cert_kes_period = d.pop("op_cert_kes_period", UNSET)
+        epoch_slot = _parse_epoch_slot(d.pop("epoch_slot", UNSET))
 
-        op_cert_sigma = d.pop("op_cert_sigma", UNSET)
+        def _parse_slot_leader(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        previous_block = d.pop("previous_block", UNSET)
+        slot_leader = _parse_slot_leader(d.pop("slot_leader", UNSET))
 
-        next_block = d.pop("next_block", UNSET)
+        def _parse_size(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
 
-        confirmations = d.pop("confirmations", UNSET)
+        size = _parse_size(d.pop("size", UNSET))
 
-        issuer_vkey = d.pop("issuer_vkey", UNSET)
+        def _parse_tx_count(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
 
-        _nonce_vrf = d.pop("nonce_vrf", UNSET)
-        nonce_vrf: VrfDto | Unset
-        if isinstance(_nonce_vrf, Unset):
-            nonce_vrf = UNSET
-        else:
-            nonce_vrf = VrfDto.from_dict(_nonce_vrf)
+        tx_count = _parse_tx_count(d.pop("tx_count", UNSET))
 
-        _leader_vrf = d.pop("leader_vrf", UNSET)
-        leader_vrf: VrfDto | Unset
-        if isinstance(_leader_vrf, Unset):
-            leader_vrf = UNSET
-        else:
-            leader_vrf = VrfDto.from_dict(_leader_vrf)
+        def _parse_output(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        _vrf_result = d.pop("vrf_result", UNSET)
-        vrf_result: VrfDto | Unset
-        if isinstance(_vrf_result, Unset):
-            vrf_result = UNSET
-        else:
-            vrf_result = VrfDto.from_dict(_vrf_result)
+        output = _parse_output(d.pop("output", UNSET))
 
-        block_body_hash = d.pop("block_body_hash", UNSET)
+        def _parse_fees(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        protocol_version = d.pop("protocol_version", UNSET)
+        fees = _parse_fees(d.pop("fees", UNSET))
+
+        def _parse_block_vrf(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        block_vrf = _parse_block_vrf(d.pop("block_vrf", UNSET))
+
+        def _parse_op_cert(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        op_cert = _parse_op_cert(d.pop("op_cert", UNSET))
+
+        def _parse_op_cert_counter(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        op_cert_counter = _parse_op_cert_counter(d.pop("op_cert_counter", UNSET))
+
+        def _parse_op_cert_kes_period(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        op_cert_kes_period = _parse_op_cert_kes_period(d.pop("op_cert_kes_period", UNSET))
+
+        def _parse_op_cert_sigma(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        op_cert_sigma = _parse_op_cert_sigma(d.pop("op_cert_sigma", UNSET))
+
+        def _parse_previous_block(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        previous_block = _parse_previous_block(d.pop("previous_block", UNSET))
+
+        def _parse_next_block(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        next_block = _parse_next_block(d.pop("next_block", UNSET))
+
+        def _parse_confirmations(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        confirmations = _parse_confirmations(d.pop("confirmations", UNSET))
+
+        def _parse_issuer_vkey(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        issuer_vkey = _parse_issuer_vkey(d.pop("issuer_vkey", UNSET))
+
+        def _parse_nonce_vrf(data: object) -> None | Unset | VrfDto:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                nonce_vrf_type_0 = VrfDto.from_dict(data)
+
+                return nonce_vrf_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | VrfDto, data)
+
+        nonce_vrf = _parse_nonce_vrf(d.pop("nonce_vrf", UNSET))
+
+        def _parse_leader_vrf(data: object) -> None | Unset | VrfDto:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                leader_vrf_type_0 = VrfDto.from_dict(data)
+
+                return leader_vrf_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | VrfDto, data)
+
+        leader_vrf = _parse_leader_vrf(d.pop("leader_vrf", UNSET))
+
+        def _parse_vrf_result(data: object) -> None | Unset | VrfDto:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                vrf_result_type_0 = VrfDto.from_dict(data)
+
+                return vrf_result_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | VrfDto, data)
+
+        vrf_result = _parse_vrf_result(d.pop("vrf_result", UNSET))
+
+        def _parse_block_body_hash(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        block_body_hash = _parse_block_body_hash(d.pop("block_body_hash", UNSET))
+
+        def _parse_protocol_version(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        protocol_version = _parse_protocol_version(d.pop("protocol_version", UNSET))
 
         block_dto = cls(
             time=time,

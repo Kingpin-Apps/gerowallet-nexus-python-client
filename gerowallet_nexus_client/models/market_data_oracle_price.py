@@ -1,13 +1,13 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..models.market_data_oracle_price_confidence import MarketDataOraclePriceConfidence
-from ..models.market_data_oracle_price_reasons_item import MarketDataOraclePriceReasonsItem
+from ..models.market_data_oracle_price_reasons_type_0_item import MarketDataOraclePriceReasonsType0Item
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
@@ -23,89 +23,150 @@ T = TypeVar("T", bound="MarketDataOraclePrice")
 class MarketDataOraclePrice:
     """
     Attributes:
-        price_ada (float | Unset):
-        sources (list[MarketDataSource] | Unset):
+        price_ada (float | None | Unset):
+        sources (list[MarketDataSource] | None | Unset):
         confidence (MarketDataOraclePriceConfidence | Unset):
-        clamped_from_ada (float | Unset):
-        reference_ada (float | Unset):
-        as_of_epoch_sec (int | Unset):
-        reasons (list[MarketDataOraclePriceReasonsItem] | Unset):
-        spread_fraction (float | Unset):
-        independent_source_count (int | Unset):
-        dominant_liquidity_share (float | Unset):
-        oldest_source_epoch_sec (int | Unset):
-        reference (MarketDataReference | Unset):
-        exclusions (list[MarketDataExclusion] | Unset):
-        validated_at_epoch_sec (int | Unset):
-        validated_through_slot (int | Unset):
+        clamped_from_ada (float | None | Unset):
+        reference_ada (float | None | Unset):
+        as_of_epoch_sec (int | None | Unset):
+        reasons (list[MarketDataOraclePriceReasonsType0Item] | None | Unset):
+        spread_fraction (float | None | Unset):
+        independent_source_count (int | None | Unset):
+        dominant_liquidity_share (float | None | Unset):
+        oldest_source_epoch_sec (int | None | Unset):
+        reference (MarketDataReference | None | Unset):
+        exclusions (list[MarketDataExclusion] | None | Unset):
+        validated_at_epoch_sec (int | None | Unset):
+        validated_through_slot (int | None | Unset):
     """
 
-    price_ada: float | Unset = UNSET
-    sources: list[MarketDataSource] | Unset = UNSET
+    price_ada: float | None | Unset = UNSET
+    sources: list[MarketDataSource] | None | Unset = UNSET
     confidence: MarketDataOraclePriceConfidence | Unset = UNSET
-    clamped_from_ada: float | Unset = UNSET
-    reference_ada: float | Unset = UNSET
-    as_of_epoch_sec: int | Unset = UNSET
-    reasons: list[MarketDataOraclePriceReasonsItem] | Unset = UNSET
-    spread_fraction: float | Unset = UNSET
-    independent_source_count: int | Unset = UNSET
-    dominant_liquidity_share: float | Unset = UNSET
-    oldest_source_epoch_sec: int | Unset = UNSET
-    reference: MarketDataReference | Unset = UNSET
-    exclusions: list[MarketDataExclusion] | Unset = UNSET
-    validated_at_epoch_sec: int | Unset = UNSET
-    validated_through_slot: int | Unset = UNSET
+    clamped_from_ada: float | None | Unset = UNSET
+    reference_ada: float | None | Unset = UNSET
+    as_of_epoch_sec: int | None | Unset = UNSET
+    reasons: list[MarketDataOraclePriceReasonsType0Item] | None | Unset = UNSET
+    spread_fraction: float | None | Unset = UNSET
+    independent_source_count: int | None | Unset = UNSET
+    dominant_liquidity_share: float | None | Unset = UNSET
+    oldest_source_epoch_sec: int | None | Unset = UNSET
+    reference: MarketDataReference | None | Unset = UNSET
+    exclusions: list[MarketDataExclusion] | None | Unset = UNSET
+    validated_at_epoch_sec: int | None | Unset = UNSET
+    validated_through_slot: int | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        price_ada = self.price_ada
+        from ..models.market_data_reference import MarketDataReference
 
-        sources: list[dict[str, Any]] | Unset = UNSET
-        if not isinstance(self.sources, Unset):
+        price_ada: float | None | Unset
+        if isinstance(self.price_ada, Unset):
+            price_ada = UNSET
+        else:
+            price_ada = self.price_ada
+
+        sources: list[dict[str, Any]] | None | Unset
+        if isinstance(self.sources, Unset):
+            sources = UNSET
+        elif isinstance(self.sources, list):
             sources = []
-            for sources_item_data in self.sources:
-                sources_item = sources_item_data.to_dict()
-                sources.append(sources_item)
+            for sources_type_0_item_data in self.sources:
+                sources_type_0_item = sources_type_0_item_data.to_dict()
+                sources.append(sources_type_0_item)
+
+        else:
+            sources = self.sources
 
         confidence: str | Unset = UNSET
         if not isinstance(self.confidence, Unset):
             confidence = self.confidence.value
 
-        clamped_from_ada = self.clamped_from_ada
+        clamped_from_ada: float | None | Unset
+        if isinstance(self.clamped_from_ada, Unset):
+            clamped_from_ada = UNSET
+        else:
+            clamped_from_ada = self.clamped_from_ada
 
-        reference_ada = self.reference_ada
+        reference_ada: float | None | Unset
+        if isinstance(self.reference_ada, Unset):
+            reference_ada = UNSET
+        else:
+            reference_ada = self.reference_ada
 
-        as_of_epoch_sec = self.as_of_epoch_sec
+        as_of_epoch_sec: int | None | Unset
+        if isinstance(self.as_of_epoch_sec, Unset):
+            as_of_epoch_sec = UNSET
+        else:
+            as_of_epoch_sec = self.as_of_epoch_sec
 
-        reasons: list[str] | Unset = UNSET
-        if not isinstance(self.reasons, Unset):
+        reasons: list[str] | None | Unset
+        if isinstance(self.reasons, Unset):
+            reasons = UNSET
+        elif isinstance(self.reasons, list):
             reasons = []
-            for reasons_item_data in self.reasons:
-                reasons_item = reasons_item_data.value
-                reasons.append(reasons_item)
+            for reasons_type_0_item_data in self.reasons:
+                reasons_type_0_item = reasons_type_0_item_data.value
+                reasons.append(reasons_type_0_item)
 
-        spread_fraction = self.spread_fraction
+        else:
+            reasons = self.reasons
 
-        independent_source_count = self.independent_source_count
+        spread_fraction: float | None | Unset
+        if isinstance(self.spread_fraction, Unset):
+            spread_fraction = UNSET
+        else:
+            spread_fraction = self.spread_fraction
 
-        dominant_liquidity_share = self.dominant_liquidity_share
+        independent_source_count: int | None | Unset
+        if isinstance(self.independent_source_count, Unset):
+            independent_source_count = UNSET
+        else:
+            independent_source_count = self.independent_source_count
 
-        oldest_source_epoch_sec = self.oldest_source_epoch_sec
+        dominant_liquidity_share: float | None | Unset
+        if isinstance(self.dominant_liquidity_share, Unset):
+            dominant_liquidity_share = UNSET
+        else:
+            dominant_liquidity_share = self.dominant_liquidity_share
 
-        reference: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.reference, Unset):
+        oldest_source_epoch_sec: int | None | Unset
+        if isinstance(self.oldest_source_epoch_sec, Unset):
+            oldest_source_epoch_sec = UNSET
+        else:
+            oldest_source_epoch_sec = self.oldest_source_epoch_sec
+
+        reference: dict[str, Any] | None | Unset
+        if isinstance(self.reference, Unset):
+            reference = UNSET
+        elif isinstance(self.reference, MarketDataReference):
             reference = self.reference.to_dict()
+        else:
+            reference = self.reference
 
-        exclusions: list[dict[str, Any]] | Unset = UNSET
-        if not isinstance(self.exclusions, Unset):
+        exclusions: list[dict[str, Any]] | None | Unset
+        if isinstance(self.exclusions, Unset):
+            exclusions = UNSET
+        elif isinstance(self.exclusions, list):
             exclusions = []
-            for exclusions_item_data in self.exclusions:
-                exclusions_item = exclusions_item_data.to_dict()
-                exclusions.append(exclusions_item)
+            for exclusions_type_0_item_data in self.exclusions:
+                exclusions_type_0_item = exclusions_type_0_item_data.to_dict()
+                exclusions.append(exclusions_type_0_item)
 
-        validated_at_epoch_sec = self.validated_at_epoch_sec
+        else:
+            exclusions = self.exclusions
 
-        validated_through_slot = self.validated_through_slot
+        validated_at_epoch_sec: int | None | Unset
+        if isinstance(self.validated_at_epoch_sec, Unset):
+            validated_at_epoch_sec = UNSET
+        else:
+            validated_at_epoch_sec = self.validated_at_epoch_sec
+
+        validated_through_slot: int | None | Unset
+        if isinstance(self.validated_through_slot, Unset):
+            validated_through_slot = UNSET
+        else:
+            validated_through_slot = self.validated_through_slot
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -150,16 +211,37 @@ class MarketDataOraclePrice:
         from ..models.market_data_source import MarketDataSource
 
         d = dict(src_dict)
-        price_ada = d.pop("priceAda", UNSET)
 
-        _sources = d.pop("sources", UNSET)
-        sources: list[MarketDataSource] | Unset = UNSET
-        if _sources is not UNSET:
-            sources = []
-            for sources_item_data in _sources:
-                sources_item = MarketDataSource.from_dict(sources_item_data)
+        def _parse_price_ada(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
 
-                sources.append(sources_item)
+        price_ada = _parse_price_ada(d.pop("priceAda", UNSET))
+
+        def _parse_sources(data: object) -> list[MarketDataSource] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                sources_type_0 = []
+                _sources_type_0 = data
+                for sources_type_0_item_data in _sources_type_0:
+                    sources_type_0_item = MarketDataSource.from_dict(sources_type_0_item_data)
+
+                    sources_type_0.append(sources_type_0_item)
+
+                return sources_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[MarketDataSource] | None | Unset, data)
+
+        sources = _parse_sources(d.pop("sources", UNSET))
 
         _confidence = d.pop("confidence", UNSET)
         confidence: MarketDataOraclePriceConfidence | Unset
@@ -168,48 +250,147 @@ class MarketDataOraclePrice:
         else:
             confidence = MarketDataOraclePriceConfidence(_confidence)
 
-        clamped_from_ada = d.pop("clampedFromAda", UNSET)
+        def _parse_clamped_from_ada(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
 
-        reference_ada = d.pop("referenceAda", UNSET)
+        clamped_from_ada = _parse_clamped_from_ada(d.pop("clampedFromAda", UNSET))
 
-        as_of_epoch_sec = d.pop("asOfEpochSec", UNSET)
+        def _parse_reference_ada(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
 
-        _reasons = d.pop("reasons", UNSET)
-        reasons: list[MarketDataOraclePriceReasonsItem] | Unset = UNSET
-        if _reasons is not UNSET:
-            reasons = []
-            for reasons_item_data in _reasons:
-                reasons_item = MarketDataOraclePriceReasonsItem(reasons_item_data)
+        reference_ada = _parse_reference_ada(d.pop("referenceAda", UNSET))
 
-                reasons.append(reasons_item)
+        def _parse_as_of_epoch_sec(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
 
-        spread_fraction = d.pop("spreadFraction", UNSET)
+        as_of_epoch_sec = _parse_as_of_epoch_sec(d.pop("asOfEpochSec", UNSET))
 
-        independent_source_count = d.pop("independentSourceCount", UNSET)
+        def _parse_reasons(data: object) -> list[MarketDataOraclePriceReasonsType0Item] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                reasons_type_0 = []
+                _reasons_type_0 = data
+                for reasons_type_0_item_data in _reasons_type_0:
+                    reasons_type_0_item = MarketDataOraclePriceReasonsType0Item(reasons_type_0_item_data)
 
-        dominant_liquidity_share = d.pop("dominantLiquidityShare", UNSET)
+                    reasons_type_0.append(reasons_type_0_item)
 
-        oldest_source_epoch_sec = d.pop("oldestSourceEpochSec", UNSET)
+                return reasons_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[MarketDataOraclePriceReasonsType0Item] | None | Unset, data)
 
-        _reference = d.pop("reference", UNSET)
-        reference: MarketDataReference | Unset
-        if isinstance(_reference, Unset):
-            reference = UNSET
-        else:
-            reference = MarketDataReference.from_dict(_reference)
+        reasons = _parse_reasons(d.pop("reasons", UNSET))
 
-        _exclusions = d.pop("exclusions", UNSET)
-        exclusions: list[MarketDataExclusion] | Unset = UNSET
-        if _exclusions is not UNSET:
-            exclusions = []
-            for exclusions_item_data in _exclusions:
-                exclusions_item = MarketDataExclusion.from_dict(exclusions_item_data)
+        def _parse_spread_fraction(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
 
-                exclusions.append(exclusions_item)
+        spread_fraction = _parse_spread_fraction(d.pop("spreadFraction", UNSET))
 
-        validated_at_epoch_sec = d.pop("validatedAtEpochSec", UNSET)
+        def _parse_independent_source_count(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
 
-        validated_through_slot = d.pop("validatedThroughSlot", UNSET)
+        independent_source_count = _parse_independent_source_count(d.pop("independentSourceCount", UNSET))
+
+        def _parse_dominant_liquidity_share(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
+
+        dominant_liquidity_share = _parse_dominant_liquidity_share(d.pop("dominantLiquidityShare", UNSET))
+
+        def _parse_oldest_source_epoch_sec(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        oldest_source_epoch_sec = _parse_oldest_source_epoch_sec(d.pop("oldestSourceEpochSec", UNSET))
+
+        def _parse_reference(data: object) -> MarketDataReference | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                reference_type_0 = MarketDataReference.from_dict(data)
+
+                return reference_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(MarketDataReference | None | Unset, data)
+
+        reference = _parse_reference(d.pop("reference", UNSET))
+
+        def _parse_exclusions(data: object) -> list[MarketDataExclusion] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                exclusions_type_0 = []
+                _exclusions_type_0 = data
+                for exclusions_type_0_item_data in _exclusions_type_0:
+                    exclusions_type_0_item = MarketDataExclusion.from_dict(exclusions_type_0_item_data)
+
+                    exclusions_type_0.append(exclusions_type_0_item)
+
+                return exclusions_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[MarketDataExclusion] | None | Unset, data)
+
+        exclusions = _parse_exclusions(d.pop("exclusions", UNSET))
+
+        def _parse_validated_at_epoch_sec(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        validated_at_epoch_sec = _parse_validated_at_epoch_sec(d.pop("validatedAtEpochSec", UNSET))
+
+        def _parse_validated_through_slot(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        validated_through_slot = _parse_validated_through_slot(d.pop("validatedThroughSlot", UNSET))
 
         market_data_oracle_price = cls(
             price_ada=price_ada,

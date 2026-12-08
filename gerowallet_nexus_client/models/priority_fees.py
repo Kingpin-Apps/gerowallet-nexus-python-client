@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -16,30 +16,50 @@ class PriorityFees:
     """Per-slot minimum prioritization fee that landed, micro-lamports per compute unit
 
     Attributes:
-        min_ (int | Unset):
-        median (int | Unset):
-        p75 (int | Unset):
-        p90 (int | Unset):
-        max_ (int | Unset):
+        min_ (int | None | Unset):
+        median (int | None | Unset):
+        p75 (int | None | Unset):
+        p90 (int | None | Unset):
+        max_ (int | None | Unset):
     """
 
-    min_: int | Unset = UNSET
-    median: int | Unset = UNSET
-    p75: int | Unset = UNSET
-    p90: int | Unset = UNSET
-    max_: int | Unset = UNSET
+    min_: int | None | Unset = UNSET
+    median: int | None | Unset = UNSET
+    p75: int | None | Unset = UNSET
+    p90: int | None | Unset = UNSET
+    max_: int | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        min_ = self.min_
+        min_: int | None | Unset
+        if isinstance(self.min_, Unset):
+            min_ = UNSET
+        else:
+            min_ = self.min_
 
-        median = self.median
+        median: int | None | Unset
+        if isinstance(self.median, Unset):
+            median = UNSET
+        else:
+            median = self.median
 
-        p75 = self.p75
+        p75: int | None | Unset
+        if isinstance(self.p75, Unset):
+            p75 = UNSET
+        else:
+            p75 = self.p75
 
-        p90 = self.p90
+        p90: int | None | Unset
+        if isinstance(self.p90, Unset):
+            p90 = UNSET
+        else:
+            p90 = self.p90
 
-        max_ = self.max_
+        max_: int | None | Unset
+        if isinstance(self.max_, Unset):
+            max_ = UNSET
+        else:
+            max_ = self.max_
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -60,15 +80,51 @@ class PriorityFees:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        min_ = d.pop("min", UNSET)
 
-        median = d.pop("median", UNSET)
+        def _parse_min_(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
 
-        p75 = d.pop("p75", UNSET)
+        min_ = _parse_min_(d.pop("min", UNSET))
 
-        p90 = d.pop("p90", UNSET)
+        def _parse_median(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
 
-        max_ = d.pop("max", UNSET)
+        median = _parse_median(d.pop("median", UNSET))
+
+        def _parse_p75(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        p75 = _parse_p75(d.pop("p75", UNSET))
+
+        def _parse_p90(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        p90 = _parse_p90(d.pop("p90", UNSET))
+
+        def _parse_max_(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        max_ = _parse_max_(d.pop("max", UNSET))
 
         priority_fees = cls(
             min_=min_,

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -15,38 +15,66 @@ T = TypeVar("T", bound="MidnightNetworkInfoDto")
 class MidnightNetworkInfoDto:
     """
     Attributes:
-        network_id (str | Unset):
-        indexer_uri (str | Unset):
-        indexer_ws_uri (str | Unset):
-        prover_server_uri (str | Unset):
-        substrate_node_uri (str | Unset):
-        era (str | Unset):
-        current_block_height (int | Unset):
+        network_id (None | str | Unset):
+        indexer_uri (None | str | Unset):
+        indexer_ws_uri (None | str | Unset):
+        prover_server_uri (None | str | Unset):
+        substrate_node_uri (None | str | Unset):
+        era (None | str | Unset):
+        current_block_height (int | None | Unset):
     """
 
-    network_id: str | Unset = UNSET
-    indexer_uri: str | Unset = UNSET
-    indexer_ws_uri: str | Unset = UNSET
-    prover_server_uri: str | Unset = UNSET
-    substrate_node_uri: str | Unset = UNSET
-    era: str | Unset = UNSET
-    current_block_height: int | Unset = UNSET
+    network_id: None | str | Unset = UNSET
+    indexer_uri: None | str | Unset = UNSET
+    indexer_ws_uri: None | str | Unset = UNSET
+    prover_server_uri: None | str | Unset = UNSET
+    substrate_node_uri: None | str | Unset = UNSET
+    era: None | str | Unset = UNSET
+    current_block_height: int | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        network_id = self.network_id
+        network_id: None | str | Unset
+        if isinstance(self.network_id, Unset):
+            network_id = UNSET
+        else:
+            network_id = self.network_id
 
-        indexer_uri = self.indexer_uri
+        indexer_uri: None | str | Unset
+        if isinstance(self.indexer_uri, Unset):
+            indexer_uri = UNSET
+        else:
+            indexer_uri = self.indexer_uri
 
-        indexer_ws_uri = self.indexer_ws_uri
+        indexer_ws_uri: None | str | Unset
+        if isinstance(self.indexer_ws_uri, Unset):
+            indexer_ws_uri = UNSET
+        else:
+            indexer_ws_uri = self.indexer_ws_uri
 
-        prover_server_uri = self.prover_server_uri
+        prover_server_uri: None | str | Unset
+        if isinstance(self.prover_server_uri, Unset):
+            prover_server_uri = UNSET
+        else:
+            prover_server_uri = self.prover_server_uri
 
-        substrate_node_uri = self.substrate_node_uri
+        substrate_node_uri: None | str | Unset
+        if isinstance(self.substrate_node_uri, Unset):
+            substrate_node_uri = UNSET
+        else:
+            substrate_node_uri = self.substrate_node_uri
 
-        era = self.era
+        era: None | str | Unset
+        if isinstance(self.era, Unset):
+            era = UNSET
+        else:
+            era = self.era
 
-        current_block_height = self.current_block_height
+        current_block_height: int | None | Unset
+        if isinstance(self.current_block_height, Unset):
+            current_block_height = UNSET
+        else:
+            current_block_height = self.current_block_height
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -71,19 +99,69 @@ class MidnightNetworkInfoDto:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        network_id = d.pop("networkId", UNSET)
 
-        indexer_uri = d.pop("indexerUri", UNSET)
+        def _parse_network_id(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        indexer_ws_uri = d.pop("indexerWsUri", UNSET)
+        network_id = _parse_network_id(d.pop("networkId", UNSET))
 
-        prover_server_uri = d.pop("proverServerUri", UNSET)
+        def _parse_indexer_uri(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        substrate_node_uri = d.pop("substrateNodeUri", UNSET)
+        indexer_uri = _parse_indexer_uri(d.pop("indexerUri", UNSET))
 
-        era = d.pop("era", UNSET)
+        def _parse_indexer_ws_uri(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        current_block_height = d.pop("currentBlockHeight", UNSET)
+        indexer_ws_uri = _parse_indexer_ws_uri(d.pop("indexerWsUri", UNSET))
+
+        def _parse_prover_server_uri(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        prover_server_uri = _parse_prover_server_uri(d.pop("proverServerUri", UNSET))
+
+        def _parse_substrate_node_uri(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        substrate_node_uri = _parse_substrate_node_uri(d.pop("substrateNodeUri", UNSET))
+
+        def _parse_era(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        era = _parse_era(d.pop("era", UNSET))
+
+        def _parse_current_block_height(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        current_block_height = _parse_current_block_height(d.pop("currentBlockHeight", UNSET))
 
         midnight_network_info_dto = cls(
             network_id=network_id,

@@ -16,40 +16,69 @@ class ErrorResponse:
     """The body of an error response. Every field is optional.
 
     Attributes:
-        error (str | Unset): A short error title.
-        error_code (str | Unset): A fixed code, such as MISSING_API_KEY.
-        message (str | Unset): What went wrong.
-        status (int | Unset): The HTTP status code.
-        retry_after (int | Unset): Seconds to wait before retrying.
-        details (list[str] | Unset):
-        timestamp (str | Unset):
+        error (None | str | Unset): A short error title.
+        error_code (None | str | Unset): A fixed code, such as MISSING_API_KEY.
+        message (None | str | Unset): What went wrong.
+        status (int | None | Unset): The HTTP status code.
+        retry_after (int | None | Unset): Seconds to wait before retrying.
+        details (list[str] | None | Unset):
+        timestamp (None | str | Unset):
     """
 
-    error: str | Unset = UNSET
-    error_code: str | Unset = UNSET
-    message: str | Unset = UNSET
-    status: int | Unset = UNSET
-    retry_after: int | Unset = UNSET
-    details: list[str] | Unset = UNSET
-    timestamp: str | Unset = UNSET
+    error: None | str | Unset = UNSET
+    error_code: None | str | Unset = UNSET
+    message: None | str | Unset = UNSET
+    status: int | None | Unset = UNSET
+    retry_after: int | None | Unset = UNSET
+    details: list[str] | None | Unset = UNSET
+    timestamp: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        error = self.error
+        error: None | str | Unset
+        if isinstance(self.error, Unset):
+            error = UNSET
+        else:
+            error = self.error
 
-        error_code = self.error_code
+        error_code: None | str | Unset
+        if isinstance(self.error_code, Unset):
+            error_code = UNSET
+        else:
+            error_code = self.error_code
 
-        message = self.message
+        message: None | str | Unset
+        if isinstance(self.message, Unset):
+            message = UNSET
+        else:
+            message = self.message
 
-        status = self.status
+        status: int | None | Unset
+        if isinstance(self.status, Unset):
+            status = UNSET
+        else:
+            status = self.status
 
-        retry_after = self.retry_after
+        retry_after: int | None | Unset
+        if isinstance(self.retry_after, Unset):
+            retry_after = UNSET
+        else:
+            retry_after = self.retry_after
 
-        details: list[str] | Unset = UNSET
-        if not isinstance(self.details, Unset):
+        details: list[str] | None | Unset
+        if isinstance(self.details, Unset):
+            details = UNSET
+        elif isinstance(self.details, list):
             details = self.details
 
-        timestamp = self.timestamp
+        else:
+            details = self.details
+
+        timestamp: None | str | Unset
+        if isinstance(self.timestamp, Unset):
+            timestamp = UNSET
+        else:
+            timestamp = self.timestamp
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -74,19 +103,77 @@ class ErrorResponse:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        error = d.pop("error", UNSET)
 
-        error_code = d.pop("errorCode", UNSET)
+        def _parse_error(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        message = d.pop("message", UNSET)
+        error = _parse_error(d.pop("error", UNSET))
 
-        status = d.pop("status", UNSET)
+        def _parse_error_code(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        retry_after = d.pop("retryAfter", UNSET)
+        error_code = _parse_error_code(d.pop("errorCode", UNSET))
 
-        details = cast(list[str], d.pop("details", UNSET))
+        def _parse_message(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        timestamp = d.pop("timestamp", UNSET)
+        message = _parse_message(d.pop("message", UNSET))
+
+        def _parse_status(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        status = _parse_status(d.pop("status", UNSET))
+
+        def _parse_retry_after(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        retry_after = _parse_retry_after(d.pop("retryAfter", UNSET))
+
+        def _parse_details(data: object) -> list[str] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                details_type_0 = cast(list[str], data)
+
+                return details_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[str] | None | Unset, data)
+
+        details = _parse_details(d.pop("details", UNSET))
+
+        def _parse_timestamp(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        timestamp = _parse_timestamp(d.pop("timestamp", UNSET))
 
         error_response = cls(
             error=error,

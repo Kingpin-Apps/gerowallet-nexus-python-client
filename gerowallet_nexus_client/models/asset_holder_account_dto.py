@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -16,24 +16,36 @@ class AssetHolderAccountDto:
     """A holding grouped by stake account, or by payment address when there is no stake part
 
     Attributes:
-        stake_address (str | Unset): Stake address of the holding account; absent for holdings with no stake part
+        stake_address (None | str | Unset): Stake address of the holding account; absent for holdings with no stake part
             Example: stake1uy597lh5vqm70ltp7px3ndx2h0rl7lp207p8nggl2ppz49gdcy6s9.
-        address (str | Unset): Payment address, present only for holdings that carry no stake part Example:
+        address (None | str | Unset): Payment address, present only for holdings that carry no stake part Example:
             addr1v9nkkm4dwrjzptvsw3ngzcjy6nnkm8jjqsu5xtqzxk8vxjcm5tqcq.
-        quantity (str | Unset): Total quantity held, as a string to avoid precision loss Example: 1250000000.
+        quantity (None | str | Unset): Total quantity held, as a string to avoid precision loss Example: 1250000000.
     """
 
-    stake_address: str | Unset = UNSET
-    address: str | Unset = UNSET
-    quantity: str | Unset = UNSET
+    stake_address: None | str | Unset = UNSET
+    address: None | str | Unset = UNSET
+    quantity: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        stake_address = self.stake_address
+        stake_address: None | str | Unset
+        if isinstance(self.stake_address, Unset):
+            stake_address = UNSET
+        else:
+            stake_address = self.stake_address
 
-        address = self.address
+        address: None | str | Unset
+        if isinstance(self.address, Unset):
+            address = UNSET
+        else:
+            address = self.address
 
-        quantity = self.quantity
+        quantity: None | str | Unset
+        if isinstance(self.quantity, Unset):
+            quantity = UNSET
+        else:
+            quantity = self.quantity
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -50,11 +62,33 @@ class AssetHolderAccountDto:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        stake_address = d.pop("stakeAddress", UNSET)
 
-        address = d.pop("address", UNSET)
+        def _parse_stake_address(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        quantity = d.pop("quantity", UNSET)
+        stake_address = _parse_stake_address(d.pop("stakeAddress", UNSET))
+
+        def _parse_address(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        address = _parse_address(d.pop("address", UNSET))
+
+        def _parse_quantity(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        quantity = _parse_quantity(d.pop("quantity", UNSET))
 
         asset_holder_account_dto = cls(
             stake_address=stake_address,

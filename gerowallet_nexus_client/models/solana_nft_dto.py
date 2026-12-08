@@ -21,51 +21,61 @@ class SolanaNftDto:
     """A Solana NFT's metadata
 
     Attributes:
-        mint (str | Unset): The mint address Example: 7Xf4....
-        nft (bool | Unset): True when the mint is an NFT: 0 decimals and a supply of 1. Every other field is omitted
-            when false.
+        mint (None | str | Unset): The mint address Example: 7Xf4....
+        nft (bool | None | Unset): True when the mint is an NFT: 0 decimals and a supply of 1. Every other field is
+            omitted when false.
         standard (None | str | Unset): Token standard: nonFungible, programmableNonFungible, nonFungibleEdition,
             programmableNonFungibleEdition, or null when the metadata does not say
-        token_program (str | Unset): Mint program: the SPL Token or Token-2022 program address
-        name (str | Unset):
-        symbol (str | Unset):
-        uri (str | Unset): The off-chain JSON's URL, as the metadata names it
+        token_program (None | str | Unset): Mint program: the SPL Token or Token-2022 program address
+        name (None | str | Unset):
+        symbol (None | str | Unset):
+        uri (None | str | Unset): The off-chain JSON's URL, as the metadata names it
         image (None | str | Unset): Image URL from the off-chain JSON (https, http, ipfs or ar)
         animation_url (None | str | Unset): Animation or video URL from the off-chain JSON
-        description (str | Unset):
-        external_url (str | Unset):
-        collection (Collection | Unset):
+        description (None | str | Unset):
+        external_url (None | str | Unset):
+        collection (Collection | None | Unset): The collection the metadata names, and whether its authority verified it
         rule_set (None | str | Unset): A programmable NFT's authorization rule set (the account its transfers are
             checked against)
-        seller_fee_basis_points (int | Unset):
-        is_mutable (bool | Unset):
-        attributes (list[Attribute] | Unset): Up to 32 attributes from the off-chain JSON
-        off_chain (bool | Unset): True when the off-chain JSON was read
+        seller_fee_basis_points (int | None | Unset):
+        is_mutable (bool | None | Unset):
+        attributes (list[Attribute] | None | Unset): Up to 32 attributes from the off-chain JSON
+        off_chain (bool | None | Unset): True when the off-chain JSON was read
     """
 
-    mint: str | Unset = UNSET
-    nft: bool | Unset = UNSET
+    mint: None | str | Unset = UNSET
+    nft: bool | None | Unset = UNSET
     standard: None | str | Unset = UNSET
-    token_program: str | Unset = UNSET
-    name: str | Unset = UNSET
-    symbol: str | Unset = UNSET
-    uri: str | Unset = UNSET
+    token_program: None | str | Unset = UNSET
+    name: None | str | Unset = UNSET
+    symbol: None | str | Unset = UNSET
+    uri: None | str | Unset = UNSET
     image: None | str | Unset = UNSET
     animation_url: None | str | Unset = UNSET
-    description: str | Unset = UNSET
-    external_url: str | Unset = UNSET
-    collection: Collection | Unset = UNSET
+    description: None | str | Unset = UNSET
+    external_url: None | str | Unset = UNSET
+    collection: Collection | None | Unset = UNSET
     rule_set: None | str | Unset = UNSET
-    seller_fee_basis_points: int | Unset = UNSET
-    is_mutable: bool | Unset = UNSET
-    attributes: list[Attribute] | Unset = UNSET
-    off_chain: bool | Unset = UNSET
+    seller_fee_basis_points: int | None | Unset = UNSET
+    is_mutable: bool | None | Unset = UNSET
+    attributes: list[Attribute] | None | Unset = UNSET
+    off_chain: bool | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        mint = self.mint
+        from ..models.collection import Collection
 
-        nft = self.nft
+        mint: None | str | Unset
+        if isinstance(self.mint, Unset):
+            mint = UNSET
+        else:
+            mint = self.mint
+
+        nft: bool | None | Unset
+        if isinstance(self.nft, Unset):
+            nft = UNSET
+        else:
+            nft = self.nft
 
         standard: None | str | Unset
         if isinstance(self.standard, Unset):
@@ -73,13 +83,29 @@ class SolanaNftDto:
         else:
             standard = self.standard
 
-        token_program = self.token_program
+        token_program: None | str | Unset
+        if isinstance(self.token_program, Unset):
+            token_program = UNSET
+        else:
+            token_program = self.token_program
 
-        name = self.name
+        name: None | str | Unset
+        if isinstance(self.name, Unset):
+            name = UNSET
+        else:
+            name = self.name
 
-        symbol = self.symbol
+        symbol: None | str | Unset
+        if isinstance(self.symbol, Unset):
+            symbol = UNSET
+        else:
+            symbol = self.symbol
 
-        uri = self.uri
+        uri: None | str | Unset
+        if isinstance(self.uri, Unset):
+            uri = UNSET
+        else:
+            uri = self.uri
 
         image: None | str | Unset
         if isinstance(self.image, Unset):
@@ -93,13 +119,25 @@ class SolanaNftDto:
         else:
             animation_url = self.animation_url
 
-        description = self.description
+        description: None | str | Unset
+        if isinstance(self.description, Unset):
+            description = UNSET
+        else:
+            description = self.description
 
-        external_url = self.external_url
+        external_url: None | str | Unset
+        if isinstance(self.external_url, Unset):
+            external_url = UNSET
+        else:
+            external_url = self.external_url
 
-        collection: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.collection, Unset):
+        collection: dict[str, Any] | None | Unset
+        if isinstance(self.collection, Unset):
+            collection = UNSET
+        elif isinstance(self.collection, Collection):
             collection = self.collection.to_dict()
+        else:
+            collection = self.collection
 
         rule_set: None | str | Unset
         if isinstance(self.rule_set, Unset):
@@ -107,18 +145,35 @@ class SolanaNftDto:
         else:
             rule_set = self.rule_set
 
-        seller_fee_basis_points = self.seller_fee_basis_points
+        seller_fee_basis_points: int | None | Unset
+        if isinstance(self.seller_fee_basis_points, Unset):
+            seller_fee_basis_points = UNSET
+        else:
+            seller_fee_basis_points = self.seller_fee_basis_points
 
-        is_mutable = self.is_mutable
+        is_mutable: bool | None | Unset
+        if isinstance(self.is_mutable, Unset):
+            is_mutable = UNSET
+        else:
+            is_mutable = self.is_mutable
 
-        attributes: list[dict[str, Any]] | Unset = UNSET
-        if not isinstance(self.attributes, Unset):
+        attributes: list[dict[str, Any]] | None | Unset
+        if isinstance(self.attributes, Unset):
+            attributes = UNSET
+        elif isinstance(self.attributes, list):
             attributes = []
-            for attributes_item_data in self.attributes:
-                attributes_item = attributes_item_data.to_dict()
-                attributes.append(attributes_item)
+            for attributes_type_0_item_data in self.attributes:
+                attributes_type_0_item = attributes_type_0_item_data.to_dict()
+                attributes.append(attributes_type_0_item)
 
-        off_chain = self.off_chain
+        else:
+            attributes = self.attributes
+
+        off_chain: bool | None | Unset
+        if isinstance(self.off_chain, Unset):
+            off_chain = UNSET
+        else:
+            off_chain = self.off_chain
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -166,9 +221,24 @@ class SolanaNftDto:
         from ..models.collection import Collection
 
         d = dict(src_dict)
-        mint = d.pop("mint", UNSET)
 
-        nft = d.pop("nft", UNSET)
+        def _parse_mint(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        mint = _parse_mint(d.pop("mint", UNSET))
+
+        def _parse_nft(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        nft = _parse_nft(d.pop("nft", UNSET))
 
         def _parse_standard(data: object) -> None | str | Unset:
             if data is None:
@@ -179,13 +249,41 @@ class SolanaNftDto:
 
         standard = _parse_standard(d.pop("standard", UNSET))
 
-        token_program = d.pop("tokenProgram", UNSET)
+        def _parse_token_program(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        name = d.pop("name", UNSET)
+        token_program = _parse_token_program(d.pop("tokenProgram", UNSET))
 
-        symbol = d.pop("symbol", UNSET)
+        def _parse_name(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        uri = d.pop("uri", UNSET)
+        name = _parse_name(d.pop("name", UNSET))
+
+        def _parse_symbol(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        symbol = _parse_symbol(d.pop("symbol", UNSET))
+
+        def _parse_uri(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        uri = _parse_uri(d.pop("uri", UNSET))
 
         def _parse_image(data: object) -> None | str | Unset:
             if data is None:
@@ -205,16 +303,40 @@ class SolanaNftDto:
 
         animation_url = _parse_animation_url(d.pop("animationUrl", UNSET))
 
-        description = d.pop("description", UNSET)
+        def _parse_description(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        external_url = d.pop("externalUrl", UNSET)
+        description = _parse_description(d.pop("description", UNSET))
 
-        _collection = d.pop("collection", UNSET)
-        collection: Collection | Unset
-        if isinstance(_collection, Unset):
-            collection = UNSET
-        else:
-            collection = Collection.from_dict(_collection)
+        def _parse_external_url(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        external_url = _parse_external_url(d.pop("externalUrl", UNSET))
+
+        def _parse_collection(data: object) -> Collection | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                collection_type_0 = Collection.from_dict(data)
+
+                return collection_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(Collection | None | Unset, data)
+
+        collection = _parse_collection(d.pop("collection", UNSET))
 
         def _parse_rule_set(data: object) -> None | str | Unset:
             if data is None:
@@ -225,20 +347,54 @@ class SolanaNftDto:
 
         rule_set = _parse_rule_set(d.pop("ruleSet", UNSET))
 
-        seller_fee_basis_points = d.pop("sellerFeeBasisPoints", UNSET)
+        def _parse_seller_fee_basis_points(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
 
-        is_mutable = d.pop("isMutable", UNSET)
+        seller_fee_basis_points = _parse_seller_fee_basis_points(d.pop("sellerFeeBasisPoints", UNSET))
 
-        _attributes = d.pop("attributes", UNSET)
-        attributes: list[Attribute] | Unset = UNSET
-        if _attributes is not UNSET:
-            attributes = []
-            for attributes_item_data in _attributes:
-                attributes_item = Attribute.from_dict(attributes_item_data)
+        def _parse_is_mutable(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
 
-                attributes.append(attributes_item)
+        is_mutable = _parse_is_mutable(d.pop("isMutable", UNSET))
 
-        off_chain = d.pop("offChain", UNSET)
+        def _parse_attributes(data: object) -> list[Attribute] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                attributes_type_0 = []
+                _attributes_type_0 = data
+                for attributes_type_0_item_data in _attributes_type_0:
+                    attributes_type_0_item = Attribute.from_dict(attributes_type_0_item_data)
+
+                    attributes_type_0.append(attributes_type_0_item)
+
+                return attributes_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[Attribute] | None | Unset, data)
+
+        attributes = _parse_attributes(d.pop("attributes", UNSET))
+
+        def _parse_off_chain(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        off_chain = _parse_off_chain(d.pop("offChain", UNSET))
 
         solana_nft_dto = cls(
             mint=mint,

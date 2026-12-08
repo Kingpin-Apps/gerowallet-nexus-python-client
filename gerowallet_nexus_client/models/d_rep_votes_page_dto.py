@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -19,43 +19,72 @@ T = TypeVar("T", bound="DRepVotesPageDto")
 class DRepVotesPageDto:
     """
     Attributes:
-        items (list[DRepVoteDto] | Unset):
-        page (int | Unset):
-        page_size (int | Unset):
-        total (int | Unset):
-        yes_count (int | Unset):
-        no_count (int | Unset):
-        abstain_count (int | Unset):
+        items (list[DRepVoteDto] | None | Unset):
+        page (int | None | Unset):
+        page_size (int | None | Unset):
+        total (int | None | Unset):
+        yes_count (int | None | Unset):
+        no_count (int | None | Unset):
+        abstain_count (int | None | Unset):
     """
 
-    items: list[DRepVoteDto] | Unset = UNSET
-    page: int | Unset = UNSET
-    page_size: int | Unset = UNSET
-    total: int | Unset = UNSET
-    yes_count: int | Unset = UNSET
-    no_count: int | Unset = UNSET
-    abstain_count: int | Unset = UNSET
+    items: list[DRepVoteDto] | None | Unset = UNSET
+    page: int | None | Unset = UNSET
+    page_size: int | None | Unset = UNSET
+    total: int | None | Unset = UNSET
+    yes_count: int | None | Unset = UNSET
+    no_count: int | None | Unset = UNSET
+    abstain_count: int | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        items: list[dict[str, Any]] | Unset = UNSET
-        if not isinstance(self.items, Unset):
+        items: list[dict[str, Any]] | None | Unset
+        if isinstance(self.items, Unset):
+            items = UNSET
+        elif isinstance(self.items, list):
             items = []
-            for items_item_data in self.items:
-                items_item = items_item_data.to_dict()
-                items.append(items_item)
+            for items_type_0_item_data in self.items:
+                items_type_0_item = items_type_0_item_data.to_dict()
+                items.append(items_type_0_item)
 
-        page = self.page
+        else:
+            items = self.items
 
-        page_size = self.page_size
+        page: int | None | Unset
+        if isinstance(self.page, Unset):
+            page = UNSET
+        else:
+            page = self.page
 
-        total = self.total
+        page_size: int | None | Unset
+        if isinstance(self.page_size, Unset):
+            page_size = UNSET
+        else:
+            page_size = self.page_size
 
-        yes_count = self.yes_count
+        total: int | None | Unset
+        if isinstance(self.total, Unset):
+            total = UNSET
+        else:
+            total = self.total
 
-        no_count = self.no_count
+        yes_count: int | None | Unset
+        if isinstance(self.yes_count, Unset):
+            yes_count = UNSET
+        else:
+            yes_count = self.yes_count
 
-        abstain_count = self.abstain_count
+        no_count: int | None | Unset
+        if isinstance(self.no_count, Unset):
+            no_count = UNSET
+        else:
+            no_count = self.no_count
+
+        abstain_count: int | None | Unset
+        if isinstance(self.abstain_count, Unset):
+            abstain_count = UNSET
+        else:
+            abstain_count = self.abstain_count
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -82,26 +111,82 @@ class DRepVotesPageDto:
         from ..models.d_rep_vote_dto import DRepVoteDto
 
         d = dict(src_dict)
-        _items = d.pop("items", UNSET)
-        items: list[DRepVoteDto] | Unset = UNSET
-        if _items is not UNSET:
-            items = []
-            for items_item_data in _items:
-                items_item = DRepVoteDto.from_dict(items_item_data)
 
-                items.append(items_item)
+        def _parse_items(data: object) -> list[DRepVoteDto] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                items_type_0 = []
+                _items_type_0 = data
+                for items_type_0_item_data in _items_type_0:
+                    items_type_0_item = DRepVoteDto.from_dict(items_type_0_item_data)
 
-        page = d.pop("page", UNSET)
+                    items_type_0.append(items_type_0_item)
 
-        page_size = d.pop("pageSize", UNSET)
+                return items_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[DRepVoteDto] | None | Unset, data)
 
-        total = d.pop("total", UNSET)
+        items = _parse_items(d.pop("items", UNSET))
 
-        yes_count = d.pop("yesCount", UNSET)
+        def _parse_page(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
 
-        no_count = d.pop("noCount", UNSET)
+        page = _parse_page(d.pop("page", UNSET))
 
-        abstain_count = d.pop("abstainCount", UNSET)
+        def _parse_page_size(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        page_size = _parse_page_size(d.pop("pageSize", UNSET))
+
+        def _parse_total(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        total = _parse_total(d.pop("total", UNSET))
+
+        def _parse_yes_count(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        yes_count = _parse_yes_count(d.pop("yesCount", UNSET))
+
+        def _parse_no_count(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        no_count = _parse_no_count(d.pop("noCount", UNSET))
+
+        def _parse_abstain_count(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        abstain_count = _parse_abstain_count(d.pop("abstainCount", UNSET))
 
         d_rep_votes_page_dto = cls(
             items=items,

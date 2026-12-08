@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -23,18 +23,18 @@ class BuildUnshieldedTxRequest:
         public_key_hex (str):
         address_hex (str):
         outputs (list[Output]):
-        ttl_ms (int | Unset):
-        swap_mode (bool | Unset):
-        swap_amount (str | Unset):
+        ttl_ms (int | None | Unset):
+        swap_mode (bool | None | Unset):
+        swap_amount (None | str | Unset):
     """
 
     from_address: str
     public_key_hex: str
     address_hex: str
     outputs: list[Output]
-    ttl_ms: int | Unset = UNSET
-    swap_mode: bool | Unset = UNSET
-    swap_amount: str | Unset = UNSET
+    ttl_ms: int | None | Unset = UNSET
+    swap_mode: bool | None | Unset = UNSET
+    swap_amount: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -49,11 +49,23 @@ class BuildUnshieldedTxRequest:
             outputs_item = outputs_item_data.to_dict()
             outputs.append(outputs_item)
 
-        ttl_ms = self.ttl_ms
+        ttl_ms: int | None | Unset
+        if isinstance(self.ttl_ms, Unset):
+            ttl_ms = UNSET
+        else:
+            ttl_ms = self.ttl_ms
 
-        swap_mode = self.swap_mode
+        swap_mode: bool | None | Unset
+        if isinstance(self.swap_mode, Unset):
+            swap_mode = UNSET
+        else:
+            swap_mode = self.swap_mode
 
-        swap_amount = self.swap_amount
+        swap_amount: None | str | Unset
+        if isinstance(self.swap_amount, Unset):
+            swap_amount = UNSET
+        else:
+            swap_amount = self.swap_amount
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -92,11 +104,32 @@ class BuildUnshieldedTxRequest:
 
             outputs.append(outputs_item)
 
-        ttl_ms = d.pop("ttlMs", UNSET)
+        def _parse_ttl_ms(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
 
-        swap_mode = d.pop("swapMode", UNSET)
+        ttl_ms = _parse_ttl_ms(d.pop("ttlMs", UNSET))
 
-        swap_amount = d.pop("swapAmount", UNSET)
+        def _parse_swap_mode(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        swap_mode = _parse_swap_mode(d.pop("swapMode", UNSET))
+
+        def _parse_swap_amount(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        swap_amount = _parse_swap_amount(d.pop("swapAmount", UNSET))
 
         build_unshielded_tx_request = cls(
             from_address=from_address,

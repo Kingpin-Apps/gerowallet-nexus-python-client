@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -15,30 +15,50 @@ T = TypeVar("T", bound="PolicyAssetDto")
 class PolicyAssetDto:
     """
     Attributes:
-        policy_id (str | Unset):
-        asset_name (str | Unset):
-        unit (str | Unset):
-        fingerprint (str | Unset):
-        quantity (str | Unset):
+        policy_id (None | str | Unset):
+        asset_name (None | str | Unset):
+        unit (None | str | Unset):
+        fingerprint (None | str | Unset):
+        quantity (None | str | Unset):
     """
 
-    policy_id: str | Unset = UNSET
-    asset_name: str | Unset = UNSET
-    unit: str | Unset = UNSET
-    fingerprint: str | Unset = UNSET
-    quantity: str | Unset = UNSET
+    policy_id: None | str | Unset = UNSET
+    asset_name: None | str | Unset = UNSET
+    unit: None | str | Unset = UNSET
+    fingerprint: None | str | Unset = UNSET
+    quantity: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        policy_id = self.policy_id
+        policy_id: None | str | Unset
+        if isinstance(self.policy_id, Unset):
+            policy_id = UNSET
+        else:
+            policy_id = self.policy_id
 
-        asset_name = self.asset_name
+        asset_name: None | str | Unset
+        if isinstance(self.asset_name, Unset):
+            asset_name = UNSET
+        else:
+            asset_name = self.asset_name
 
-        unit = self.unit
+        unit: None | str | Unset
+        if isinstance(self.unit, Unset):
+            unit = UNSET
+        else:
+            unit = self.unit
 
-        fingerprint = self.fingerprint
+        fingerprint: None | str | Unset
+        if isinstance(self.fingerprint, Unset):
+            fingerprint = UNSET
+        else:
+            fingerprint = self.fingerprint
 
-        quantity = self.quantity
+        quantity: None | str | Unset
+        if isinstance(self.quantity, Unset):
+            quantity = UNSET
+        else:
+            quantity = self.quantity
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -59,15 +79,51 @@ class PolicyAssetDto:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        policy_id = d.pop("policyId", UNSET)
 
-        asset_name = d.pop("assetName", UNSET)
+        def _parse_policy_id(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        unit = d.pop("unit", UNSET)
+        policy_id = _parse_policy_id(d.pop("policyId", UNSET))
 
-        fingerprint = d.pop("fingerprint", UNSET)
+        def _parse_asset_name(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        quantity = d.pop("quantity", UNSET)
+        asset_name = _parse_asset_name(d.pop("assetName", UNSET))
+
+        def _parse_unit(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        unit = _parse_unit(d.pop("unit", UNSET))
+
+        def _parse_fingerprint(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        fingerprint = _parse_fingerprint(d.pop("fingerprint", UNSET))
+
+        def _parse_quantity(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        quantity = _parse_quantity(d.pop("quantity", UNSET))
 
         policy_asset_dto = cls(
             policy_id=policy_id,

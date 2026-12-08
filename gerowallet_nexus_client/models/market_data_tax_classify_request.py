@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -19,23 +19,32 @@ T = TypeVar("T", bound="MarketDataTaxClassifyRequest")
 class MarketDataTaxClassifyRequest:
     """
     Attributes:
-        stake_address (str | Unset):
-        flows (list[MarketDataTaxFlow] | Unset):
+        stake_address (None | str | Unset):
+        flows (list[MarketDataTaxFlow] | None | Unset):
     """
 
-    stake_address: str | Unset = UNSET
-    flows: list[MarketDataTaxFlow] | Unset = UNSET
+    stake_address: None | str | Unset = UNSET
+    flows: list[MarketDataTaxFlow] | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        stake_address = self.stake_address
+        stake_address: None | str | Unset
+        if isinstance(self.stake_address, Unset):
+            stake_address = UNSET
+        else:
+            stake_address = self.stake_address
 
-        flows: list[dict[str, Any]] | Unset = UNSET
-        if not isinstance(self.flows, Unset):
+        flows: list[dict[str, Any]] | None | Unset
+        if isinstance(self.flows, Unset):
+            flows = UNSET
+        elif isinstance(self.flows, list):
             flows = []
-            for flows_item_data in self.flows:
-                flows_item = flows_item_data.to_dict()
-                flows.append(flows_item)
+            for flows_type_0_item_data in self.flows:
+                flows_type_0_item = flows_type_0_item_data.to_dict()
+                flows.append(flows_type_0_item)
+
+        else:
+            flows = self.flows
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -52,16 +61,37 @@ class MarketDataTaxClassifyRequest:
         from ..models.market_data_tax_flow import MarketDataTaxFlow
 
         d = dict(src_dict)
-        stake_address = d.pop("stakeAddress", UNSET)
 
-        _flows = d.pop("flows", UNSET)
-        flows: list[MarketDataTaxFlow] | Unset = UNSET
-        if _flows is not UNSET:
-            flows = []
-            for flows_item_data in _flows:
-                flows_item = MarketDataTaxFlow.from_dict(flows_item_data)
+        def _parse_stake_address(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-                flows.append(flows_item)
+        stake_address = _parse_stake_address(d.pop("stakeAddress", UNSET))
+
+        def _parse_flows(data: object) -> list[MarketDataTaxFlow] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                flows_type_0 = []
+                _flows_type_0 = data
+                for flows_type_0_item_data in _flows_type_0:
+                    flows_type_0_item = MarketDataTaxFlow.from_dict(flows_type_0_item_data)
+
+                    flows_type_0.append(flows_type_0_item)
+
+                return flows_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[MarketDataTaxFlow] | None | Unset, data)
+
+        flows = _parse_flows(d.pop("flows", UNSET))
 
         market_data_tax_classify_request = cls(
             stake_address=stake_address,

@@ -22,36 +22,36 @@ class AccountInformationDto:
         registered (bool | None | Unset): Registration state: whether this account's stake key is currently registered
             on chain. Independent of delegation — see `active`. Null when the serving provider cannot determine it. Example:
             True.
-        active_epoch (int | Unset):
-        controlled_amount (str | Unset):
-        rewards_sum (str | Unset):
-        reserves_sum (str | Unset):
-        withdrawals_sum (str | Unset):
-        treasury_sum (str | Unset):
-        withdrawable_amount (str | Unset):
-        pool_id (str | Unset):
-        drep_id (str | Unset):
-        stake_address (str | Unset):
-        utxo_balance (str | Unset):
-        deposit (str | Unset):
-        proposal_refund (str | Unset):
+        active_epoch (int | None | Unset):
+        controlled_amount (None | str | Unset):
+        rewards_sum (None | str | Unset):
+        reserves_sum (None | str | Unset):
+        withdrawals_sum (None | str | Unset):
+        treasury_sum (None | str | Unset):
+        withdrawable_amount (None | str | Unset):
+        pool_id (None | str | Unset):
+        drep_id (None | str | Unset):
+        stake_address (None | str | Unset):
+        utxo_balance (None | str | Unset):
+        deposit (None | str | Unset):
+        proposal_refund (None | str | Unset):
     """
 
     active: bool | None | Unset = UNSET
     registered: bool | None | Unset = UNSET
-    active_epoch: int | Unset = UNSET
-    controlled_amount: str | Unset = UNSET
-    rewards_sum: str | Unset = UNSET
-    reserves_sum: str | Unset = UNSET
-    withdrawals_sum: str | Unset = UNSET
-    treasury_sum: str | Unset = UNSET
-    withdrawable_amount: str | Unset = UNSET
-    pool_id: str | Unset = UNSET
-    drep_id: str | Unset = UNSET
-    stake_address: str | Unset = UNSET
-    utxo_balance: str | Unset = UNSET
-    deposit: str | Unset = UNSET
-    proposal_refund: str | Unset = UNSET
+    active_epoch: int | None | Unset = UNSET
+    controlled_amount: None | str | Unset = UNSET
+    rewards_sum: None | str | Unset = UNSET
+    reserves_sum: None | str | Unset = UNSET
+    withdrawals_sum: None | str | Unset = UNSET
+    treasury_sum: None | str | Unset = UNSET
+    withdrawable_amount: None | str | Unset = UNSET
+    pool_id: None | str | Unset = UNSET
+    drep_id: None | str | Unset = UNSET
+    stake_address: None | str | Unset = UNSET
+    utxo_balance: None | str | Unset = UNSET
+    deposit: None | str | Unset = UNSET
+    proposal_refund: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -67,31 +67,83 @@ class AccountInformationDto:
         else:
             registered = self.registered
 
-        active_epoch = self.active_epoch
+        active_epoch: int | None | Unset
+        if isinstance(self.active_epoch, Unset):
+            active_epoch = UNSET
+        else:
+            active_epoch = self.active_epoch
 
-        controlled_amount = self.controlled_amount
+        controlled_amount: None | str | Unset
+        if isinstance(self.controlled_amount, Unset):
+            controlled_amount = UNSET
+        else:
+            controlled_amount = self.controlled_amount
 
-        rewards_sum = self.rewards_sum
+        rewards_sum: None | str | Unset
+        if isinstance(self.rewards_sum, Unset):
+            rewards_sum = UNSET
+        else:
+            rewards_sum = self.rewards_sum
 
-        reserves_sum = self.reserves_sum
+        reserves_sum: None | str | Unset
+        if isinstance(self.reserves_sum, Unset):
+            reserves_sum = UNSET
+        else:
+            reserves_sum = self.reserves_sum
 
-        withdrawals_sum = self.withdrawals_sum
+        withdrawals_sum: None | str | Unset
+        if isinstance(self.withdrawals_sum, Unset):
+            withdrawals_sum = UNSET
+        else:
+            withdrawals_sum = self.withdrawals_sum
 
-        treasury_sum = self.treasury_sum
+        treasury_sum: None | str | Unset
+        if isinstance(self.treasury_sum, Unset):
+            treasury_sum = UNSET
+        else:
+            treasury_sum = self.treasury_sum
 
-        withdrawable_amount = self.withdrawable_amount
+        withdrawable_amount: None | str | Unset
+        if isinstance(self.withdrawable_amount, Unset):
+            withdrawable_amount = UNSET
+        else:
+            withdrawable_amount = self.withdrawable_amount
 
-        pool_id = self.pool_id
+        pool_id: None | str | Unset
+        if isinstance(self.pool_id, Unset):
+            pool_id = UNSET
+        else:
+            pool_id = self.pool_id
 
-        drep_id = self.drep_id
+        drep_id: None | str | Unset
+        if isinstance(self.drep_id, Unset):
+            drep_id = UNSET
+        else:
+            drep_id = self.drep_id
 
-        stake_address = self.stake_address
+        stake_address: None | str | Unset
+        if isinstance(self.stake_address, Unset):
+            stake_address = UNSET
+        else:
+            stake_address = self.stake_address
 
-        utxo_balance = self.utxo_balance
+        utxo_balance: None | str | Unset
+        if isinstance(self.utxo_balance, Unset):
+            utxo_balance = UNSET
+        else:
+            utxo_balance = self.utxo_balance
 
-        deposit = self.deposit
+        deposit: None | str | Unset
+        if isinstance(self.deposit, Unset):
+            deposit = UNSET
+        else:
+            deposit = self.deposit
 
-        proposal_refund = self.proposal_refund
+        proposal_refund: None | str | Unset
+        if isinstance(self.proposal_refund, Unset):
+            proposal_refund = UNSET
+        else:
+            proposal_refund = self.proposal_refund
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -151,31 +203,122 @@ class AccountInformationDto:
 
         registered = _parse_registered(d.pop("registered", UNSET))
 
-        active_epoch = d.pop("activeEpoch", UNSET)
+        def _parse_active_epoch(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
 
-        controlled_amount = d.pop("controlledAmount", UNSET)
+        active_epoch = _parse_active_epoch(d.pop("activeEpoch", UNSET))
 
-        rewards_sum = d.pop("rewardsSum", UNSET)
+        def _parse_controlled_amount(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        reserves_sum = d.pop("reservesSum", UNSET)
+        controlled_amount = _parse_controlled_amount(d.pop("controlledAmount", UNSET))
 
-        withdrawals_sum = d.pop("withdrawalsSum", UNSET)
+        def _parse_rewards_sum(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        treasury_sum = d.pop("treasurySum", UNSET)
+        rewards_sum = _parse_rewards_sum(d.pop("rewardsSum", UNSET))
 
-        withdrawable_amount = d.pop("withdrawableAmount", UNSET)
+        def _parse_reserves_sum(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        pool_id = d.pop("poolId", UNSET)
+        reserves_sum = _parse_reserves_sum(d.pop("reservesSum", UNSET))
 
-        drep_id = d.pop("drepId", UNSET)
+        def _parse_withdrawals_sum(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        stake_address = d.pop("stakeAddress", UNSET)
+        withdrawals_sum = _parse_withdrawals_sum(d.pop("withdrawalsSum", UNSET))
 
-        utxo_balance = d.pop("utxoBalance", UNSET)
+        def _parse_treasury_sum(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        deposit = d.pop("deposit", UNSET)
+        treasury_sum = _parse_treasury_sum(d.pop("treasurySum", UNSET))
 
-        proposal_refund = d.pop("proposalRefund", UNSET)
+        def _parse_withdrawable_amount(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        withdrawable_amount = _parse_withdrawable_amount(d.pop("withdrawableAmount", UNSET))
+
+        def _parse_pool_id(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        pool_id = _parse_pool_id(d.pop("poolId", UNSET))
+
+        def _parse_drep_id(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        drep_id = _parse_drep_id(d.pop("drepId", UNSET))
+
+        def _parse_stake_address(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        stake_address = _parse_stake_address(d.pop("stakeAddress", UNSET))
+
+        def _parse_utxo_balance(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        utxo_balance = _parse_utxo_balance(d.pop("utxoBalance", UNSET))
+
+        def _parse_deposit(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        deposit = _parse_deposit(d.pop("deposit", UNSET))
+
+        def _parse_proposal_refund(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        proposal_refund = _parse_proposal_refund(d.pop("proposalRefund", UNSET))
 
         account_information_dto = cls(
             active=active,

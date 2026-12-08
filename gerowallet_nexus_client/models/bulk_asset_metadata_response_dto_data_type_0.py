@@ -10,11 +10,11 @@ if TYPE_CHECKING:
     from ..models.asset_metadata_entry_dto import AssetMetadataEntryDto
 
 
-T = TypeVar("T", bound="BulkAssetMetadataResponseDtoData")
+T = TypeVar("T", bound="BulkAssetMetadataResponseDtoDataType0")
 
 
 @_attrs_define
-class BulkAssetMetadataResponseDtoData:
+class BulkAssetMetadataResponseDtoDataType0:
     """Unit to its metadata. Every requested unit is present, in request order and in the caller's spelling; a unit that is
     unknown or has none of the three kinds of metadata maps to null.
 
@@ -40,7 +40,7 @@ class BulkAssetMetadataResponseDtoData:
         from ..models.asset_metadata_entry_dto import AssetMetadataEntryDto
 
         d = dict(src_dict)
-        bulk_asset_metadata_response_dto_data = cls()
+        bulk_asset_metadata_response_dto_data_type_0 = cls()
 
         additional_properties = {}
         for prop_name, prop_dict in d.items():
@@ -48,8 +48,8 @@ class BulkAssetMetadataResponseDtoData:
 
             additional_properties[prop_name] = additional_property
 
-        bulk_asset_metadata_response_dto_data.additional_properties = additional_properties
-        return bulk_asset_metadata_response_dto_data
+        bulk_asset_metadata_response_dto_data_type_0.additional_properties = additional_properties
+        return bulk_asset_metadata_response_dto_data_type_0
 
     @property
     def additional_keys(self) -> list[str]:

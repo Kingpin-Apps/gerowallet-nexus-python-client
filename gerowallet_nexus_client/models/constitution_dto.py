@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -15,26 +15,42 @@ T = TypeVar("T", bound="ConstitutionDto")
 class ConstitutionDto:
     """
     Attributes:
-        active_epoch (int | Unset):
-        anchor_url (str | Unset):
-        anchor_hash (str | Unset):
-        script (str | Unset):
+        active_epoch (int | None | Unset):
+        anchor_url (None | str | Unset):
+        anchor_hash (None | str | Unset):
+        script (None | str | Unset):
     """
 
-    active_epoch: int | Unset = UNSET
-    anchor_url: str | Unset = UNSET
-    anchor_hash: str | Unset = UNSET
-    script: str | Unset = UNSET
+    active_epoch: int | None | Unset = UNSET
+    anchor_url: None | str | Unset = UNSET
+    anchor_hash: None | str | Unset = UNSET
+    script: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        active_epoch = self.active_epoch
+        active_epoch: int | None | Unset
+        if isinstance(self.active_epoch, Unset):
+            active_epoch = UNSET
+        else:
+            active_epoch = self.active_epoch
 
-        anchor_url = self.anchor_url
+        anchor_url: None | str | Unset
+        if isinstance(self.anchor_url, Unset):
+            anchor_url = UNSET
+        else:
+            anchor_url = self.anchor_url
 
-        anchor_hash = self.anchor_hash
+        anchor_hash: None | str | Unset
+        if isinstance(self.anchor_hash, Unset):
+            anchor_hash = UNSET
+        else:
+            anchor_hash = self.anchor_hash
 
-        script = self.script
+        script: None | str | Unset
+        if isinstance(self.script, Unset):
+            script = UNSET
+        else:
+            script = self.script
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -53,13 +69,42 @@ class ConstitutionDto:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        active_epoch = d.pop("activeEpoch", UNSET)
 
-        anchor_url = d.pop("anchorUrl", UNSET)
+        def _parse_active_epoch(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
 
-        anchor_hash = d.pop("anchorHash", UNSET)
+        active_epoch = _parse_active_epoch(d.pop("activeEpoch", UNSET))
 
-        script = d.pop("script", UNSET)
+        def _parse_anchor_url(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        anchor_url = _parse_anchor_url(d.pop("anchorUrl", UNSET))
+
+        def _parse_anchor_hash(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        anchor_hash = _parse_anchor_hash(d.pop("anchorHash", UNSET))
+
+        def _parse_script(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        script = _parse_script(d.pop("script", UNSET))
 
         constitution_dto = cls(
             active_epoch=active_epoch,

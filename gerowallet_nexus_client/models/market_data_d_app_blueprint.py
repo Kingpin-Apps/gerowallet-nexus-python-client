@@ -21,77 +21,132 @@ T = TypeVar("T", bound="MarketDataDAppBlueprint")
 class MarketDataDAppBlueprint:
     """
     Attributes:
-        id (str | Unset):
-        display_name (str | Unset):
-        enabled (bool | Unset):
-        persist_events (bool | Unset):
+        id (None | str | Unset):
+        display_name (None | str | Unset):
+        enabled (bool | None | Unset):
+        persist_events (bool | None | Unset):
         event_granularity (MarketDataDAppBlueprintEventGranularity | Unset):
-        owner_org_id (UUID | Unset):
-        script_hashes (list[str] | Unset):
-        addresses (list[str] | Unset):
-        staking_credentials (list[str] | Unset):
-        policy_ids (list[str] | Unset):
-        datum_schema (MarketDataDatumSchema | Unset):
-        web_socket_topic (str | Unset):
-        resolved_credentials (list[str] | Unset):
+        owner_org_id (None | Unset | UUID):
+        script_hashes (list[str] | None | Unset):
+        addresses (list[str] | None | Unset):
+        staking_credentials (list[str] | None | Unset):
+        policy_ids (list[str] | None | Unset):
+        datum_schema (MarketDataDatumSchema | None | Unset):
+        web_socket_topic (None | str | Unset):
+        resolved_credentials (list[str] | None | Unset):
     """
 
-    id: str | Unset = UNSET
-    display_name: str | Unset = UNSET
-    enabled: bool | Unset = UNSET
-    persist_events: bool | Unset = UNSET
+    id: None | str | Unset = UNSET
+    display_name: None | str | Unset = UNSET
+    enabled: bool | None | Unset = UNSET
+    persist_events: bool | None | Unset = UNSET
     event_granularity: MarketDataDAppBlueprintEventGranularity | Unset = UNSET
-    owner_org_id: UUID | Unset = UNSET
-    script_hashes: list[str] | Unset = UNSET
-    addresses: list[str] | Unset = UNSET
-    staking_credentials: list[str] | Unset = UNSET
-    policy_ids: list[str] | Unset = UNSET
-    datum_schema: MarketDataDatumSchema | Unset = UNSET
-    web_socket_topic: str | Unset = UNSET
-    resolved_credentials: list[str] | Unset = UNSET
+    owner_org_id: None | Unset | UUID = UNSET
+    script_hashes: list[str] | None | Unset = UNSET
+    addresses: list[str] | None | Unset = UNSET
+    staking_credentials: list[str] | None | Unset = UNSET
+    policy_ids: list[str] | None | Unset = UNSET
+    datum_schema: MarketDataDatumSchema | None | Unset = UNSET
+    web_socket_topic: None | str | Unset = UNSET
+    resolved_credentials: list[str] | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        id = self.id
+        from ..models.market_data_datum_schema import MarketDataDatumSchema
 
-        display_name = self.display_name
+        id: None | str | Unset
+        if isinstance(self.id, Unset):
+            id = UNSET
+        else:
+            id = self.id
 
-        enabled = self.enabled
+        display_name: None | str | Unset
+        if isinstance(self.display_name, Unset):
+            display_name = UNSET
+        else:
+            display_name = self.display_name
 
-        persist_events = self.persist_events
+        enabled: bool | None | Unset
+        if isinstance(self.enabled, Unset):
+            enabled = UNSET
+        else:
+            enabled = self.enabled
+
+        persist_events: bool | None | Unset
+        if isinstance(self.persist_events, Unset):
+            persist_events = UNSET
+        else:
+            persist_events = self.persist_events
 
         event_granularity: str | Unset = UNSET
         if not isinstance(self.event_granularity, Unset):
             event_granularity = self.event_granularity.value
 
-        owner_org_id: str | Unset = UNSET
-        if not isinstance(self.owner_org_id, Unset):
+        owner_org_id: None | str | Unset
+        if isinstance(self.owner_org_id, Unset):
+            owner_org_id = UNSET
+        elif isinstance(self.owner_org_id, UUID):
             owner_org_id = str(self.owner_org_id)
+        else:
+            owner_org_id = self.owner_org_id
 
-        script_hashes: list[str] | Unset = UNSET
-        if not isinstance(self.script_hashes, Unset):
+        script_hashes: list[str] | None | Unset
+        if isinstance(self.script_hashes, Unset):
+            script_hashes = UNSET
+        elif isinstance(self.script_hashes, list):
             script_hashes = self.script_hashes
 
-        addresses: list[str] | Unset = UNSET
-        if not isinstance(self.addresses, Unset):
+        else:
+            script_hashes = self.script_hashes
+
+        addresses: list[str] | None | Unset
+        if isinstance(self.addresses, Unset):
+            addresses = UNSET
+        elif isinstance(self.addresses, list):
             addresses = self.addresses
 
-        staking_credentials: list[str] | Unset = UNSET
-        if not isinstance(self.staking_credentials, Unset):
+        else:
+            addresses = self.addresses
+
+        staking_credentials: list[str] | None | Unset
+        if isinstance(self.staking_credentials, Unset):
+            staking_credentials = UNSET
+        elif isinstance(self.staking_credentials, list):
             staking_credentials = self.staking_credentials
 
-        policy_ids: list[str] | Unset = UNSET
-        if not isinstance(self.policy_ids, Unset):
+        else:
+            staking_credentials = self.staking_credentials
+
+        policy_ids: list[str] | None | Unset
+        if isinstance(self.policy_ids, Unset):
+            policy_ids = UNSET
+        elif isinstance(self.policy_ids, list):
             policy_ids = self.policy_ids
 
-        datum_schema: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.datum_schema, Unset):
+        else:
+            policy_ids = self.policy_ids
+
+        datum_schema: dict[str, Any] | None | Unset
+        if isinstance(self.datum_schema, Unset):
+            datum_schema = UNSET
+        elif isinstance(self.datum_schema, MarketDataDatumSchema):
             datum_schema = self.datum_schema.to_dict()
+        else:
+            datum_schema = self.datum_schema
 
-        web_socket_topic = self.web_socket_topic
+        web_socket_topic: None | str | Unset
+        if isinstance(self.web_socket_topic, Unset):
+            web_socket_topic = UNSET
+        else:
+            web_socket_topic = self.web_socket_topic
 
-        resolved_credentials: list[str] | Unset = UNSET
-        if not isinstance(self.resolved_credentials, Unset):
+        resolved_credentials: list[str] | None | Unset
+        if isinstance(self.resolved_credentials, Unset):
+            resolved_credentials = UNSET
+        elif isinstance(self.resolved_credentials, list):
+            resolved_credentials = self.resolved_credentials
+
+        else:
             resolved_credentials = self.resolved_credentials
 
         field_dict: dict[str, Any] = {}
@@ -131,13 +186,42 @@ class MarketDataDAppBlueprint:
         from ..models.market_data_datum_schema import MarketDataDatumSchema
 
         d = dict(src_dict)
-        id = d.pop("id", UNSET)
 
-        display_name = d.pop("displayName", UNSET)
+        def _parse_id(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        enabled = d.pop("enabled", UNSET)
+        id = _parse_id(d.pop("id", UNSET))
 
-        persist_events = d.pop("persistEvents", UNSET)
+        def _parse_display_name(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        display_name = _parse_display_name(d.pop("displayName", UNSET))
+
+        def _parse_enabled(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        enabled = _parse_enabled(d.pop("enabled", UNSET))
+
+        def _parse_persist_events(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        persist_events = _parse_persist_events(d.pop("persistEvents", UNSET))
 
         _event_granularity = d.pop("eventGranularity", UNSET)
         event_granularity: MarketDataDAppBlueprintEventGranularity | Unset
@@ -146,31 +230,133 @@ class MarketDataDAppBlueprint:
         else:
             event_granularity = MarketDataDAppBlueprintEventGranularity(_event_granularity)
 
-        _owner_org_id = d.pop("ownerOrgId", UNSET)
-        owner_org_id: UUID | Unset
-        if isinstance(_owner_org_id, Unset):
-            owner_org_id = UNSET
-        else:
-            owner_org_id = UUID(_owner_org_id)
+        def _parse_owner_org_id(data: object) -> None | Unset | UUID:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                owner_org_id_type_0 = UUID(data)
 
-        script_hashes = cast(list[str], d.pop("scriptHashes", UNSET))
+                return owner_org_id_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | UUID, data)
 
-        addresses = cast(list[str], d.pop("addresses", UNSET))
+        owner_org_id = _parse_owner_org_id(d.pop("ownerOrgId", UNSET))
 
-        staking_credentials = cast(list[str], d.pop("stakingCredentials", UNSET))
+        def _parse_script_hashes(data: object) -> list[str] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                script_hashes_type_0 = cast(list[str], data)
 
-        policy_ids = cast(list[str], d.pop("policyIds", UNSET))
+                return script_hashes_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[str] | None | Unset, data)
 
-        _datum_schema = d.pop("datumSchema", UNSET)
-        datum_schema: MarketDataDatumSchema | Unset
-        if isinstance(_datum_schema, Unset):
-            datum_schema = UNSET
-        else:
-            datum_schema = MarketDataDatumSchema.from_dict(_datum_schema)
+        script_hashes = _parse_script_hashes(d.pop("scriptHashes", UNSET))
 
-        web_socket_topic = d.pop("webSocketTopic", UNSET)
+        def _parse_addresses(data: object) -> list[str] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                addresses_type_0 = cast(list[str], data)
 
-        resolved_credentials = cast(list[str], d.pop("resolvedCredentials", UNSET))
+                return addresses_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[str] | None | Unset, data)
+
+        addresses = _parse_addresses(d.pop("addresses", UNSET))
+
+        def _parse_staking_credentials(data: object) -> list[str] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                staking_credentials_type_0 = cast(list[str], data)
+
+                return staking_credentials_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[str] | None | Unset, data)
+
+        staking_credentials = _parse_staking_credentials(d.pop("stakingCredentials", UNSET))
+
+        def _parse_policy_ids(data: object) -> list[str] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                policy_ids_type_0 = cast(list[str], data)
+
+                return policy_ids_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[str] | None | Unset, data)
+
+        policy_ids = _parse_policy_ids(d.pop("policyIds", UNSET))
+
+        def _parse_datum_schema(data: object) -> MarketDataDatumSchema | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                datum_schema_type_0 = MarketDataDatumSchema.from_dict(data)
+
+                return datum_schema_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(MarketDataDatumSchema | None | Unset, data)
+
+        datum_schema = _parse_datum_schema(d.pop("datumSchema", UNSET))
+
+        def _parse_web_socket_topic(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        web_socket_topic = _parse_web_socket_topic(d.pop("webSocketTopic", UNSET))
+
+        def _parse_resolved_credentials(data: object) -> list[str] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                resolved_credentials_type_0 = cast(list[str], data)
+
+                return resolved_credentials_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[str] | None | Unset, data)
+
+        resolved_credentials = _parse_resolved_credentials(d.pop("resolvedCredentials", UNSET))
 
         market_data_d_app_blueprint = cls(
             id=id,

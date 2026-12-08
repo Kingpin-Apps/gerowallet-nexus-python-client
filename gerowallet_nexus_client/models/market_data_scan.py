@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -21,15 +21,15 @@ class MarketDataScan:
             when it is the last. WINDOWED: the wallet has a very large history, so each page reads only the next stretch of
             it; a page can hold fewer than limit rows, even none, and still carry nextCursor. Keep paging until nextCursor
             is null. Example: WINDOWED.
-        partial (bool | Unset): True when this page holds fewer than limit rows and nextCursor is set: more may follow.
-            A client shows a loading row and requests nextCursor. Always false for FULL.
-        scanned_to (int | Unset): WINDOWED only: block time (unix seconds) the scan reached, in the requested order. A
-            client can show "searched back to" this date. Null for FULL.
+        partial (bool | None | Unset): True when this page holds fewer than limit rows and nextCursor is set: more may
+            follow. A client shows a loading row and requests nextCursor. Always false for FULL.
+        scanned_to (int | None | Unset): WINDOWED only: block time (unix seconds) the scan reached, in the requested
+            order. A client can show "searched back to" this date. Null for FULL.
     """
 
     mode: MarketDataScanMode | Unset = UNSET
-    partial: bool | Unset = UNSET
-    scanned_to: int | Unset = UNSET
+    partial: bool | None | Unset = UNSET
+    scanned_to: int | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -37,9 +37,17 @@ class MarketDataScan:
         if not isinstance(self.mode, Unset):
             mode = self.mode.value
 
-        partial = self.partial
+        partial: bool | None | Unset
+        if isinstance(self.partial, Unset):
+            partial = UNSET
+        else:
+            partial = self.partial
 
-        scanned_to = self.scanned_to
+        scanned_to: int | None | Unset
+        if isinstance(self.scanned_to, Unset):
+            scanned_to = UNSET
+        else:
+            scanned_to = self.scanned_to
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -63,9 +71,23 @@ class MarketDataScan:
         else:
             mode = MarketDataScanMode(_mode)
 
-        partial = d.pop("partial", UNSET)
+        def _parse_partial(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
 
-        scanned_to = d.pop("scannedTo", UNSET)
+        partial = _parse_partial(d.pop("partial", UNSET))
+
+        def _parse_scanned_to(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        scanned_to = _parse_scanned_to(d.pop("scannedTo", UNSET))
 
         market_data_scan = cls(
             mode=mode,

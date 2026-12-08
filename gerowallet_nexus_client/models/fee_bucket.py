@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -15,18 +15,26 @@ T = TypeVar("T", bound="FeeBucket")
 class FeeBucket:
     """
     Attributes:
-        feerate (float | Unset):
-        vsize (int | Unset):
+        feerate (float | None | Unset):
+        vsize (int | None | Unset):
     """
 
-    feerate: float | Unset = UNSET
-    vsize: int | Unset = UNSET
+    feerate: float | None | Unset = UNSET
+    vsize: int | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        feerate = self.feerate
+        feerate: float | None | Unset
+        if isinstance(self.feerate, Unset):
+            feerate = UNSET
+        else:
+            feerate = self.feerate
 
-        vsize = self.vsize
+        vsize: int | None | Unset
+        if isinstance(self.vsize, Unset):
+            vsize = UNSET
+        else:
+            vsize = self.vsize
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -41,9 +49,24 @@ class FeeBucket:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        feerate = d.pop("feerate", UNSET)
 
-        vsize = d.pop("vsize", UNSET)
+        def _parse_feerate(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
+
+        feerate = _parse_feerate(d.pop("feerate", UNSET))
+
+        def _parse_vsize(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        vsize = _parse_vsize(d.pop("vsize", UNSET))
 
         fee_bucket = cls(
             feerate=feerate,

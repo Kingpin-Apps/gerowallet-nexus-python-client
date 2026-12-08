@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -16,48 +16,84 @@ T = TypeVar("T", bound="MarketDataNftCollectionStats")
 class MarketDataNftCollectionStats:
     """
     Attributes:
-        policy_id (str | Unset):
-        floor_price_lovelace (int | Unset):
-        last_sale_price_lovelace (int | Unset):
-        total_volume_lovelace (int | Unset):
-        sale_count (int | Unset):
-        updated_at (datetime.datetime | Unset):
-        name (str | Unset):
-        image_url (str | Unset):
-        description (str | Unset):
+        policy_id (None | str | Unset):
+        floor_price_lovelace (int | None | Unset):
+        last_sale_price_lovelace (int | None | Unset):
+        total_volume_lovelace (int | None | Unset):
+        sale_count (int | None | Unset):
+        updated_at (datetime.datetime | None | Unset):
+        name (None | str | Unset):
+        image_url (None | str | Unset):
+        description (None | str | Unset):
     """
 
-    policy_id: str | Unset = UNSET
-    floor_price_lovelace: int | Unset = UNSET
-    last_sale_price_lovelace: int | Unset = UNSET
-    total_volume_lovelace: int | Unset = UNSET
-    sale_count: int | Unset = UNSET
-    updated_at: datetime.datetime | Unset = UNSET
-    name: str | Unset = UNSET
-    image_url: str | Unset = UNSET
-    description: str | Unset = UNSET
+    policy_id: None | str | Unset = UNSET
+    floor_price_lovelace: int | None | Unset = UNSET
+    last_sale_price_lovelace: int | None | Unset = UNSET
+    total_volume_lovelace: int | None | Unset = UNSET
+    sale_count: int | None | Unset = UNSET
+    updated_at: datetime.datetime | None | Unset = UNSET
+    name: None | str | Unset = UNSET
+    image_url: None | str | Unset = UNSET
+    description: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        policy_id = self.policy_id
+        policy_id: None | str | Unset
+        if isinstance(self.policy_id, Unset):
+            policy_id = UNSET
+        else:
+            policy_id = self.policy_id
 
-        floor_price_lovelace = self.floor_price_lovelace
+        floor_price_lovelace: int | None | Unset
+        if isinstance(self.floor_price_lovelace, Unset):
+            floor_price_lovelace = UNSET
+        else:
+            floor_price_lovelace = self.floor_price_lovelace
 
-        last_sale_price_lovelace = self.last_sale_price_lovelace
+        last_sale_price_lovelace: int | None | Unset
+        if isinstance(self.last_sale_price_lovelace, Unset):
+            last_sale_price_lovelace = UNSET
+        else:
+            last_sale_price_lovelace = self.last_sale_price_lovelace
 
-        total_volume_lovelace = self.total_volume_lovelace
+        total_volume_lovelace: int | None | Unset
+        if isinstance(self.total_volume_lovelace, Unset):
+            total_volume_lovelace = UNSET
+        else:
+            total_volume_lovelace = self.total_volume_lovelace
 
-        sale_count = self.sale_count
+        sale_count: int | None | Unset
+        if isinstance(self.sale_count, Unset):
+            sale_count = UNSET
+        else:
+            sale_count = self.sale_count
 
-        updated_at: str | Unset = UNSET
-        if not isinstance(self.updated_at, Unset):
+        updated_at: None | str | Unset
+        if isinstance(self.updated_at, Unset):
+            updated_at = UNSET
+        elif isinstance(self.updated_at, datetime.datetime):
             updated_at = self.updated_at.isoformat()
+        else:
+            updated_at = self.updated_at
 
-        name = self.name
+        name: None | str | Unset
+        if isinstance(self.name, Unset):
+            name = UNSET
+        else:
+            name = self.name
 
-        image_url = self.image_url
+        image_url: None | str | Unset
+        if isinstance(self.image_url, Unset):
+            image_url = UNSET
+        else:
+            image_url = self.image_url
 
-        description = self.description
+        description: None | str | Unset
+        if isinstance(self.description, Unset):
+            description = UNSET
+        else:
+            description = self.description
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -86,28 +122,95 @@ class MarketDataNftCollectionStats:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        policy_id = d.pop("policyId", UNSET)
 
-        floor_price_lovelace = d.pop("floorPriceLovelace", UNSET)
+        def _parse_policy_id(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        last_sale_price_lovelace = d.pop("lastSalePriceLovelace", UNSET)
+        policy_id = _parse_policy_id(d.pop("policyId", UNSET))
 
-        total_volume_lovelace = d.pop("totalVolumeLovelace", UNSET)
+        def _parse_floor_price_lovelace(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
 
-        sale_count = d.pop("saleCount", UNSET)
+        floor_price_lovelace = _parse_floor_price_lovelace(d.pop("floorPriceLovelace", UNSET))
 
-        _updated_at = d.pop("updatedAt", UNSET)
-        updated_at: datetime.datetime | Unset
-        if isinstance(_updated_at, Unset):
-            updated_at = UNSET
-        else:
-            updated_at = datetime.datetime.fromisoformat(_updated_at)
+        def _parse_last_sale_price_lovelace(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
 
-        name = d.pop("name", UNSET)
+        last_sale_price_lovelace = _parse_last_sale_price_lovelace(d.pop("lastSalePriceLovelace", UNSET))
 
-        image_url = d.pop("imageUrl", UNSET)
+        def _parse_total_volume_lovelace(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
 
-        description = d.pop("description", UNSET)
+        total_volume_lovelace = _parse_total_volume_lovelace(d.pop("totalVolumeLovelace", UNSET))
+
+        def _parse_sale_count(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        sale_count = _parse_sale_count(d.pop("saleCount", UNSET))
+
+        def _parse_updated_at(data: object) -> datetime.datetime | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                updated_at_type_0 = datetime.datetime.fromisoformat(data)
+
+                return updated_at_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(datetime.datetime | None | Unset, data)
+
+        updated_at = _parse_updated_at(d.pop("updatedAt", UNSET))
+
+        def _parse_name(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        name = _parse_name(d.pop("name", UNSET))
+
+        def _parse_image_url(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        image_url = _parse_image_url(d.pop("imageUrl", UNSET))
+
+        def _parse_description(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        description = _parse_description(d.pop("description", UNSET))
 
         market_data_nft_collection_stats = cls(
             policy_id=policy_id,

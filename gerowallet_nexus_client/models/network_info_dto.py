@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -16,50 +16,90 @@ class NetworkInfoDto:
     """Static network / genesis parameters for a blockchain network
 
     Attributes:
-        network_magic (int | Unset): Network magic identifier Example: 764824073.
-        system_start (int | Unset): Genesis system start time (Unix timestamp in seconds) Example: 1506203091.
-        epoch_length (int | Unset): Number of slots in an epoch Example: 432000.
-        slot_length (float | Unset): Slot duration in seconds Example: 1.0.
-        slots_per_kes_period (int | Unset): Number of slots per KES period Example: 129600.
-        max_kes_evolutions (int | Unset): Maximum number of KES key evolutions Example: 62.
-        security_param (int | Unset): Security parameter (k) Example: 2160.
-        active_slots_coefficient (float | Unset): Active slots coefficient (f) Example: 0.05.
-        update_quorum (int | Unset): Number of nodes required to agree on a protocol update Example: 5.
-        max_lovelace_supply (str | Unset): Maximum lovelace supply Example: 45000000000000000.
+        network_magic (int | None | Unset): Network magic identifier Example: 764824073.
+        system_start (int | None | Unset): Genesis system start time (Unix timestamp in seconds) Example: 1506203091.
+        epoch_length (int | None | Unset): Number of slots in an epoch Example: 432000.
+        slot_length (float | None | Unset): Slot duration in seconds Example: 1.0.
+        slots_per_kes_period (int | None | Unset): Number of slots per KES period Example: 129600.
+        max_kes_evolutions (int | None | Unset): Maximum number of KES key evolutions Example: 62.
+        security_param (int | None | Unset): Security parameter (k) Example: 2160.
+        active_slots_coefficient (float | None | Unset): Active slots coefficient (f) Example: 0.05.
+        update_quorum (int | None | Unset): Number of nodes required to agree on a protocol update Example: 5.
+        max_lovelace_supply (None | str | Unset): Maximum lovelace supply Example: 45000000000000000.
     """
 
-    network_magic: int | Unset = UNSET
-    system_start: int | Unset = UNSET
-    epoch_length: int | Unset = UNSET
-    slot_length: float | Unset = UNSET
-    slots_per_kes_period: int | Unset = UNSET
-    max_kes_evolutions: int | Unset = UNSET
-    security_param: int | Unset = UNSET
-    active_slots_coefficient: float | Unset = UNSET
-    update_quorum: int | Unset = UNSET
-    max_lovelace_supply: str | Unset = UNSET
+    network_magic: int | None | Unset = UNSET
+    system_start: int | None | Unset = UNSET
+    epoch_length: int | None | Unset = UNSET
+    slot_length: float | None | Unset = UNSET
+    slots_per_kes_period: int | None | Unset = UNSET
+    max_kes_evolutions: int | None | Unset = UNSET
+    security_param: int | None | Unset = UNSET
+    active_slots_coefficient: float | None | Unset = UNSET
+    update_quorum: int | None | Unset = UNSET
+    max_lovelace_supply: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        network_magic = self.network_magic
+        network_magic: int | None | Unset
+        if isinstance(self.network_magic, Unset):
+            network_magic = UNSET
+        else:
+            network_magic = self.network_magic
 
-        system_start = self.system_start
+        system_start: int | None | Unset
+        if isinstance(self.system_start, Unset):
+            system_start = UNSET
+        else:
+            system_start = self.system_start
 
-        epoch_length = self.epoch_length
+        epoch_length: int | None | Unset
+        if isinstance(self.epoch_length, Unset):
+            epoch_length = UNSET
+        else:
+            epoch_length = self.epoch_length
 
-        slot_length = self.slot_length
+        slot_length: float | None | Unset
+        if isinstance(self.slot_length, Unset):
+            slot_length = UNSET
+        else:
+            slot_length = self.slot_length
 
-        slots_per_kes_period = self.slots_per_kes_period
+        slots_per_kes_period: int | None | Unset
+        if isinstance(self.slots_per_kes_period, Unset):
+            slots_per_kes_period = UNSET
+        else:
+            slots_per_kes_period = self.slots_per_kes_period
 
-        max_kes_evolutions = self.max_kes_evolutions
+        max_kes_evolutions: int | None | Unset
+        if isinstance(self.max_kes_evolutions, Unset):
+            max_kes_evolutions = UNSET
+        else:
+            max_kes_evolutions = self.max_kes_evolutions
 
-        security_param = self.security_param
+        security_param: int | None | Unset
+        if isinstance(self.security_param, Unset):
+            security_param = UNSET
+        else:
+            security_param = self.security_param
 
-        active_slots_coefficient = self.active_slots_coefficient
+        active_slots_coefficient: float | None | Unset
+        if isinstance(self.active_slots_coefficient, Unset):
+            active_slots_coefficient = UNSET
+        else:
+            active_slots_coefficient = self.active_slots_coefficient
 
-        update_quorum = self.update_quorum
+        update_quorum: int | None | Unset
+        if isinstance(self.update_quorum, Unset):
+            update_quorum = UNSET
+        else:
+            update_quorum = self.update_quorum
 
-        max_lovelace_supply = self.max_lovelace_supply
+        max_lovelace_supply: None | str | Unset
+        if isinstance(self.max_lovelace_supply, Unset):
+            max_lovelace_supply = UNSET
+        else:
+            max_lovelace_supply = self.max_lovelace_supply
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -90,25 +130,96 @@ class NetworkInfoDto:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        network_magic = d.pop("networkMagic", UNSET)
 
-        system_start = d.pop("systemStart", UNSET)
+        def _parse_network_magic(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
 
-        epoch_length = d.pop("epochLength", UNSET)
+        network_magic = _parse_network_magic(d.pop("networkMagic", UNSET))
 
-        slot_length = d.pop("slotLength", UNSET)
+        def _parse_system_start(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
 
-        slots_per_kes_period = d.pop("slotsPerKesPeriod", UNSET)
+        system_start = _parse_system_start(d.pop("systemStart", UNSET))
 
-        max_kes_evolutions = d.pop("maxKesEvolutions", UNSET)
+        def _parse_epoch_length(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
 
-        security_param = d.pop("securityParam", UNSET)
+        epoch_length = _parse_epoch_length(d.pop("epochLength", UNSET))
 
-        active_slots_coefficient = d.pop("activeSlotsCoefficient", UNSET)
+        def _parse_slot_length(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
 
-        update_quorum = d.pop("updateQuorum", UNSET)
+        slot_length = _parse_slot_length(d.pop("slotLength", UNSET))
 
-        max_lovelace_supply = d.pop("maxLovelaceSupply", UNSET)
+        def _parse_slots_per_kes_period(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        slots_per_kes_period = _parse_slots_per_kes_period(d.pop("slotsPerKesPeriod", UNSET))
+
+        def _parse_max_kes_evolutions(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        max_kes_evolutions = _parse_max_kes_evolutions(d.pop("maxKesEvolutions", UNSET))
+
+        def _parse_security_param(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        security_param = _parse_security_param(d.pop("securityParam", UNSET))
+
+        def _parse_active_slots_coefficient(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
+
+        active_slots_coefficient = _parse_active_slots_coefficient(d.pop("activeSlotsCoefficient", UNSET))
+
+        def _parse_update_quorum(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        update_quorum = _parse_update_quorum(d.pop("updateQuorum", UNSET))
+
+        def _parse_max_lovelace_supply(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        max_lovelace_supply = _parse_max_lovelace_supply(d.pop("maxLovelaceSupply", UNSET))
 
         network_info_dto = cls(
             network_magic=network_magic,

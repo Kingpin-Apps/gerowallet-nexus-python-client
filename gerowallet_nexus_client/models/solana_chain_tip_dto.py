@@ -16,25 +16,37 @@ class SolanaChainTipDto:
     """Solana chain tip (commitment: confirmed)
 
     Attributes:
-        slot (int | Unset):  Example: 312345678.
-        block_height (int | Unset):  Example: 290123456.
-        blockhash (str | Unset): Latest blockhash, usable as a transaction's recent blockhash
+        slot (int | None | Unset):  Example: 312345678.
+        block_height (int | None | Unset):  Example: 290123456.
+        blockhash (None | str | Unset): Latest blockhash, usable as a transaction's recent blockhash
         last_valid_block_height (int | None | Unset): Last block height at which a transaction using this blockhash is
             valid
     """
 
-    slot: int | Unset = UNSET
-    block_height: int | Unset = UNSET
-    blockhash: str | Unset = UNSET
+    slot: int | None | Unset = UNSET
+    block_height: int | None | Unset = UNSET
+    blockhash: None | str | Unset = UNSET
     last_valid_block_height: int | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        slot = self.slot
+        slot: int | None | Unset
+        if isinstance(self.slot, Unset):
+            slot = UNSET
+        else:
+            slot = self.slot
 
-        block_height = self.block_height
+        block_height: int | None | Unset
+        if isinstance(self.block_height, Unset):
+            block_height = UNSET
+        else:
+            block_height = self.block_height
 
-        blockhash = self.blockhash
+        blockhash: None | str | Unset
+        if isinstance(self.blockhash, Unset):
+            blockhash = UNSET
+        else:
+            blockhash = self.blockhash
 
         last_valid_block_height: int | None | Unset
         if isinstance(self.last_valid_block_height, Unset):
@@ -59,11 +71,33 @@ class SolanaChainTipDto:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        slot = d.pop("slot", UNSET)
 
-        block_height = d.pop("blockHeight", UNSET)
+        def _parse_slot(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
 
-        blockhash = d.pop("blockhash", UNSET)
+        slot = _parse_slot(d.pop("slot", UNSET))
+
+        def _parse_block_height(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        block_height = _parse_block_height(d.pop("blockHeight", UNSET))
+
+        def _parse_blockhash(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        blockhash = _parse_blockhash(d.pop("blockhash", UNSET))
 
         def _parse_last_valid_block_height(data: object) -> int | None | Unset:
             if data is None:

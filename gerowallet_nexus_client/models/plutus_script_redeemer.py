@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -22,35 +22,54 @@ class PlutusScriptRedeemer:
     """
     Attributes:
         purpose (PlutusScriptRedeemerPurpose | Unset):
-        fee (str | Unset):
-        unit (Unit | Unset):
-        datum (Datum | Unset):
-        index (int | Unset):
+        fee (None | str | Unset):
+        unit (None | Unit | Unset):
+        datum (Datum | None | Unset):
+        index (int | None | Unset):
     """
 
     purpose: PlutusScriptRedeemerPurpose | Unset = UNSET
-    fee: str | Unset = UNSET
-    unit: Unit | Unset = UNSET
-    datum: Datum | Unset = UNSET
-    index: int | Unset = UNSET
+    fee: None | str | Unset = UNSET
+    unit: None | Unit | Unset = UNSET
+    datum: Datum | None | Unset = UNSET
+    index: int | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.datum import Datum
+        from ..models.unit import Unit
+
         purpose: str | Unset = UNSET
         if not isinstance(self.purpose, Unset):
             purpose = self.purpose.value
 
-        fee = self.fee
+        fee: None | str | Unset
+        if isinstance(self.fee, Unset):
+            fee = UNSET
+        else:
+            fee = self.fee
 
-        unit: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.unit, Unset):
+        unit: dict[str, Any] | None | Unset
+        if isinstance(self.unit, Unset):
+            unit = UNSET
+        elif isinstance(self.unit, Unit):
             unit = self.unit.to_dict()
+        else:
+            unit = self.unit
 
-        datum: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.datum, Unset):
+        datum: dict[str, Any] | None | Unset
+        if isinstance(self.datum, Unset):
+            datum = UNSET
+        elif isinstance(self.datum, Datum):
             datum = self.datum.to_dict()
+        else:
+            datum = self.datum
 
-        index = self.index
+        index: int | None | Unset
+        if isinstance(self.index, Unset):
+            index = UNSET
+        else:
+            index = self.index
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -81,23 +100,57 @@ class PlutusScriptRedeemer:
         else:
             purpose = PlutusScriptRedeemerPurpose(_purpose)
 
-        fee = d.pop("fee", UNSET)
+        def _parse_fee(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        _unit = d.pop("unit", UNSET)
-        unit: Unit | Unset
-        if isinstance(_unit, Unset):
-            unit = UNSET
-        else:
-            unit = Unit.from_dict(_unit)
+        fee = _parse_fee(d.pop("fee", UNSET))
 
-        _datum = d.pop("datum", UNSET)
-        datum: Datum | Unset
-        if isinstance(_datum, Unset):
-            datum = UNSET
-        else:
-            datum = Datum.from_dict(_datum)
+        def _parse_unit(data: object) -> None | Unit | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                unit_type_0 = Unit.from_dict(data)
 
-        index = d.pop("index", UNSET)
+                return unit_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unit | Unset, data)
+
+        unit = _parse_unit(d.pop("unit", UNSET))
+
+        def _parse_datum(data: object) -> Datum | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                datum_type_0 = Datum.from_dict(data)
+
+                return datum_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(Datum | None | Unset, data)
+
+        datum = _parse_datum(d.pop("datum", UNSET))
+
+        def _parse_index(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        index = _parse_index(d.pop("index", UNSET))
 
         plutus_script_redeemer = cls(
             purpose=purpose,

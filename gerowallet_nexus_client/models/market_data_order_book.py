@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -19,52 +19,86 @@ T = TypeVar("T", bound="MarketDataOrderBook")
 class MarketDataOrderBook:
     """
     Attributes:
-        pool_id (str | Unset):
-        dex (str | Unset):
-        token_a (str | Unset):
-        token_b (str | Unset):
-        current_price (float | Unset):
-        tvl_ada (float | Unset):
-        bids (list[MarketDataOrderBookLevel] | Unset):
-        asks (list[MarketDataOrderBookLevel] | Unset):
+        pool_id (None | str | Unset):
+        dex (None | str | Unset):
+        token_a (None | str | Unset):
+        token_b (None | str | Unset):
+        current_price (float | None | Unset):
+        tvl_ada (float | None | Unset):
+        bids (list[MarketDataOrderBookLevel] | None | Unset):
+        asks (list[MarketDataOrderBookLevel] | None | Unset):
     """
 
-    pool_id: str | Unset = UNSET
-    dex: str | Unset = UNSET
-    token_a: str | Unset = UNSET
-    token_b: str | Unset = UNSET
-    current_price: float | Unset = UNSET
-    tvl_ada: float | Unset = UNSET
-    bids: list[MarketDataOrderBookLevel] | Unset = UNSET
-    asks: list[MarketDataOrderBookLevel] | Unset = UNSET
+    pool_id: None | str | Unset = UNSET
+    dex: None | str | Unset = UNSET
+    token_a: None | str | Unset = UNSET
+    token_b: None | str | Unset = UNSET
+    current_price: float | None | Unset = UNSET
+    tvl_ada: float | None | Unset = UNSET
+    bids: list[MarketDataOrderBookLevel] | None | Unset = UNSET
+    asks: list[MarketDataOrderBookLevel] | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        pool_id = self.pool_id
+        pool_id: None | str | Unset
+        if isinstance(self.pool_id, Unset):
+            pool_id = UNSET
+        else:
+            pool_id = self.pool_id
 
-        dex = self.dex
+        dex: None | str | Unset
+        if isinstance(self.dex, Unset):
+            dex = UNSET
+        else:
+            dex = self.dex
 
-        token_a = self.token_a
+        token_a: None | str | Unset
+        if isinstance(self.token_a, Unset):
+            token_a = UNSET
+        else:
+            token_a = self.token_a
 
-        token_b = self.token_b
+        token_b: None | str | Unset
+        if isinstance(self.token_b, Unset):
+            token_b = UNSET
+        else:
+            token_b = self.token_b
 
-        current_price = self.current_price
+        current_price: float | None | Unset
+        if isinstance(self.current_price, Unset):
+            current_price = UNSET
+        else:
+            current_price = self.current_price
 
-        tvl_ada = self.tvl_ada
+        tvl_ada: float | None | Unset
+        if isinstance(self.tvl_ada, Unset):
+            tvl_ada = UNSET
+        else:
+            tvl_ada = self.tvl_ada
 
-        bids: list[dict[str, Any]] | Unset = UNSET
-        if not isinstance(self.bids, Unset):
+        bids: list[dict[str, Any]] | None | Unset
+        if isinstance(self.bids, Unset):
+            bids = UNSET
+        elif isinstance(self.bids, list):
             bids = []
-            for bids_item_data in self.bids:
-                bids_item = bids_item_data.to_dict()
-                bids.append(bids_item)
+            for bids_type_0_item_data in self.bids:
+                bids_type_0_item = bids_type_0_item_data.to_dict()
+                bids.append(bids_type_0_item)
 
-        asks: list[dict[str, Any]] | Unset = UNSET
-        if not isinstance(self.asks, Unset):
+        else:
+            bids = self.bids
+
+        asks: list[dict[str, Any]] | None | Unset
+        if isinstance(self.asks, Unset):
+            asks = UNSET
+        elif isinstance(self.asks, list):
             asks = []
-            for asks_item_data in self.asks:
-                asks_item = asks_item_data.to_dict()
-                asks.append(asks_item)
+            for asks_type_0_item_data in self.asks:
+                asks_type_0_item = asks_type_0_item_data.to_dict()
+                asks.append(asks_type_0_item)
+
+        else:
+            asks = self.asks
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -93,35 +127,104 @@ class MarketDataOrderBook:
         from ..models.market_data_order_book_level import MarketDataOrderBookLevel
 
         d = dict(src_dict)
-        pool_id = d.pop("poolId", UNSET)
 
-        dex = d.pop("dex", UNSET)
+        def _parse_pool_id(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        token_a = d.pop("tokenA", UNSET)
+        pool_id = _parse_pool_id(d.pop("poolId", UNSET))
 
-        token_b = d.pop("tokenB", UNSET)
+        def _parse_dex(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        current_price = d.pop("currentPrice", UNSET)
+        dex = _parse_dex(d.pop("dex", UNSET))
 
-        tvl_ada = d.pop("tvlAda", UNSET)
+        def _parse_token_a(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        _bids = d.pop("bids", UNSET)
-        bids: list[MarketDataOrderBookLevel] | Unset = UNSET
-        if _bids is not UNSET:
-            bids = []
-            for bids_item_data in _bids:
-                bids_item = MarketDataOrderBookLevel.from_dict(bids_item_data)
+        token_a = _parse_token_a(d.pop("tokenA", UNSET))
 
-                bids.append(bids_item)
+        def _parse_token_b(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        _asks = d.pop("asks", UNSET)
-        asks: list[MarketDataOrderBookLevel] | Unset = UNSET
-        if _asks is not UNSET:
-            asks = []
-            for asks_item_data in _asks:
-                asks_item = MarketDataOrderBookLevel.from_dict(asks_item_data)
+        token_b = _parse_token_b(d.pop("tokenB", UNSET))
 
-                asks.append(asks_item)
+        def _parse_current_price(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
+
+        current_price = _parse_current_price(d.pop("currentPrice", UNSET))
+
+        def _parse_tvl_ada(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
+
+        tvl_ada = _parse_tvl_ada(d.pop("tvlAda", UNSET))
+
+        def _parse_bids(data: object) -> list[MarketDataOrderBookLevel] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                bids_type_0 = []
+                _bids_type_0 = data
+                for bids_type_0_item_data in _bids_type_0:
+                    bids_type_0_item = MarketDataOrderBookLevel.from_dict(bids_type_0_item_data)
+
+                    bids_type_0.append(bids_type_0_item)
+
+                return bids_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[MarketDataOrderBookLevel] | None | Unset, data)
+
+        bids = _parse_bids(d.pop("bids", UNSET))
+
+        def _parse_asks(data: object) -> list[MarketDataOrderBookLevel] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                asks_type_0 = []
+                _asks_type_0 = data
+                for asks_type_0_item_data in _asks_type_0:
+                    asks_type_0_item = MarketDataOrderBookLevel.from_dict(asks_type_0_item_data)
+
+                    asks_type_0.append(asks_type_0_item)
+
+                return asks_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[MarketDataOrderBookLevel] | None | Unset, data)
+
+        asks = _parse_asks(d.pop("asks", UNSET))
 
         market_data_order_book = cls(
             pool_id=pool_id,

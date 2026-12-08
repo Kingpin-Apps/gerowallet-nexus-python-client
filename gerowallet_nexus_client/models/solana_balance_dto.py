@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -16,22 +16,34 @@ class SolanaBalanceDto:
     """Native SOL balance of an address (commitment: confirmed)
 
     Attributes:
-        address (str | Unset): Base58 address Example: 9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM.
-        lamports (int | Unset): Balance in lamports (1 SOL = 1,000,000,000 lamports) Example: 1500000000.
-        slot (int | Unset): Slot the balance was read at Example: 312345678.
+        address (None | str | Unset): Base58 address Example: 9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM.
+        lamports (int | None | Unset): Balance in lamports (1 SOL = 1,000,000,000 lamports) Example: 1500000000.
+        slot (int | None | Unset): Slot the balance was read at Example: 312345678.
     """
 
-    address: str | Unset = UNSET
-    lamports: int | Unset = UNSET
-    slot: int | Unset = UNSET
+    address: None | str | Unset = UNSET
+    lamports: int | None | Unset = UNSET
+    slot: int | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        address = self.address
+        address: None | str | Unset
+        if isinstance(self.address, Unset):
+            address = UNSET
+        else:
+            address = self.address
 
-        lamports = self.lamports
+        lamports: int | None | Unset
+        if isinstance(self.lamports, Unset):
+            lamports = UNSET
+        else:
+            lamports = self.lamports
 
-        slot = self.slot
+        slot: int | None | Unset
+        if isinstance(self.slot, Unset):
+            slot = UNSET
+        else:
+            slot = self.slot
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -48,11 +60,33 @@ class SolanaBalanceDto:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        address = d.pop("address", UNSET)
 
-        lamports = d.pop("lamports", UNSET)
+        def _parse_address(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        slot = d.pop("slot", UNSET)
+        address = _parse_address(d.pop("address", UNSET))
+
+        def _parse_lamports(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        lamports = _parse_lamports(d.pop("lamports", UNSET))
+
+        def _parse_slot(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        slot = _parse_slot(d.pop("slot", UNSET))
 
         solana_balance_dto = cls(
             address=address,

@@ -16,30 +16,47 @@ T = TypeVar("T", bound="MarketDataErrorResponse")
 class MarketDataErrorResponse:
     """
     Attributes:
-        error_code (str | Unset):
-        message (str | Unset):
-        details (list[str] | Unset):
-        timestamp (datetime.datetime | Unset):
+        error_code (None | str | Unset):
+        message (None | str | Unset):
+        details (list[str] | None | Unset):
+        timestamp (datetime.datetime | None | Unset):
     """
 
-    error_code: str | Unset = UNSET
-    message: str | Unset = UNSET
-    details: list[str] | Unset = UNSET
-    timestamp: datetime.datetime | Unset = UNSET
+    error_code: None | str | Unset = UNSET
+    message: None | str | Unset = UNSET
+    details: list[str] | None | Unset = UNSET
+    timestamp: datetime.datetime | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        error_code = self.error_code
+        error_code: None | str | Unset
+        if isinstance(self.error_code, Unset):
+            error_code = UNSET
+        else:
+            error_code = self.error_code
 
-        message = self.message
+        message: None | str | Unset
+        if isinstance(self.message, Unset):
+            message = UNSET
+        else:
+            message = self.message
 
-        details: list[str] | Unset = UNSET
-        if not isinstance(self.details, Unset):
+        details: list[str] | None | Unset
+        if isinstance(self.details, Unset):
+            details = UNSET
+        elif isinstance(self.details, list):
             details = self.details
 
-        timestamp: str | Unset = UNSET
-        if not isinstance(self.timestamp, Unset):
+        else:
+            details = self.details
+
+        timestamp: None | str | Unset
+        if isinstance(self.timestamp, Unset):
+            timestamp = UNSET
+        elif isinstance(self.timestamp, datetime.datetime):
             timestamp = self.timestamp.isoformat()
+        else:
+            timestamp = self.timestamp
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -58,18 +75,58 @@ class MarketDataErrorResponse:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        error_code = d.pop("errorCode", UNSET)
 
-        message = d.pop("message", UNSET)
+        def _parse_error_code(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        details = cast(list[str], d.pop("details", UNSET))
+        error_code = _parse_error_code(d.pop("errorCode", UNSET))
 
-        _timestamp = d.pop("timestamp", UNSET)
-        timestamp: datetime.datetime | Unset
-        if isinstance(_timestamp, Unset):
-            timestamp = UNSET
-        else:
-            timestamp = datetime.datetime.fromisoformat(_timestamp)
+        def _parse_message(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        message = _parse_message(d.pop("message", UNSET))
+
+        def _parse_details(data: object) -> list[str] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                details_type_0 = cast(list[str], data)
+
+                return details_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[str] | None | Unset, data)
+
+        details = _parse_details(d.pop("details", UNSET))
+
+        def _parse_timestamp(data: object) -> datetime.datetime | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                timestamp_type_0 = datetime.datetime.fromisoformat(data)
+
+                return timestamp_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(datetime.datetime | None | Unset, data)
+
+        timestamp = _parse_timestamp(d.pop("timestamp", UNSET))
 
         market_data_error_response = cls(
             error_code=error_code,

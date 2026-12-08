@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -33,9 +33,9 @@ class Cip113TransferRequest:
         network (Cip113TransferRequestNetwork | Unset): Accepts either the value listed here (`CARDANO_MAINNET`) or its
             kebab-case alias (`cardano-mainnet`); matching is case-insensitive. Omit it and the network is taken from the
             API key. A value that disagrees with the key's own network returns 400 Network Mismatch.
-        allow_sponsored_collateral (bool | Unset): Allow the Nexus collateral pool when no fee input is an ADA-only UTxO
-            of 5 ADA or more. Defaults to true. A response with sponsoredCollateralRef needs POST /api/collateral/cosign
-            before submit.
+        allow_sponsored_collateral (bool | None | Unset): Allow the Nexus collateral pool when no fee input is an ADA-
+            only UTxO of 5 ADA or more. Defaults to true. A response with sponsoredCollateralRef needs POST
+            /api/collateral/cosign before submit.
     """
 
     unit: str
@@ -45,7 +45,7 @@ class Cip113TransferRequest:
     fee_inputs: list[TxInputRequest]
     change_address: str
     network: Cip113TransferRequestNetwork | Unset = UNSET
-    allow_sponsored_collateral: bool | Unset = UNSET
+    allow_sponsored_collateral: bool | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -71,7 +71,11 @@ class Cip113TransferRequest:
         if not isinstance(self.network, Unset):
             network = self.network.value
 
-        allow_sponsored_collateral = self.allow_sponsored_collateral
+        allow_sponsored_collateral: bool | None | Unset
+        if isinstance(self.allow_sponsored_collateral, Unset):
+            allow_sponsored_collateral = UNSET
+        else:
+            allow_sponsored_collateral = self.allow_sponsored_collateral
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -127,7 +131,14 @@ class Cip113TransferRequest:
         else:
             network = Cip113TransferRequestNetwork(_network)
 
-        allow_sponsored_collateral = d.pop("allowSponsoredCollateral", UNSET)
+        def _parse_allow_sponsored_collateral(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        allow_sponsored_collateral = _parse_allow_sponsored_collateral(d.pop("allowSponsoredCollateral", UNSET))
 
         cip_113_transfer_request = cls(
             unit=unit,

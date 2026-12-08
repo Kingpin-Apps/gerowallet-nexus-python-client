@@ -21,56 +21,92 @@ class BitcoinUtxoDto:
     """Bitcoin unspent transaction output
 
     Attributes:
-        txid (str | Unset): Funding txid
-        vout (int | Unset): Output index in the funding tx
-        value (int | Unset): Value in satoshis
-        status (Status | Unset): UTxO confirmation status
-        ordinals_indexed (bool | Unset): Only with includeOrdinals=true: true when ord's inscription/rune indices have
-            processed this output, so inscriptions/runes below are authoritative (empty list = provably none). false when
-            ord has not examined it (unconfirmed outputs, or ord lagging the chain tip); inscriptions/runes are then
+        txid (None | str | Unset): Funding txid
+        vout (int | None | Unset): Output index in the funding tx
+        value (int | None | Unset): Value in satoshis
+        status (None | Status | Unset): Status (confirmed flag, block height, block hash, block time)
+        ordinals_indexed (bool | None | Unset): Only with includeOrdinals=true: true when ord's inscription/rune indices
+            have processed this output, so inscriptions/runes below are authoritative (empty list = provably none). false
+            when ord has not examined it (unconfirmed outputs, or ord lagging the chain tip); inscriptions/runes are then
             omitted, NOT empty.
-        script_pubkey (str | Unset): Hex scriptPubKey (only with includeOrdinals=true)
-        inscriptions (list[str] | Unset): Inscription IDs on this output (only with includeOrdinals=true; empty list =
-            none)
-        runes (list[RuneBalanceDto] | Unset): Rune balances on this output incl. runeId block:tx (only with
+        script_pubkey (None | str | Unset): Hex scriptPubKey (only with includeOrdinals=true)
+        inscriptions (list[str] | None | Unset): Inscription IDs on this output (only with includeOrdinals=true; empty
+            list = none)
+        runes (list[RuneBalanceDto] | None | Unset): Rune balances on this output incl. runeId block:tx (only with
             includeOrdinals=true; empty list = none)
     """
 
-    txid: str | Unset = UNSET
-    vout: int | Unset = UNSET
-    value: int | Unset = UNSET
-    status: Status | Unset = UNSET
-    ordinals_indexed: bool | Unset = UNSET
-    script_pubkey: str | Unset = UNSET
-    inscriptions: list[str] | Unset = UNSET
-    runes: list[RuneBalanceDto] | Unset = UNSET
+    txid: None | str | Unset = UNSET
+    vout: int | None | Unset = UNSET
+    value: int | None | Unset = UNSET
+    status: None | Status | Unset = UNSET
+    ordinals_indexed: bool | None | Unset = UNSET
+    script_pubkey: None | str | Unset = UNSET
+    inscriptions: list[str] | None | Unset = UNSET
+    runes: list[RuneBalanceDto] | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        txid = self.txid
+        from ..models.status import Status
 
-        vout = self.vout
+        txid: None | str | Unset
+        if isinstance(self.txid, Unset):
+            txid = UNSET
+        else:
+            txid = self.txid
 
-        value = self.value
+        vout: int | None | Unset
+        if isinstance(self.vout, Unset):
+            vout = UNSET
+        else:
+            vout = self.vout
 
-        status: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.status, Unset):
+        value: int | None | Unset
+        if isinstance(self.value, Unset):
+            value = UNSET
+        else:
+            value = self.value
+
+        status: dict[str, Any] | None | Unset
+        if isinstance(self.status, Unset):
+            status = UNSET
+        elif isinstance(self.status, Status):
             status = self.status.to_dict()
+        else:
+            status = self.status
 
-        ordinals_indexed = self.ordinals_indexed
+        ordinals_indexed: bool | None | Unset
+        if isinstance(self.ordinals_indexed, Unset):
+            ordinals_indexed = UNSET
+        else:
+            ordinals_indexed = self.ordinals_indexed
 
-        script_pubkey = self.script_pubkey
+        script_pubkey: None | str | Unset
+        if isinstance(self.script_pubkey, Unset):
+            script_pubkey = UNSET
+        else:
+            script_pubkey = self.script_pubkey
 
-        inscriptions: list[str] | Unset = UNSET
-        if not isinstance(self.inscriptions, Unset):
+        inscriptions: list[str] | None | Unset
+        if isinstance(self.inscriptions, Unset):
+            inscriptions = UNSET
+        elif isinstance(self.inscriptions, list):
             inscriptions = self.inscriptions
 
-        runes: list[dict[str, Any]] | Unset = UNSET
-        if not isinstance(self.runes, Unset):
+        else:
+            inscriptions = self.inscriptions
+
+        runes: list[dict[str, Any]] | None | Unset
+        if isinstance(self.runes, Unset):
+            runes = UNSET
+        elif isinstance(self.runes, list):
             runes = []
-            for runes_item_data in self.runes:
-                runes_item = runes_item_data.to_dict()
-                runes.append(runes_item)
+            for runes_type_0_item_data in self.runes:
+                runes_type_0_item = runes_type_0_item_data.to_dict()
+                runes.append(runes_type_0_item)
+
+        else:
+            runes = self.runes
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -100,33 +136,107 @@ class BitcoinUtxoDto:
         from ..models.status import Status
 
         d = dict(src_dict)
-        txid = d.pop("txid", UNSET)
 
-        vout = d.pop("vout", UNSET)
+        def _parse_txid(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        value = d.pop("value", UNSET)
+        txid = _parse_txid(d.pop("txid", UNSET))
 
-        _status = d.pop("status", UNSET)
-        status: Status | Unset
-        if isinstance(_status, Unset):
-            status = UNSET
-        else:
-            status = Status.from_dict(_status)
+        def _parse_vout(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
 
-        ordinals_indexed = d.pop("ordinalsIndexed", UNSET)
+        vout = _parse_vout(d.pop("vout", UNSET))
 
-        script_pubkey = d.pop("scriptPubkey", UNSET)
+        def _parse_value(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
 
-        inscriptions = cast(list[str], d.pop("inscriptions", UNSET))
+        value = _parse_value(d.pop("value", UNSET))
 
-        _runes = d.pop("runes", UNSET)
-        runes: list[RuneBalanceDto] | Unset = UNSET
-        if _runes is not UNSET:
-            runes = []
-            for runes_item_data in _runes:
-                runes_item = RuneBalanceDto.from_dict(runes_item_data)
+        def _parse_status(data: object) -> None | Status | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                status_type_0 = Status.from_dict(data)
 
-                runes.append(runes_item)
+                return status_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Status | Unset, data)
+
+        status = _parse_status(d.pop("status", UNSET))
+
+        def _parse_ordinals_indexed(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        ordinals_indexed = _parse_ordinals_indexed(d.pop("ordinalsIndexed", UNSET))
+
+        def _parse_script_pubkey(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        script_pubkey = _parse_script_pubkey(d.pop("scriptPubkey", UNSET))
+
+        def _parse_inscriptions(data: object) -> list[str] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                inscriptions_type_0 = cast(list[str], data)
+
+                return inscriptions_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[str] | None | Unset, data)
+
+        inscriptions = _parse_inscriptions(d.pop("inscriptions", UNSET))
+
+        def _parse_runes(data: object) -> list[RuneBalanceDto] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                runes_type_0 = []
+                _runes_type_0 = data
+                for runes_type_0_item_data in _runes_type_0:
+                    runes_type_0_item = RuneBalanceDto.from_dict(runes_type_0_item_data)
+
+                    runes_type_0.append(runes_type_0_item)
+
+                return runes_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[RuneBalanceDto] | None | Unset, data)
+
+        runes = _parse_runes(d.pop("runes", UNSET))
 
         bitcoin_utxo_dto = cls(
             txid=txid,

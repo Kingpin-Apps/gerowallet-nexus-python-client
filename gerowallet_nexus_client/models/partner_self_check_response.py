@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -26,64 +26,105 @@ class PartnerSelfCheckResponse:
     """Diagnosis of a partner key: its configuration, and every reason a request with it would be refused.
 
     Attributes:
-        key (Key | Unset): Which key this is. Never the key itself, only its public prefix.
-        origin (Origin | Unset): The request's Origin, and the key's registered origins.
-        embed_mode (str | Unset): Which embed topology this request came from, derived from whether an Origin header was
-            presented: browser-direct or server-proxied. Null on the dashboard, which is neither. Example: browser-direct.
-        scope (Scope | Unset): The endpoint allowlist stored on the key.
-        entitlements (Entitlements | Unset): Add-on grants carried by the key itself.
-        fee (Fee | Unset): The partner fee configured on the key.
-        route_policy (list[RoutePolicyRule] | Unset): Per-token venue restrictions, if any.
-        problems (list[Problem] | Unset): Everything wrong with this key or this request. Empty means nothing is wrong,
-            which is itself the answer.
+        key (Key | None | Unset): Identity of the key the diagnosis is about.
+        origin (None | Origin | Unset): The Origin this request presented, and how it relates to the key.
+        embed_mode (None | str | Unset): Which embed topology this request came from, derived from whether an Origin
+            header was presented: browser-direct or server-proxied. Null on the dashboard, which is neither. Example:
+            browser-direct.
+        scope (None | Scope | Unset): The endpoint allowlist stamped on the key.
+        entitlements (Entitlements | None | Unset): Add-on grants carried by the key itself.
+        fee (Fee | None | Unset): The partner fee configuration on the key.
+        route_policy (list[RoutePolicyRule] | None | Unset): Per-token venue restrictions, if any.
+        problems (list[Problem] | None | Unset): Everything wrong with this key or this request. Empty means nothing is
+            wrong, which is itself the answer.
     """
 
-    key: Key | Unset = UNSET
-    origin: Origin | Unset = UNSET
-    embed_mode: str | Unset = UNSET
-    scope: Scope | Unset = UNSET
-    entitlements: Entitlements | Unset = UNSET
-    fee: Fee | Unset = UNSET
-    route_policy: list[RoutePolicyRule] | Unset = UNSET
-    problems: list[Problem] | Unset = UNSET
+    key: Key | None | Unset = UNSET
+    origin: None | Origin | Unset = UNSET
+    embed_mode: None | str | Unset = UNSET
+    scope: None | Scope | Unset = UNSET
+    entitlements: Entitlements | None | Unset = UNSET
+    fee: Fee | None | Unset = UNSET
+    route_policy: list[RoutePolicyRule] | None | Unset = UNSET
+    problems: list[Problem] | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        key: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.key, Unset):
+        from ..models.entitlements import Entitlements
+        from ..models.fee import Fee
+        from ..models.key import Key
+        from ..models.origin import Origin
+        from ..models.scope import Scope
+
+        key: dict[str, Any] | None | Unset
+        if isinstance(self.key, Unset):
+            key = UNSET
+        elif isinstance(self.key, Key):
             key = self.key.to_dict()
+        else:
+            key = self.key
 
-        origin: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.origin, Unset):
+        origin: dict[str, Any] | None | Unset
+        if isinstance(self.origin, Unset):
+            origin = UNSET
+        elif isinstance(self.origin, Origin):
             origin = self.origin.to_dict()
+        else:
+            origin = self.origin
 
-        embed_mode = self.embed_mode
+        embed_mode: None | str | Unset
+        if isinstance(self.embed_mode, Unset):
+            embed_mode = UNSET
+        else:
+            embed_mode = self.embed_mode
 
-        scope: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.scope, Unset):
+        scope: dict[str, Any] | None | Unset
+        if isinstance(self.scope, Unset):
+            scope = UNSET
+        elif isinstance(self.scope, Scope):
             scope = self.scope.to_dict()
+        else:
+            scope = self.scope
 
-        entitlements: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.entitlements, Unset):
+        entitlements: dict[str, Any] | None | Unset
+        if isinstance(self.entitlements, Unset):
+            entitlements = UNSET
+        elif isinstance(self.entitlements, Entitlements):
             entitlements = self.entitlements.to_dict()
+        else:
+            entitlements = self.entitlements
 
-        fee: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.fee, Unset):
+        fee: dict[str, Any] | None | Unset
+        if isinstance(self.fee, Unset):
+            fee = UNSET
+        elif isinstance(self.fee, Fee):
             fee = self.fee.to_dict()
+        else:
+            fee = self.fee
 
-        route_policy: list[dict[str, Any]] | Unset = UNSET
-        if not isinstance(self.route_policy, Unset):
+        route_policy: list[dict[str, Any]] | None | Unset
+        if isinstance(self.route_policy, Unset):
+            route_policy = UNSET
+        elif isinstance(self.route_policy, list):
             route_policy = []
-            for route_policy_item_data in self.route_policy:
-                route_policy_item = route_policy_item_data.to_dict()
-                route_policy.append(route_policy_item)
+            for route_policy_type_0_item_data in self.route_policy:
+                route_policy_type_0_item = route_policy_type_0_item_data.to_dict()
+                route_policy.append(route_policy_type_0_item)
 
-        problems: list[dict[str, Any]] | Unset = UNSET
-        if not isinstance(self.problems, Unset):
+        else:
+            route_policy = self.route_policy
+
+        problems: list[dict[str, Any]] | None | Unset
+        if isinstance(self.problems, Unset):
+            problems = UNSET
+        elif isinstance(self.problems, list):
             problems = []
-            for problems_item_data in self.problems:
-                problems_item = problems_item_data.to_dict()
-                problems.append(problems_item)
+            for problems_type_0_item_data in self.problems:
+                problems_type_0_item = problems_type_0_item_data.to_dict()
+                problems.append(problems_type_0_item)
+
+        else:
+            problems = self.problems
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -118,60 +159,144 @@ class PartnerSelfCheckResponse:
         from ..models.scope import Scope
 
         d = dict(src_dict)
-        _key = d.pop("key", UNSET)
-        key: Key | Unset
-        if isinstance(_key, Unset):
-            key = UNSET
-        else:
-            key = Key.from_dict(_key)
 
-        _origin = d.pop("origin", UNSET)
-        origin: Origin | Unset
-        if isinstance(_origin, Unset):
-            origin = UNSET
-        else:
-            origin = Origin.from_dict(_origin)
+        def _parse_key(data: object) -> Key | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                key_type_0 = Key.from_dict(data)
 
-        embed_mode = d.pop("embedMode", UNSET)
+                return key_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(Key | None | Unset, data)
 
-        _scope = d.pop("scope", UNSET)
-        scope: Scope | Unset
-        if isinstance(_scope, Unset):
-            scope = UNSET
-        else:
-            scope = Scope.from_dict(_scope)
+        key = _parse_key(d.pop("key", UNSET))
 
-        _entitlements = d.pop("entitlements", UNSET)
-        entitlements: Entitlements | Unset
-        if isinstance(_entitlements, Unset):
-            entitlements = UNSET
-        else:
-            entitlements = Entitlements.from_dict(_entitlements)
+        def _parse_origin(data: object) -> None | Origin | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                origin_type_0 = Origin.from_dict(data)
 
-        _fee = d.pop("fee", UNSET)
-        fee: Fee | Unset
-        if isinstance(_fee, Unset):
-            fee = UNSET
-        else:
-            fee = Fee.from_dict(_fee)
+                return origin_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Origin | Unset, data)
 
-        _route_policy = d.pop("routePolicy", UNSET)
-        route_policy: list[RoutePolicyRule] | Unset = UNSET
-        if _route_policy is not UNSET:
-            route_policy = []
-            for route_policy_item_data in _route_policy:
-                route_policy_item = RoutePolicyRule.from_dict(route_policy_item_data)
+        origin = _parse_origin(d.pop("origin", UNSET))
 
-                route_policy.append(route_policy_item)
+        def _parse_embed_mode(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        _problems = d.pop("problems", UNSET)
-        problems: list[Problem] | Unset = UNSET
-        if _problems is not UNSET:
-            problems = []
-            for problems_item_data in _problems:
-                problems_item = Problem.from_dict(problems_item_data)
+        embed_mode = _parse_embed_mode(d.pop("embedMode", UNSET))
 
-                problems.append(problems_item)
+        def _parse_scope(data: object) -> None | Scope | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                scope_type_0 = Scope.from_dict(data)
+
+                return scope_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Scope | Unset, data)
+
+        scope = _parse_scope(d.pop("scope", UNSET))
+
+        def _parse_entitlements(data: object) -> Entitlements | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                entitlements_type_0 = Entitlements.from_dict(data)
+
+                return entitlements_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(Entitlements | None | Unset, data)
+
+        entitlements = _parse_entitlements(d.pop("entitlements", UNSET))
+
+        def _parse_fee(data: object) -> Fee | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                fee_type_0 = Fee.from_dict(data)
+
+                return fee_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(Fee | None | Unset, data)
+
+        fee = _parse_fee(d.pop("fee", UNSET))
+
+        def _parse_route_policy(data: object) -> list[RoutePolicyRule] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                route_policy_type_0 = []
+                _route_policy_type_0 = data
+                for route_policy_type_0_item_data in _route_policy_type_0:
+                    route_policy_type_0_item = RoutePolicyRule.from_dict(route_policy_type_0_item_data)
+
+                    route_policy_type_0.append(route_policy_type_0_item)
+
+                return route_policy_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[RoutePolicyRule] | None | Unset, data)
+
+        route_policy = _parse_route_policy(d.pop("routePolicy", UNSET))
+
+        def _parse_problems(data: object) -> list[Problem] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                problems_type_0 = []
+                _problems_type_0 = data
+                for problems_type_0_item_data in _problems_type_0:
+                    problems_type_0_item = Problem.from_dict(problems_type_0_item_data)
+
+                    problems_type_0.append(problems_type_0_item)
+
+                return problems_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[Problem] | None | Unset, data)
+
+        problems = _parse_problems(d.pop("problems", UNSET))
 
         partner_self_check_response = cls(
             key=key,

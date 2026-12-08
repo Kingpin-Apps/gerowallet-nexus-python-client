@@ -16,14 +16,14 @@ class TaxLegDto:
     """One unit moving into or out of the wallet within an event.
 
     Attributes:
-        direction (str | Unset): "in" (into the wallet) or "out" (out of it) Example: in.
-        unit (str | Unset): "lovelace", or policy id followed by asset name hex Example: lovelace.
+        direction (None | str | Unset): "in" (into the wallet) or "out" (out of it) Example: in.
+        unit (None | str | Unset): "lovelace", or policy id followed by asset name hex Example: lovelace.
         ticker (None | str | Unset): The token's ticker, or null when unknown Example: ADA.
         decimals (int | None | Unset): The token's decimals, or null when unknown Example: 6.
-        quantity_raw (str | Unset): The raw on-chain quantity, never negative (the direction carries the sign) Example:
-            1500000.
-        quantity (str | Unset): quantityRaw divided by 10^decimals, exact; equal to quantityRaw when the decimals are
-            unknown Example: 1.500000.
+        quantity_raw (None | str | Unset): The raw on-chain quantity, never negative (the direction carries the sign)
+            Example: 1500000.
+        quantity (None | str | Unset): quantityRaw divided by 10^decimals, exact; equal to quantityRaw when the decimals
+            are unknown Example: 1.500000.
         value_ada (None | str | Unset): Value in ADA as an exact decimal string, or null when not valued Example: 1.5.
         value_fiat (None | str | Unset): Value in the response currency as an exact decimal string, or null when not
             valued Example: 0.987654321.
@@ -32,12 +32,12 @@ class TaxLegDto:
         price_time (None | str | Unset): When the price sample was taken (ISO 8601, UTC), or null
     """
 
-    direction: str | Unset = UNSET
-    unit: str | Unset = UNSET
+    direction: None | str | Unset = UNSET
+    unit: None | str | Unset = UNSET
     ticker: None | str | Unset = UNSET
     decimals: int | None | Unset = UNSET
-    quantity_raw: str | Unset = UNSET
-    quantity: str | Unset = UNSET
+    quantity_raw: None | str | Unset = UNSET
+    quantity: None | str | Unset = UNSET
     value_ada: None | str | Unset = UNSET
     value_fiat: None | str | Unset = UNSET
     price_quality: None | str | Unset = UNSET
@@ -45,9 +45,17 @@ class TaxLegDto:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        direction = self.direction
+        direction: None | str | Unset
+        if isinstance(self.direction, Unset):
+            direction = UNSET
+        else:
+            direction = self.direction
 
-        unit = self.unit
+        unit: None | str | Unset
+        if isinstance(self.unit, Unset):
+            unit = UNSET
+        else:
+            unit = self.unit
 
         ticker: None | str | Unset
         if isinstance(self.ticker, Unset):
@@ -61,9 +69,17 @@ class TaxLegDto:
         else:
             decimals = self.decimals
 
-        quantity_raw = self.quantity_raw
+        quantity_raw: None | str | Unset
+        if isinstance(self.quantity_raw, Unset):
+            quantity_raw = UNSET
+        else:
+            quantity_raw = self.quantity_raw
 
-        quantity = self.quantity
+        quantity: None | str | Unset
+        if isinstance(self.quantity, Unset):
+            quantity = UNSET
+        else:
+            quantity = self.quantity
 
         value_ada: None | str | Unset
         if isinstance(self.value_ada, Unset):
@@ -118,9 +134,24 @@ class TaxLegDto:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        direction = d.pop("direction", UNSET)
 
-        unit = d.pop("unit", UNSET)
+        def _parse_direction(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        direction = _parse_direction(d.pop("direction", UNSET))
+
+        def _parse_unit(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        unit = _parse_unit(d.pop("unit", UNSET))
 
         def _parse_ticker(data: object) -> None | str | Unset:
             if data is None:
@@ -140,9 +171,23 @@ class TaxLegDto:
 
         decimals = _parse_decimals(d.pop("decimals", UNSET))
 
-        quantity_raw = d.pop("quantityRaw", UNSET)
+        def _parse_quantity_raw(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        quantity = d.pop("quantity", UNSET)
+        quantity_raw = _parse_quantity_raw(d.pop("quantityRaw", UNSET))
+
+        def _parse_quantity(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        quantity = _parse_quantity(d.pop("quantity", UNSET))
 
         def _parse_value_ada(data: object) -> None | str | Unset:
             if data is None:

@@ -20,36 +20,54 @@ class MarketDataWalletTradesCoverage:
     """What the list includes and what it deliberately leaves out. The same on every page.
 
     Attributes:
-        rule_version (int | Unset): Version of the rules below. Bumped whenever what counts as a trade changes.
-        includes (list[str] | Unset): Classes of trade the list covers in this deployment.
-        excludes (list[MarketDataExclusion] | Unset): Classes of trade the list never covers, with a note a client can
-            show verbatim.
-        enrichment_degraded (bool | Unset): True when an enrichment lookup failed: some ticker, decimals,
+        rule_version (int | None | Unset): Version of the rules below. Bumped whenever what counts as a trade changes.
+        includes (list[str] | None | Unset): Classes of trade the list covers in this deployment.
+        excludes (list[MarketDataExclusion] | None | Unset): Classes of trade the list never covers, with a note a
+            client can show verbatim.
+        enrichment_degraded (bool | None | Unset): True when an enrichment lookup failed: some ticker, decimals,
             marketPriceAda, aggregator or venue fields may be null or empty. No row is ever dropped for it, and such a list
             is not cached.
     """
 
-    rule_version: int | Unset = UNSET
-    includes: list[str] | Unset = UNSET
-    excludes: list[MarketDataExclusion] | Unset = UNSET
-    enrichment_degraded: bool | Unset = UNSET
+    rule_version: int | None | Unset = UNSET
+    includes: list[str] | None | Unset = UNSET
+    excludes: list[MarketDataExclusion] | None | Unset = UNSET
+    enrichment_degraded: bool | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        rule_version = self.rule_version
+        rule_version: int | None | Unset
+        if isinstance(self.rule_version, Unset):
+            rule_version = UNSET
+        else:
+            rule_version = self.rule_version
 
-        includes: list[str] | Unset = UNSET
-        if not isinstance(self.includes, Unset):
+        includes: list[str] | None | Unset
+        if isinstance(self.includes, Unset):
+            includes = UNSET
+        elif isinstance(self.includes, list):
             includes = self.includes
 
-        excludes: list[dict[str, Any]] | Unset = UNSET
-        if not isinstance(self.excludes, Unset):
-            excludes = []
-            for excludes_item_data in self.excludes:
-                excludes_item = excludes_item_data.to_dict()
-                excludes.append(excludes_item)
+        else:
+            includes = self.includes
 
-        enrichment_degraded = self.enrichment_degraded
+        excludes: list[dict[str, Any]] | None | Unset
+        if isinstance(self.excludes, Unset):
+            excludes = UNSET
+        elif isinstance(self.excludes, list):
+            excludes = []
+            for excludes_type_0_item_data in self.excludes:
+                excludes_type_0_item = excludes_type_0_item_data.to_dict()
+                excludes.append(excludes_type_0_item)
+
+        else:
+            excludes = self.excludes
+
+        enrichment_degraded: bool | None | Unset
+        if isinstance(self.enrichment_degraded, Unset):
+            enrichment_degraded = UNSET
+        else:
+            enrichment_degraded = self.enrichment_degraded
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -70,20 +88,63 @@ class MarketDataWalletTradesCoverage:
         from ..models.market_data_exclusion import MarketDataExclusion
 
         d = dict(src_dict)
-        rule_version = d.pop("ruleVersion", UNSET)
 
-        includes = cast(list[str], d.pop("includes", UNSET))
+        def _parse_rule_version(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
 
-        _excludes = d.pop("excludes", UNSET)
-        excludes: list[MarketDataExclusion] | Unset = UNSET
-        if _excludes is not UNSET:
-            excludes = []
-            for excludes_item_data in _excludes:
-                excludes_item = MarketDataExclusion.from_dict(excludes_item_data)
+        rule_version = _parse_rule_version(d.pop("ruleVersion", UNSET))
 
-                excludes.append(excludes_item)
+        def _parse_includes(data: object) -> list[str] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                includes_type_0 = cast(list[str], data)
 
-        enrichment_degraded = d.pop("enrichmentDegraded", UNSET)
+                return includes_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[str] | None | Unset, data)
+
+        includes = _parse_includes(d.pop("includes", UNSET))
+
+        def _parse_excludes(data: object) -> list[MarketDataExclusion] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                excludes_type_0 = []
+                _excludes_type_0 = data
+                for excludes_type_0_item_data in _excludes_type_0:
+                    excludes_type_0_item = MarketDataExclusion.from_dict(excludes_type_0_item_data)
+
+                    excludes_type_0.append(excludes_type_0_item)
+
+                return excludes_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[MarketDataExclusion] | None | Unset, data)
+
+        excludes = _parse_excludes(d.pop("excludes", UNSET))
+
+        def _parse_enrichment_degraded(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        enrichment_degraded = _parse_enrichment_degraded(d.pop("enrichmentDegraded", UNSET))
 
         market_data_wallet_trades_coverage = cls(
             rule_version=rule_version,

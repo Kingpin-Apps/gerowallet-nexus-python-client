@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -19,19 +19,24 @@ T = TypeVar("T", bound="MarketDataDatumSchema")
 class MarketDataDatumSchema:
     """
     Attributes:
-        fields (list[MarketDataDatumField] | Unset):
+        fields (list[MarketDataDatumField] | None | Unset):
     """
 
-    fields: list[MarketDataDatumField] | Unset = UNSET
+    fields: list[MarketDataDatumField] | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        fields: list[dict[str, Any]] | Unset = UNSET
-        if not isinstance(self.fields, Unset):
+        fields: list[dict[str, Any]] | None | Unset
+        if isinstance(self.fields, Unset):
+            fields = UNSET
+        elif isinstance(self.fields, list):
             fields = []
-            for fields_item_data in self.fields:
-                fields_item = fields_item_data.to_dict()
-                fields.append(fields_item)
+            for fields_type_0_item_data in self.fields:
+                fields_type_0_item = fields_type_0_item_data.to_dict()
+                fields.append(fields_type_0_item)
+
+        else:
+            fields = self.fields
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -46,14 +51,28 @@ class MarketDataDatumSchema:
         from ..models.market_data_datum_field import MarketDataDatumField
 
         d = dict(src_dict)
-        _fields = d.pop("fields", UNSET)
-        fields: list[MarketDataDatumField] | Unset = UNSET
-        if _fields is not UNSET:
-            fields = []
-            for fields_item_data in _fields:
-                fields_item = MarketDataDatumField.from_dict(fields_item_data)
 
-                fields.append(fields_item)
+        def _parse_fields(data: object) -> list[MarketDataDatumField] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                fields_type_0 = []
+                _fields_type_0 = data
+                for fields_type_0_item_data in _fields_type_0:
+                    fields_type_0_item = MarketDataDatumField.from_dict(fields_type_0_item_data)
+
+                    fields_type_0.append(fields_type_0_item)
+
+                return fields_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[MarketDataDatumField] | None | Unset, data)
+
+        fields = _parse_fields(d.pop("fields", UNSET))
 
         market_data_datum_schema = cls(
             fields=fields,

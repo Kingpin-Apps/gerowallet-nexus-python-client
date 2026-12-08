@@ -22,14 +22,14 @@ class Cancel:
     Attributes:
         change_address (str): The owning wallet's bech32 address
         order_inputs (list[UtxoRef]): The order UTxOs to cancel, from GET /api/realfi/orders
-        utxos (list[str] | Unset): Optional. The wallet's spendable UTxOs as CIP-30 TransactionUnspentOutput CBOR hex,
-            across all its addresses: 1-500, 900,000 hex characters in total at most. Omit to use the UTxOs at changeAddress
-            only.
+        utxos (list[str] | None | Unset): Optional. The wallet's spendable UTxOs as CIP-30 TransactionUnspentOutput CBOR
+            hex, across all its addresses: 1-500, 900,000 hex characters in total at most. Omit to use the UTxOs at
+            changeAddress only.
     """
 
     change_address: str
     order_inputs: list[UtxoRef]
-    utxos: list[str] | Unset = UNSET
+    utxos: list[str] | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -40,8 +40,13 @@ class Cancel:
             order_inputs_item = order_inputs_item_data.to_dict()
             order_inputs.append(order_inputs_item)
 
-        utxos: list[str] | Unset = UNSET
-        if not isinstance(self.utxos, Unset):
+        utxos: list[str] | None | Unset
+        if isinstance(self.utxos, Unset):
+            utxos = UNSET
+        elif isinstance(self.utxos, list):
+            utxos = self.utxos
+
+        else:
             utxos = self.utxos
 
         field_dict: dict[str, Any] = {}
@@ -71,7 +76,22 @@ class Cancel:
 
             order_inputs.append(order_inputs_item)
 
-        utxos = cast(list[str], d.pop("utxos", UNSET))
+        def _parse_utxos(data: object) -> list[str] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                utxos_type_0 = cast(list[str], data)
+
+                return utxos_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[str] | None | Unset, data)
+
+        utxos = _parse_utxos(d.pop("utxos", UNSET))
 
         cancel = cls(
             change_address=change_address,

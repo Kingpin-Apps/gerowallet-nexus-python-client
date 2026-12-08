@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -9,7 +9,7 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.market_data_currency_rate_response_rates import MarketDataCurrencyRateResponseRates
+    from ..models.market_data_currency_rate_response_rates_type_0 import MarketDataCurrencyRateResponseRatesType0
 
 
 T = TypeVar("T", bound="MarketDataCurrencyRateResponse")
@@ -19,32 +19,54 @@ T = TypeVar("T", bound="MarketDataCurrencyRateResponse")
 class MarketDataCurrencyRateResponse:
     """
     Attributes:
-        ada_usd (float | Unset):
-        ada_usd_24h (float | Unset):
-        ada_usd_7d (float | Unset):
-        ada_usd_30d (float | Unset):
-        rates (MarketDataCurrencyRateResponseRates | Unset):
+        ada_usd (float | None | Unset):
+        ada_usd_24h (float | None | Unset):
+        ada_usd_7d (float | None | Unset):
+        ada_usd_30d (float | None | Unset):
+        rates (MarketDataCurrencyRateResponseRatesType0 | None | Unset):
     """
 
-    ada_usd: float | Unset = UNSET
-    ada_usd_24h: float | Unset = UNSET
-    ada_usd_7d: float | Unset = UNSET
-    ada_usd_30d: float | Unset = UNSET
-    rates: MarketDataCurrencyRateResponseRates | Unset = UNSET
+    ada_usd: float | None | Unset = UNSET
+    ada_usd_24h: float | None | Unset = UNSET
+    ada_usd_7d: float | None | Unset = UNSET
+    ada_usd_30d: float | None | Unset = UNSET
+    rates: MarketDataCurrencyRateResponseRatesType0 | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        ada_usd = self.ada_usd
+        from ..models.market_data_currency_rate_response_rates_type_0 import MarketDataCurrencyRateResponseRatesType0
 
-        ada_usd_24h = self.ada_usd_24h
+        ada_usd: float | None | Unset
+        if isinstance(self.ada_usd, Unset):
+            ada_usd = UNSET
+        else:
+            ada_usd = self.ada_usd
 
-        ada_usd_7d = self.ada_usd_7d
+        ada_usd_24h: float | None | Unset
+        if isinstance(self.ada_usd_24h, Unset):
+            ada_usd_24h = UNSET
+        else:
+            ada_usd_24h = self.ada_usd_24h
 
-        ada_usd_30d = self.ada_usd_30d
+        ada_usd_7d: float | None | Unset
+        if isinstance(self.ada_usd_7d, Unset):
+            ada_usd_7d = UNSET
+        else:
+            ada_usd_7d = self.ada_usd_7d
 
-        rates: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.rates, Unset):
+        ada_usd_30d: float | None | Unset
+        if isinstance(self.ada_usd_30d, Unset):
+            ada_usd_30d = UNSET
+        else:
+            ada_usd_30d = self.ada_usd_30d
+
+        rates: dict[str, Any] | None | Unset
+        if isinstance(self.rates, Unset):
+            rates = UNSET
+        elif isinstance(self.rates, MarketDataCurrencyRateResponseRatesType0):
             rates = self.rates.to_dict()
+        else:
+            rates = self.rates
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -64,23 +86,62 @@ class MarketDataCurrencyRateResponse:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.market_data_currency_rate_response_rates import MarketDataCurrencyRateResponseRates
+        from ..models.market_data_currency_rate_response_rates_type_0 import MarketDataCurrencyRateResponseRatesType0
 
         d = dict(src_dict)
-        ada_usd = d.pop("adaUsd", UNSET)
 
-        ada_usd_24h = d.pop("adaUsd24H", UNSET)
+        def _parse_ada_usd(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
 
-        ada_usd_7d = d.pop("adaUsd7D", UNSET)
+        ada_usd = _parse_ada_usd(d.pop("adaUsd", UNSET))
 
-        ada_usd_30d = d.pop("adaUsd30D", UNSET)
+        def _parse_ada_usd_24h(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
 
-        _rates = d.pop("rates", UNSET)
-        rates: MarketDataCurrencyRateResponseRates | Unset
-        if isinstance(_rates, Unset):
-            rates = UNSET
-        else:
-            rates = MarketDataCurrencyRateResponseRates.from_dict(_rates)
+        ada_usd_24h = _parse_ada_usd_24h(d.pop("adaUsd24H", UNSET))
+
+        def _parse_ada_usd_7d(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
+
+        ada_usd_7d = _parse_ada_usd_7d(d.pop("adaUsd7D", UNSET))
+
+        def _parse_ada_usd_30d(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
+
+        ada_usd_30d = _parse_ada_usd_30d(d.pop("adaUsd30D", UNSET))
+
+        def _parse_rates(data: object) -> MarketDataCurrencyRateResponseRatesType0 | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                rates_type_0 = MarketDataCurrencyRateResponseRatesType0.from_dict(data)
+
+                return rates_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(MarketDataCurrencyRateResponseRatesType0 | None | Unset, data)
+
+        rates = _parse_rates(d.pop("rates", UNSET))
 
         market_data_currency_rate_response = cls(
             ada_usd=ada_usd,

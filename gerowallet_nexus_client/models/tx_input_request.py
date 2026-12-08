@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -22,21 +22,21 @@ class TxInputRequest:
         tx_hash (str):
         address (str):
         lovelace (str):
-        output_index (int | Unset):
-        assets (list[TxAssetRequest] | Unset):
-        data_hash (str | Unset):
-        inline_datum (str | Unset):
-        reference_script_hash (str | Unset):
+        output_index (int | None | Unset):
+        assets (list[TxAssetRequest] | None | Unset):
+        data_hash (None | str | Unset):
+        inline_datum (None | str | Unset):
+        reference_script_hash (None | str | Unset):
     """
 
     tx_hash: str
     address: str
     lovelace: str
-    output_index: int | Unset = UNSET
-    assets: list[TxAssetRequest] | Unset = UNSET
-    data_hash: str | Unset = UNSET
-    inline_datum: str | Unset = UNSET
-    reference_script_hash: str | Unset = UNSET
+    output_index: int | None | Unset = UNSET
+    assets: list[TxAssetRequest] | None | Unset = UNSET
+    data_hash: None | str | Unset = UNSET
+    inline_datum: None | str | Unset = UNSET
+    reference_script_hash: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -46,20 +46,41 @@ class TxInputRequest:
 
         lovelace = self.lovelace
 
-        output_index = self.output_index
+        output_index: int | None | Unset
+        if isinstance(self.output_index, Unset):
+            output_index = UNSET
+        else:
+            output_index = self.output_index
 
-        assets: list[dict[str, Any]] | Unset = UNSET
-        if not isinstance(self.assets, Unset):
+        assets: list[dict[str, Any]] | None | Unset
+        if isinstance(self.assets, Unset):
+            assets = UNSET
+        elif isinstance(self.assets, list):
             assets = []
-            for assets_item_data in self.assets:
-                assets_item = assets_item_data.to_dict()
-                assets.append(assets_item)
+            for assets_type_0_item_data in self.assets:
+                assets_type_0_item = assets_type_0_item_data.to_dict()
+                assets.append(assets_type_0_item)
 
-        data_hash = self.data_hash
+        else:
+            assets = self.assets
 
-        inline_datum = self.inline_datum
+        data_hash: None | str | Unset
+        if isinstance(self.data_hash, Unset):
+            data_hash = UNSET
+        else:
+            data_hash = self.data_hash
 
-        reference_script_hash = self.reference_script_hash
+        inline_datum: None | str | Unset
+        if isinstance(self.inline_datum, Unset):
+            inline_datum = UNSET
+        else:
+            inline_datum = self.inline_datum
+
+        reference_script_hash: None | str | Unset
+        if isinstance(self.reference_script_hash, Unset):
+            reference_script_hash = UNSET
+        else:
+            reference_script_hash = self.reference_script_hash
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -94,22 +115,63 @@ class TxInputRequest:
 
         lovelace = d.pop("lovelace")
 
-        output_index = d.pop("outputIndex", UNSET)
+        def _parse_output_index(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
 
-        _assets = d.pop("assets", UNSET)
-        assets: list[TxAssetRequest] | Unset = UNSET
-        if _assets is not UNSET:
-            assets = []
-            for assets_item_data in _assets:
-                assets_item = TxAssetRequest.from_dict(assets_item_data)
+        output_index = _parse_output_index(d.pop("outputIndex", UNSET))
 
-                assets.append(assets_item)
+        def _parse_assets(data: object) -> list[TxAssetRequest] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                assets_type_0 = []
+                _assets_type_0 = data
+                for assets_type_0_item_data in _assets_type_0:
+                    assets_type_0_item = TxAssetRequest.from_dict(assets_type_0_item_data)
 
-        data_hash = d.pop("dataHash", UNSET)
+                    assets_type_0.append(assets_type_0_item)
 
-        inline_datum = d.pop("inlineDatum", UNSET)
+                return assets_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[TxAssetRequest] | None | Unset, data)
 
-        reference_script_hash = d.pop("referenceScriptHash", UNSET)
+        assets = _parse_assets(d.pop("assets", UNSET))
+
+        def _parse_data_hash(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        data_hash = _parse_data_hash(d.pop("dataHash", UNSET))
+
+        def _parse_inline_datum(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        inline_datum = _parse_inline_datum(d.pop("inlineDatum", UNSET))
+
+        def _parse_reference_script_hash(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        reference_script_hash = _parse_reference_script_hash(d.pop("referenceScriptHash", UNSET))
 
         tx_input_request = cls(
             tx_hash=tx_hash,

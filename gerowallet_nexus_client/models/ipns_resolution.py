@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -15,18 +15,26 @@ T = TypeVar("T", bound="IpnsResolution")
 class IpnsResolution:
     """
     Attributes:
-        name (str | Unset):
-        cid (str | Unset):
+        name (None | str | Unset):
+        cid (None | str | Unset):
     """
 
-    name: str | Unset = UNSET
-    cid: str | Unset = UNSET
+    name: None | str | Unset = UNSET
+    cid: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        name = self.name
+        name: None | str | Unset
+        if isinstance(self.name, Unset):
+            name = UNSET
+        else:
+            name = self.name
 
-        cid = self.cid
+        cid: None | str | Unset
+        if isinstance(self.cid, Unset):
+            cid = UNSET
+        else:
+            cid = self.cid
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -41,9 +49,24 @@ class IpnsResolution:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        name = d.pop("name", UNSET)
 
-        cid = d.pop("cid", UNSET)
+        def _parse_name(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        name = _parse_name(d.pop("name", UNSET))
+
+        def _parse_cid(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        cid = _parse_cid(d.pop("cid", UNSET))
 
         ipns_resolution = cls(
             name=name,

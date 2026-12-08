@@ -6,11 +6,11 @@ from typing import Any, TypeVar, cast
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-T = TypeVar("T", bound="MarketDataSparklinesResponseData")
+T = TypeVar("T", bound="MarketDataSparklinesResponseDataType0")
 
 
 @_attrs_define
-class MarketDataSparklinesResponseData:
+class MarketDataSparklinesResponseDataType0:
     additional_properties: dict[str, list[float]] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -24,7 +24,7 @@ class MarketDataSparklinesResponseData:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        market_data_sparklines_response_data = cls()
+        market_data_sparklines_response_data_type_0 = cls()
 
         additional_properties = {}
         for prop_name, prop_dict in d.items():
@@ -32,8 +32,8 @@ class MarketDataSparklinesResponseData:
 
             additional_properties[prop_name] = additional_property
 
-        market_data_sparklines_response_data.additional_properties = additional_properties
-        return market_data_sparklines_response_data
+        market_data_sparklines_response_data_type_0.additional_properties = additional_properties
+        return market_data_sparklines_response_data_type_0
 
     @property
     def additional_keys(self) -> list[str]:

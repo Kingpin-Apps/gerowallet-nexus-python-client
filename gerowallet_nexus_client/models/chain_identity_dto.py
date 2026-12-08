@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -15,22 +15,34 @@ T = TypeVar("T", bound="ChainIdentityDto")
 class ChainIdentityDto:
     """
     Attributes:
-        network (str | Unset):
-        chain_generation (int | Unset):
-        genesis_hash (str | Unset):
+        network (None | str | Unset):
+        chain_generation (int | None | Unset):
+        genesis_hash (None | str | Unset):
     """
 
-    network: str | Unset = UNSET
-    chain_generation: int | Unset = UNSET
-    genesis_hash: str | Unset = UNSET
+    network: None | str | Unset = UNSET
+    chain_generation: int | None | Unset = UNSET
+    genesis_hash: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        network = self.network
+        network: None | str | Unset
+        if isinstance(self.network, Unset):
+            network = UNSET
+        else:
+            network = self.network
 
-        chain_generation = self.chain_generation
+        chain_generation: int | None | Unset
+        if isinstance(self.chain_generation, Unset):
+            chain_generation = UNSET
+        else:
+            chain_generation = self.chain_generation
 
-        genesis_hash = self.genesis_hash
+        genesis_hash: None | str | Unset
+        if isinstance(self.genesis_hash, Unset):
+            genesis_hash = UNSET
+        else:
+            genesis_hash = self.genesis_hash
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -47,11 +59,33 @@ class ChainIdentityDto:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        network = d.pop("network", UNSET)
 
-        chain_generation = d.pop("chain_generation", UNSET)
+        def _parse_network(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        genesis_hash = d.pop("genesis_hash", UNSET)
+        network = _parse_network(d.pop("network", UNSET))
+
+        def _parse_chain_generation(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        chain_generation = _parse_chain_generation(d.pop("chain_generation", UNSET))
+
+        def _parse_genesis_hash(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        genesis_hash = _parse_genesis_hash(d.pop("genesis_hash", UNSET))
 
         chain_identity_dto = cls(
             network=network,

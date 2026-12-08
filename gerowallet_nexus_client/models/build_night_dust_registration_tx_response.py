@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -15,22 +15,34 @@ T = TypeVar("T", bound="BuildNightDustRegistrationTxResponse")
 class BuildNightDustRegistrationTxResponse:
     """
     Attributes:
-        unproven_tx_hex (str | Unset):
-        tx_hash (str | Unset):
-        signature_payload_hex (str | Unset):
+        unproven_tx_hex (None | str | Unset):
+        tx_hash (None | str | Unset):
+        signature_payload_hex (None | str | Unset):
     """
 
-    unproven_tx_hex: str | Unset = UNSET
-    tx_hash: str | Unset = UNSET
-    signature_payload_hex: str | Unset = UNSET
+    unproven_tx_hex: None | str | Unset = UNSET
+    tx_hash: None | str | Unset = UNSET
+    signature_payload_hex: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        unproven_tx_hex = self.unproven_tx_hex
+        unproven_tx_hex: None | str | Unset
+        if isinstance(self.unproven_tx_hex, Unset):
+            unproven_tx_hex = UNSET
+        else:
+            unproven_tx_hex = self.unproven_tx_hex
 
-        tx_hash = self.tx_hash
+        tx_hash: None | str | Unset
+        if isinstance(self.tx_hash, Unset):
+            tx_hash = UNSET
+        else:
+            tx_hash = self.tx_hash
 
-        signature_payload_hex = self.signature_payload_hex
+        signature_payload_hex: None | str | Unset
+        if isinstance(self.signature_payload_hex, Unset):
+            signature_payload_hex = UNSET
+        else:
+            signature_payload_hex = self.signature_payload_hex
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -47,11 +59,33 @@ class BuildNightDustRegistrationTxResponse:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        unproven_tx_hex = d.pop("unproven_tx_hex", UNSET)
 
-        tx_hash = d.pop("tx_hash", UNSET)
+        def _parse_unproven_tx_hex(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        signature_payload_hex = d.pop("signature_payload_hex", UNSET)
+        unproven_tx_hex = _parse_unproven_tx_hex(d.pop("unproven_tx_hex", UNSET))
+
+        def _parse_tx_hash(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        tx_hash = _parse_tx_hash(d.pop("tx_hash", UNSET))
+
+        def _parse_signature_payload_hex(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        signature_payload_hex = _parse_signature_payload_hex(d.pop("signature_payload_hex", UNSET))
 
         build_night_dust_registration_tx_response = cls(
             unproven_tx_hex=unproven_tx_hex,

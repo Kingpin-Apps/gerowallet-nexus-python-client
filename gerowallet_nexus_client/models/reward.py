@@ -15,24 +15,36 @@ T = TypeVar("T", bound="Reward")
 class Reward:
     """
     Attributes:
-        earned_epoch (int | Unset): The epoch the reward was earned in
-        spendable_epoch (int | Unset): The epoch it landed in the reward account
-        reward_type (str | Unset): member, leader, refund, ... as the chain records it
+        earned_epoch (int | None | Unset): The epoch the reward was earned in
+        spendable_epoch (int | None | Unset): The epoch it landed in the reward account
+        reward_type (None | str | Unset): member, leader, refund, ... as the chain records it
         pool_id (None | str | Unset): The pool it came from, or null
     """
 
-    earned_epoch: int | Unset = UNSET
-    spendable_epoch: int | Unset = UNSET
-    reward_type: str | Unset = UNSET
+    earned_epoch: int | None | Unset = UNSET
+    spendable_epoch: int | None | Unset = UNSET
+    reward_type: None | str | Unset = UNSET
     pool_id: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        earned_epoch = self.earned_epoch
+        earned_epoch: int | None | Unset
+        if isinstance(self.earned_epoch, Unset):
+            earned_epoch = UNSET
+        else:
+            earned_epoch = self.earned_epoch
 
-        spendable_epoch = self.spendable_epoch
+        spendable_epoch: int | None | Unset
+        if isinstance(self.spendable_epoch, Unset):
+            spendable_epoch = UNSET
+        else:
+            spendable_epoch = self.spendable_epoch
 
-        reward_type = self.reward_type
+        reward_type: None | str | Unset
+        if isinstance(self.reward_type, Unset):
+            reward_type = UNSET
+        else:
+            reward_type = self.reward_type
 
         pool_id: None | str | Unset
         if isinstance(self.pool_id, Unset):
@@ -57,11 +69,33 @@ class Reward:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        earned_epoch = d.pop("earnedEpoch", UNSET)
 
-        spendable_epoch = d.pop("spendableEpoch", UNSET)
+        def _parse_earned_epoch(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
 
-        reward_type = d.pop("rewardType", UNSET)
+        earned_epoch = _parse_earned_epoch(d.pop("earnedEpoch", UNSET))
+
+        def _parse_spendable_epoch(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        spendable_epoch = _parse_spendable_epoch(d.pop("spendableEpoch", UNSET))
+
+        def _parse_reward_type(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        reward_type = _parse_reward_type(d.pop("rewardType", UNSET))
 
         def _parse_pool_id(data: object) -> None | str | Unset:
             if data is None:

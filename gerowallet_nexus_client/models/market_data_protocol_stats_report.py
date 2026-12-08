@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -19,37 +19,60 @@ T = TypeVar("T", bound="MarketDataProtocolStatsReport")
 class MarketDataProtocolStatsReport:
     """
     Attributes:
-        window (str | Unset):
-        from_ (int | Unset):
-        to (int | Unset):
-        total (MarketDataProtocolStats | Unset):
-        protocols (list[MarketDataProtocolStats] | Unset):
+        window (None | str | Unset):
+        from_ (int | None | Unset):
+        to (int | None | Unset):
+        total (MarketDataProtocolStats | None | Unset):
+        protocols (list[MarketDataProtocolStats] | None | Unset):
     """
 
-    window: str | Unset = UNSET
-    from_: int | Unset = UNSET
-    to: int | Unset = UNSET
-    total: MarketDataProtocolStats | Unset = UNSET
-    protocols: list[MarketDataProtocolStats] | Unset = UNSET
+    window: None | str | Unset = UNSET
+    from_: int | None | Unset = UNSET
+    to: int | None | Unset = UNSET
+    total: MarketDataProtocolStats | None | Unset = UNSET
+    protocols: list[MarketDataProtocolStats] | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        window = self.window
+        from ..models.market_data_protocol_stats import MarketDataProtocolStats
 
-        from_ = self.from_
+        window: None | str | Unset
+        if isinstance(self.window, Unset):
+            window = UNSET
+        else:
+            window = self.window
 
-        to = self.to
+        from_: int | None | Unset
+        if isinstance(self.from_, Unset):
+            from_ = UNSET
+        else:
+            from_ = self.from_
 
-        total: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.total, Unset):
+        to: int | None | Unset
+        if isinstance(self.to, Unset):
+            to = UNSET
+        else:
+            to = self.to
+
+        total: dict[str, Any] | None | Unset
+        if isinstance(self.total, Unset):
+            total = UNSET
+        elif isinstance(self.total, MarketDataProtocolStats):
             total = self.total.to_dict()
+        else:
+            total = self.total
 
-        protocols: list[dict[str, Any]] | Unset = UNSET
-        if not isinstance(self.protocols, Unset):
+        protocols: list[dict[str, Any]] | None | Unset
+        if isinstance(self.protocols, Unset):
+            protocols = UNSET
+        elif isinstance(self.protocols, list):
             protocols = []
-            for protocols_item_data in self.protocols:
-                protocols_item = protocols_item_data.to_dict()
-                protocols.append(protocols_item)
+            for protocols_type_0_item_data in self.protocols:
+                protocols_type_0_item = protocols_type_0_item_data.to_dict()
+                protocols.append(protocols_type_0_item)
+
+        else:
+            protocols = self.protocols
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -72,27 +95,72 @@ class MarketDataProtocolStatsReport:
         from ..models.market_data_protocol_stats import MarketDataProtocolStats
 
         d = dict(src_dict)
-        window = d.pop("window", UNSET)
 
-        from_ = d.pop("from", UNSET)
+        def _parse_window(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        to = d.pop("to", UNSET)
+        window = _parse_window(d.pop("window", UNSET))
 
-        _total = d.pop("total", UNSET)
-        total: MarketDataProtocolStats | Unset
-        if isinstance(_total, Unset):
-            total = UNSET
-        else:
-            total = MarketDataProtocolStats.from_dict(_total)
+        def _parse_from_(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
 
-        _protocols = d.pop("protocols", UNSET)
-        protocols: list[MarketDataProtocolStats] | Unset = UNSET
-        if _protocols is not UNSET:
-            protocols = []
-            for protocols_item_data in _protocols:
-                protocols_item = MarketDataProtocolStats.from_dict(protocols_item_data)
+        from_ = _parse_from_(d.pop("from", UNSET))
 
-                protocols.append(protocols_item)
+        def _parse_to(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        to = _parse_to(d.pop("to", UNSET))
+
+        def _parse_total(data: object) -> MarketDataProtocolStats | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                total_type_0 = MarketDataProtocolStats.from_dict(data)
+
+                return total_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(MarketDataProtocolStats | None | Unset, data)
+
+        total = _parse_total(d.pop("total", UNSET))
+
+        def _parse_protocols(data: object) -> list[MarketDataProtocolStats] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                protocols_type_0 = []
+                _protocols_type_0 = data
+                for protocols_type_0_item_data in _protocols_type_0:
+                    protocols_type_0_item = MarketDataProtocolStats.from_dict(protocols_type_0_item_data)
+
+                    protocols_type_0.append(protocols_type_0_item)
+
+                return protocols_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[MarketDataProtocolStats] | None | Unset, data)
+
+        protocols = _parse_protocols(d.pop("protocols", UNSET))
 
         market_data_protocol_stats_report = cls(
             window=window,

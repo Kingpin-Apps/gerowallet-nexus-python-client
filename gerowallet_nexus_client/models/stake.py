@@ -19,17 +19,17 @@ class Stake:
         change_address (str): The staking wallet's bech32 address. Funds the order, receives change, and is the only key
             that can sign the result.
         amount (str): USDr to stake, smallest unit Example: 100000000.
-        slippage_tolerance_bps (str | Unset): Optional slippage tolerance in basis points. Omit to take the SDK's
+        slippage_tolerance_bps (None | str | Unset): Optional slippage tolerance in basis points. Omit to take the SDK's
             default. Example: 50.
-        utxos (list[str] | Unset): Optional. The wallet's spendable UTxOs as CIP-30 TransactionUnspentOutput CBOR hex,
-            across all its addresses: 1-500, 900,000 hex characters in total at most. Omit to use the UTxOs at changeAddress
-            only.
+        utxos (list[str] | None | Unset): Optional. The wallet's spendable UTxOs as CIP-30 TransactionUnspentOutput CBOR
+            hex, across all its addresses: 1-500, 900,000 hex characters in total at most. Omit to use the UTxOs at
+            changeAddress only.
     """
 
     change_address: str
     amount: str
-    slippage_tolerance_bps: str | Unset = UNSET
-    utxos: list[str] | Unset = UNSET
+    slippage_tolerance_bps: None | str | Unset = UNSET
+    utxos: list[str] | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -37,10 +37,19 @@ class Stake:
 
         amount = self.amount
 
-        slippage_tolerance_bps = self.slippage_tolerance_bps
+        slippage_tolerance_bps: None | str | Unset
+        if isinstance(self.slippage_tolerance_bps, Unset):
+            slippage_tolerance_bps = UNSET
+        else:
+            slippage_tolerance_bps = self.slippage_tolerance_bps
 
-        utxos: list[str] | Unset = UNSET
-        if not isinstance(self.utxos, Unset):
+        utxos: list[str] | None | Unset
+        if isinstance(self.utxos, Unset):
+            utxos = UNSET
+        elif isinstance(self.utxos, list):
+            utxos = self.utxos
+
+        else:
             utxos = self.utxos
 
         field_dict: dict[str, Any] = {}
@@ -65,9 +74,31 @@ class Stake:
 
         amount = d.pop("amount")
 
-        slippage_tolerance_bps = d.pop("slippageToleranceBps", UNSET)
+        def _parse_slippage_tolerance_bps(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        utxos = cast(list[str], d.pop("utxos", UNSET))
+        slippage_tolerance_bps = _parse_slippage_tolerance_bps(d.pop("slippageToleranceBps", UNSET))
+
+        def _parse_utxos(data: object) -> list[str] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                utxos_type_0 = cast(list[str], data)
+
+                return utxos_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[str] | None | Unset, data)
+
+        utxos = _parse_utxos(d.pop("utxos", UNSET))
 
         stake = cls(
             change_address=change_address,

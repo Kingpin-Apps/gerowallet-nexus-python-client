@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -18,28 +18,44 @@ class MarketDataTokenSunsetNotice:
     aggregator no longer quotes buying the token; selling stays open.
 
         Attributes:
-            sunset_at (datetime.datetime | Unset): When the issuer stops supporting the token (UTC).
-            notice (str | Unset): One-line notice for holders.
-            url (str | Unset): Where holders redeem or read more.
-            wound_down (bool | Unset): True once sunsetAt has passed.
+            sunset_at (datetime.datetime | None | Unset): When the issuer stops supporting the token (UTC).
+            notice (None | str | Unset): One-line notice for holders.
+            url (None | str | Unset): Where holders redeem or read more.
+            wound_down (bool | None | Unset): True once sunsetAt has passed.
     """
 
-    sunset_at: datetime.datetime | Unset = UNSET
-    notice: str | Unset = UNSET
-    url: str | Unset = UNSET
-    wound_down: bool | Unset = UNSET
+    sunset_at: datetime.datetime | None | Unset = UNSET
+    notice: None | str | Unset = UNSET
+    url: None | str | Unset = UNSET
+    wound_down: bool | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        sunset_at: str | Unset = UNSET
-        if not isinstance(self.sunset_at, Unset):
+        sunset_at: None | str | Unset
+        if isinstance(self.sunset_at, Unset):
+            sunset_at = UNSET
+        elif isinstance(self.sunset_at, datetime.datetime):
             sunset_at = self.sunset_at.isoformat()
+        else:
+            sunset_at = self.sunset_at
 
-        notice = self.notice
+        notice: None | str | Unset
+        if isinstance(self.notice, Unset):
+            notice = UNSET
+        else:
+            notice = self.notice
 
-        url = self.url
+        url: None | str | Unset
+        if isinstance(self.url, Unset):
+            url = UNSET
+        else:
+            url = self.url
 
-        wound_down = self.wound_down
+        wound_down: bool | None | Unset
+        if isinstance(self.wound_down, Unset):
+            wound_down = UNSET
+        else:
+            wound_down = self.wound_down
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -58,18 +74,50 @@ class MarketDataTokenSunsetNotice:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        _sunset_at = d.pop("sunsetAt", UNSET)
-        sunset_at: datetime.datetime | Unset
-        if isinstance(_sunset_at, Unset):
-            sunset_at = UNSET
-        else:
-            sunset_at = datetime.datetime.fromisoformat(_sunset_at)
 
-        notice = d.pop("notice", UNSET)
+        def _parse_sunset_at(data: object) -> datetime.datetime | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                sunset_at_type_0 = datetime.datetime.fromisoformat(data)
 
-        url = d.pop("url", UNSET)
+                return sunset_at_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(datetime.datetime | None | Unset, data)
 
-        wound_down = d.pop("woundDown", UNSET)
+        sunset_at = _parse_sunset_at(d.pop("sunsetAt", UNSET))
+
+        def _parse_notice(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        notice = _parse_notice(d.pop("notice", UNSET))
+
+        def _parse_url(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        url = _parse_url(d.pop("url", UNSET))
+
+        def _parse_wound_down(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        wound_down = _parse_wound_down(d.pop("woundDown", UNSET))
 
         market_data_token_sunset_notice = cls(
             sunset_at=sunset_at,

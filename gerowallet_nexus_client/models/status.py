@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -16,26 +16,42 @@ class Status:
     """UTxO confirmation status
 
     Attributes:
-        confirmed (bool | Unset):
-        block_height (int | Unset):
-        block_hash (str | Unset):
-        block_time (int | Unset):
+        confirmed (bool | None | Unset):
+        block_height (int | None | Unset):
+        block_hash (None | str | Unset):
+        block_time (int | None | Unset):
     """
 
-    confirmed: bool | Unset = UNSET
-    block_height: int | Unset = UNSET
-    block_hash: str | Unset = UNSET
-    block_time: int | Unset = UNSET
+    confirmed: bool | None | Unset = UNSET
+    block_height: int | None | Unset = UNSET
+    block_hash: None | str | Unset = UNSET
+    block_time: int | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        confirmed = self.confirmed
+        confirmed: bool | None | Unset
+        if isinstance(self.confirmed, Unset):
+            confirmed = UNSET
+        else:
+            confirmed = self.confirmed
 
-        block_height = self.block_height
+        block_height: int | None | Unset
+        if isinstance(self.block_height, Unset):
+            block_height = UNSET
+        else:
+            block_height = self.block_height
 
-        block_hash = self.block_hash
+        block_hash: None | str | Unset
+        if isinstance(self.block_hash, Unset):
+            block_hash = UNSET
+        else:
+            block_hash = self.block_hash
 
-        block_time = self.block_time
+        block_time: int | None | Unset
+        if isinstance(self.block_time, Unset):
+            block_time = UNSET
+        else:
+            block_time = self.block_time
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -54,13 +70,42 @@ class Status:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        confirmed = d.pop("confirmed", UNSET)
 
-        block_height = d.pop("blockHeight", UNSET)
+        def _parse_confirmed(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
 
-        block_hash = d.pop("blockHash", UNSET)
+        confirmed = _parse_confirmed(d.pop("confirmed", UNSET))
 
-        block_time = d.pop("blockTime", UNSET)
+        def _parse_block_height(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        block_height = _parse_block_height(d.pop("blockHeight", UNSET))
+
+        def _parse_block_hash(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        block_hash = _parse_block_hash(d.pop("blockHash", UNSET))
+
+        def _parse_block_time(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        block_time = _parse_block_time(d.pop("blockTime", UNSET))
 
         status = cls(
             confirmed=confirmed,

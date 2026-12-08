@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -18,39 +18,55 @@ class ReferenceScriptDto:
     exactly as the ledger hashes it, so blake2b-224(language tag || bytes) equals `hash`.
 
         Attributes:
-            hash_ (str | Unset): Script hash (hex, 28 bytes).
-            size (int | Unset): Length of `bytes` in bytes. For Plutus scripts this is the serialised size (Blockfrost
-                `serialised_size`, Koios `size`), the figure the Conway reference-script fee is charged on. Null when `bytes` is
-                null. Example: 14.
+            hash_ (None | str | Unset): Script hash (hex, 28 bytes).
+            size (int | None | Unset): Length of `bytes` in bytes. For Plutus scripts this is the serialised size
+                (Blockfrost `serialised_size`, Koios `size`), the figure the Conway reference-script fee is charged on. Null
+                when `bytes` is null. Example: 14.
             type_ (ReferenceScriptDtoType | Unset): Script language.
-            bytes_ (str | Unset): Script bytes (hex) exactly as the ledger hashes them. Plutus: the serialised script, a
-                single CBOR byte string around the flat-encoded program; the same bytes as Koios `reference_script.bytes` and
-                Blockfrost `/scripts/{hash}/cbor`. Native: the native-script CBOR. cardano-client-lib's `PlutusScript.cborHex`
-                and cardano-cli text envelopes take one more CBOR byte-string layer around a Plutus script. Null when the bytes
-                cannot be produced in this form or do not hash to `hash`, which is still given. Example:
-                4d01000033222220051200120011.
-            value (Any | Unset):
+            bytes_ (None | str | Unset): Script bytes (hex) exactly as the ledger hashes them. Plutus: the serialised
+                script, a single CBOR byte string around the flat-encoded program; the same bytes as Koios
+                `reference_script.bytes` and Blockfrost `/scripts/{hash}/cbor`. Native: the native-script CBOR. cardano-client-
+                lib's `PlutusScript.cborHex` and cardano-cli text envelopes take one more CBOR byte-string layer around a Plutus
+                script. Null when the bytes cannot be produced in this form or do not hash to `hash`, which is still given.
+                Example: 4d01000033222220051200120011.
+            value (Any | None | Unset): Always null.
     """
 
-    hash_: str | Unset = UNSET
-    size: int | Unset = UNSET
+    hash_: None | str | Unset = UNSET
+    size: int | None | Unset = UNSET
     type_: ReferenceScriptDtoType | Unset = UNSET
-    bytes_: str | Unset = UNSET
-    value: Any | Unset = UNSET
+    bytes_: None | str | Unset = UNSET
+    value: Any | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        hash_ = self.hash_
+        hash_: None | str | Unset
+        if isinstance(self.hash_, Unset):
+            hash_ = UNSET
+        else:
+            hash_ = self.hash_
 
-        size = self.size
+        size: int | None | Unset
+        if isinstance(self.size, Unset):
+            size = UNSET
+        else:
+            size = self.size
 
         type_: str | Unset = UNSET
         if not isinstance(self.type_, Unset):
             type_ = self.type_.value
 
-        bytes_ = self.bytes_
+        bytes_: None | str | Unset
+        if isinstance(self.bytes_, Unset):
+            bytes_ = UNSET
+        else:
+            bytes_ = self.bytes_
 
-        value = self.value
+        value: Any | None | Unset
+        if isinstance(self.value, Unset):
+            value = UNSET
+        else:
+            value = self.value
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -71,9 +87,24 @@ class ReferenceScriptDto:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        hash_ = d.pop("hash", UNSET)
 
-        size = d.pop("size", UNSET)
+        def _parse_hash_(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        hash_ = _parse_hash_(d.pop("hash", UNSET))
+
+        def _parse_size(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        size = _parse_size(d.pop("size", UNSET))
 
         _type_ = d.pop("type", UNSET)
         type_: ReferenceScriptDtoType | Unset
@@ -82,9 +113,23 @@ class ReferenceScriptDto:
         else:
             type_ = ReferenceScriptDtoType(_type_)
 
-        bytes_ = d.pop("bytes", UNSET)
+        def _parse_bytes_(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        value = d.pop("value", UNSET)
+        bytes_ = _parse_bytes_(d.pop("bytes", UNSET))
+
+        def _parse_value(data: object) -> Any | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(Any | None | Unset, data)
+
+        value = _parse_value(d.pop("value", UNSET))
 
         reference_script_dto = cls(
             hash_=hash_,

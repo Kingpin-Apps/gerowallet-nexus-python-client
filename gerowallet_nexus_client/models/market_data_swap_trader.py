@@ -15,39 +15,68 @@ T = TypeVar("T", bound="MarketDataSwapTrader")
 class MarketDataSwapTrader:
     """
     Attributes:
-        stake_address (str | Unset):
-        payment_credential (str | Unset):
-        payment_credential_type (str | Unset):
-        address (str | Unset):
-        source (str | Unset):
-        confidence (str | Unset):
-        flags (list[str] | Unset):
+        stake_address (None | str | Unset):
+        payment_credential (None | str | Unset):
+        payment_credential_type (None | str | Unset):
+        address (None | str | Unset):
+        source (None | str | Unset):
+        confidence (None | str | Unset):
+        flags (list[str] | None | Unset):
     """
 
-    stake_address: str | Unset = UNSET
-    payment_credential: str | Unset = UNSET
-    payment_credential_type: str | Unset = UNSET
-    address: str | Unset = UNSET
-    source: str | Unset = UNSET
-    confidence: str | Unset = UNSET
-    flags: list[str] | Unset = UNSET
+    stake_address: None | str | Unset = UNSET
+    payment_credential: None | str | Unset = UNSET
+    payment_credential_type: None | str | Unset = UNSET
+    address: None | str | Unset = UNSET
+    source: None | str | Unset = UNSET
+    confidence: None | str | Unset = UNSET
+    flags: list[str] | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        stake_address = self.stake_address
+        stake_address: None | str | Unset
+        if isinstance(self.stake_address, Unset):
+            stake_address = UNSET
+        else:
+            stake_address = self.stake_address
 
-        payment_credential = self.payment_credential
+        payment_credential: None | str | Unset
+        if isinstance(self.payment_credential, Unset):
+            payment_credential = UNSET
+        else:
+            payment_credential = self.payment_credential
 
-        payment_credential_type = self.payment_credential_type
+        payment_credential_type: None | str | Unset
+        if isinstance(self.payment_credential_type, Unset):
+            payment_credential_type = UNSET
+        else:
+            payment_credential_type = self.payment_credential_type
 
-        address = self.address
+        address: None | str | Unset
+        if isinstance(self.address, Unset):
+            address = UNSET
+        else:
+            address = self.address
 
-        source = self.source
+        source: None | str | Unset
+        if isinstance(self.source, Unset):
+            source = UNSET
+        else:
+            source = self.source
 
-        confidence = self.confidence
+        confidence: None | str | Unset
+        if isinstance(self.confidence, Unset):
+            confidence = UNSET
+        else:
+            confidence = self.confidence
 
-        flags: list[str] | Unset = UNSET
-        if not isinstance(self.flags, Unset):
+        flags: list[str] | None | Unset
+        if isinstance(self.flags, Unset):
+            flags = UNSET
+        elif isinstance(self.flags, list):
+            flags = self.flags
+
+        else:
             flags = self.flags
 
         field_dict: dict[str, Any] = {}
@@ -73,19 +102,77 @@ class MarketDataSwapTrader:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        stake_address = d.pop("stakeAddress", UNSET)
 
-        payment_credential = d.pop("paymentCredential", UNSET)
+        def _parse_stake_address(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        payment_credential_type = d.pop("paymentCredentialType", UNSET)
+        stake_address = _parse_stake_address(d.pop("stakeAddress", UNSET))
 
-        address = d.pop("address", UNSET)
+        def _parse_payment_credential(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        source = d.pop("source", UNSET)
+        payment_credential = _parse_payment_credential(d.pop("paymentCredential", UNSET))
 
-        confidence = d.pop("confidence", UNSET)
+        def _parse_payment_credential_type(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        flags = cast(list[str], d.pop("flags", UNSET))
+        payment_credential_type = _parse_payment_credential_type(d.pop("paymentCredentialType", UNSET))
+
+        def _parse_address(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        address = _parse_address(d.pop("address", UNSET))
+
+        def _parse_source(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        source = _parse_source(d.pop("source", UNSET))
+
+        def _parse_confidence(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        confidence = _parse_confidence(d.pop("confidence", UNSET))
+
+        def _parse_flags(data: object) -> list[str] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                flags_type_0 = cast(list[str], data)
+
+                return flags_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[str] | None | Unset, data)
+
+        flags = _parse_flags(d.pop("flags", UNSET))
 
         market_data_swap_trader = cls(
             stake_address=stake_address,

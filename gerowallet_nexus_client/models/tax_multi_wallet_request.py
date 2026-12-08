@@ -16,7 +16,7 @@ class TaxMultiWalletRequest:
     """Several wallets read as one set. Transfers between them are INTERNAL_TRANSFER events.
 
     Attributes:
-        stake_addresses (list[str] | Unset): Stake addresses (stake1...); at most 20 by default, counted after
+        stake_addresses (list[str] | None | Unset): Stake addresses (stake1...); at most 20 by default, counted after
             duplicates are removed
         country (None | str | Unset): ISO 3166 country code; sets the currency, tax-year window and time zone Example:
             GB.
@@ -31,7 +31,7 @@ class TaxMultiWalletRequest:
         format_ (None | str | Unset): json (default) or csv Example: json.
     """
 
-    stake_addresses: list[str] | Unset = UNSET
+    stake_addresses: list[str] | None | Unset = UNSET
     country: None | str | Unset = UNSET
     tax_year: int | None | Unset = UNSET
     from_: None | str | Unset = UNSET
@@ -44,8 +44,13 @@ class TaxMultiWalletRequest:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        stake_addresses: list[str] | Unset = UNSET
-        if not isinstance(self.stake_addresses, Unset):
+        stake_addresses: list[str] | None | Unset
+        if isinstance(self.stake_addresses, Unset):
+            stake_addresses = UNSET
+        elif isinstance(self.stake_addresses, list):
+            stake_addresses = self.stake_addresses
+
+        else:
             stake_addresses = self.stake_addresses
 
         country: None | str | Unset
@@ -131,7 +136,23 @@ class TaxMultiWalletRequest:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        stake_addresses = cast(list[str], d.pop("stakeAddresses", UNSET))
+
+        def _parse_stake_addresses(data: object) -> list[str] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                stake_addresses_type_0 = cast(list[str], data)
+
+                return stake_addresses_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[str] | None | Unset, data)
+
+        stake_addresses = _parse_stake_addresses(d.pop("stakeAddresses", UNSET))
 
         def _parse_country(data: object) -> None | str | Unset:
             if data is None:

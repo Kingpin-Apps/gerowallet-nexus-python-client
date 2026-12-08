@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -19,28 +19,41 @@ T = TypeVar("T", bound="SolanaStakesDto")
 class SolanaStakesDto:
     """
     Attributes:
-        epoch (int | Unset): The epoch the states were computed for
-        accounts (list[SolanaStakeAccountDto] | Unset): Stake accounts whose staker or withdrawer is the address
-        truncated (bool | Unset): True when the address controls more than 500 stake accounts: the largest 500 are
-            returned
+        epoch (int | None | Unset): The epoch the states were computed for
+        accounts (list[SolanaStakeAccountDto] | None | Unset): Stake accounts whose staker or withdrawer is the address
+        truncated (bool | None | Unset): True when the address controls more than 500 stake accounts: the largest 500
+            are returned
     """
 
-    epoch: int | Unset = UNSET
-    accounts: list[SolanaStakeAccountDto] | Unset = UNSET
-    truncated: bool | Unset = UNSET
+    epoch: int | None | Unset = UNSET
+    accounts: list[SolanaStakeAccountDto] | None | Unset = UNSET
+    truncated: bool | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        epoch = self.epoch
+        epoch: int | None | Unset
+        if isinstance(self.epoch, Unset):
+            epoch = UNSET
+        else:
+            epoch = self.epoch
 
-        accounts: list[dict[str, Any]] | Unset = UNSET
-        if not isinstance(self.accounts, Unset):
+        accounts: list[dict[str, Any]] | None | Unset
+        if isinstance(self.accounts, Unset):
+            accounts = UNSET
+        elif isinstance(self.accounts, list):
             accounts = []
-            for accounts_item_data in self.accounts:
-                accounts_item = accounts_item_data.to_dict()
-                accounts.append(accounts_item)
+            for accounts_type_0_item_data in self.accounts:
+                accounts_type_0_item = accounts_type_0_item_data.to_dict()
+                accounts.append(accounts_type_0_item)
 
-        truncated = self.truncated
+        else:
+            accounts = self.accounts
+
+        truncated: bool | None | Unset
+        if isinstance(self.truncated, Unset):
+            truncated = UNSET
+        else:
+            truncated = self.truncated
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -59,18 +72,46 @@ class SolanaStakesDto:
         from ..models.solana_stake_account_dto import SolanaStakeAccountDto
 
         d = dict(src_dict)
-        epoch = d.pop("epoch", UNSET)
 
-        _accounts = d.pop("accounts", UNSET)
-        accounts: list[SolanaStakeAccountDto] | Unset = UNSET
-        if _accounts is not UNSET:
-            accounts = []
-            for accounts_item_data in _accounts:
-                accounts_item = SolanaStakeAccountDto.from_dict(accounts_item_data)
+        def _parse_epoch(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
 
-                accounts.append(accounts_item)
+        epoch = _parse_epoch(d.pop("epoch", UNSET))
 
-        truncated = d.pop("truncated", UNSET)
+        def _parse_accounts(data: object) -> list[SolanaStakeAccountDto] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                accounts_type_0 = []
+                _accounts_type_0 = data
+                for accounts_type_0_item_data in _accounts_type_0:
+                    accounts_type_0_item = SolanaStakeAccountDto.from_dict(accounts_type_0_item_data)
+
+                    accounts_type_0.append(accounts_type_0_item)
+
+                return accounts_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[SolanaStakeAccountDto] | None | Unset, data)
+
+        accounts = _parse_accounts(d.pop("accounts", UNSET))
+
+        def _parse_truncated(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        truncated = _parse_truncated(d.pop("truncated", UNSET))
 
         solana_stakes_dto = cls(
             epoch=epoch,

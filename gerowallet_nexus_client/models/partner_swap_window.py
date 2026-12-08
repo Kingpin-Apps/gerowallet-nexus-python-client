@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -17,47 +17,81 @@ class PartnerSwapWindow:
     """Swap counts and ADA volume over one window, bucketed by build time.
 
     Attributes:
-        window (str | Unset): 24h, 7d or 30d. Example: 24h.
-        from_ (datetime.datetime | Unset): Inclusive start of the window. Rolling for 24h; midnight UTC for 7d and 30d.
-        to (datetime.datetime | Unset): When the figures were computed.
-        builds (int | Unset): Swap transactions built in the window. Example: 42.
-        submitted (int | Unset): Of those, the ones the wallet submitted (a transaction hash exists). Example: 37.
-        confirmed (int | Unset): Of those, the ones that confirmed on chain. Example: 35.
-        volume_ada (float | Unset): ADA notional of the confirmed swaps that carry one, in ADA. Example: 12500.5.
-        volume_orders (int | Unset): How many confirmed swaps carried a notional; below confirmed means partial
+        window (None | str | Unset): 24h, 7d or 30d. Example: 24h.
+        from_ (datetime.datetime | None | Unset): Inclusive start of the window. Rolling for 24h; midnight UTC for 7d
+            and 30d.
+        to (datetime.datetime | None | Unset): When the figures were computed.
+        builds (int | None | Unset): Swap transactions built in the window. Example: 42.
+        submitted (int | None | Unset): Of those, the ones the wallet submitted (a transaction hash exists). Example:
+            37.
+        confirmed (int | None | Unset): Of those, the ones that confirmed on chain. Example: 35.
+        volume_ada (float | None | Unset): ADA notional of the confirmed swaps that carry one, in ADA. Example: 12500.5.
+        volume_orders (int | None | Unset): How many confirmed swaps carried a notional; below confirmed means partial
             coverage. Example: 35.
     """
 
-    window: str | Unset = UNSET
-    from_: datetime.datetime | Unset = UNSET
-    to: datetime.datetime | Unset = UNSET
-    builds: int | Unset = UNSET
-    submitted: int | Unset = UNSET
-    confirmed: int | Unset = UNSET
-    volume_ada: float | Unset = UNSET
-    volume_orders: int | Unset = UNSET
+    window: None | str | Unset = UNSET
+    from_: datetime.datetime | None | Unset = UNSET
+    to: datetime.datetime | None | Unset = UNSET
+    builds: int | None | Unset = UNSET
+    submitted: int | None | Unset = UNSET
+    confirmed: int | None | Unset = UNSET
+    volume_ada: float | None | Unset = UNSET
+    volume_orders: int | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        window = self.window
+        window: None | str | Unset
+        if isinstance(self.window, Unset):
+            window = UNSET
+        else:
+            window = self.window
 
-        from_: str | Unset = UNSET
-        if not isinstance(self.from_, Unset):
+        from_: None | str | Unset
+        if isinstance(self.from_, Unset):
+            from_ = UNSET
+        elif isinstance(self.from_, datetime.datetime):
             from_ = self.from_.isoformat()
+        else:
+            from_ = self.from_
 
-        to: str | Unset = UNSET
-        if not isinstance(self.to, Unset):
+        to: None | str | Unset
+        if isinstance(self.to, Unset):
+            to = UNSET
+        elif isinstance(self.to, datetime.datetime):
             to = self.to.isoformat()
+        else:
+            to = self.to
 
-        builds = self.builds
+        builds: int | None | Unset
+        if isinstance(self.builds, Unset):
+            builds = UNSET
+        else:
+            builds = self.builds
 
-        submitted = self.submitted
+        submitted: int | None | Unset
+        if isinstance(self.submitted, Unset):
+            submitted = UNSET
+        else:
+            submitted = self.submitted
 
-        confirmed = self.confirmed
+        confirmed: int | None | Unset
+        if isinstance(self.confirmed, Unset):
+            confirmed = UNSET
+        else:
+            confirmed = self.confirmed
 
-        volume_ada = self.volume_ada
+        volume_ada: float | None | Unset
+        if isinstance(self.volume_ada, Unset):
+            volume_ada = UNSET
+        else:
+            volume_ada = self.volume_ada
 
-        volume_orders = self.volume_orders
+        volume_orders: int | None | Unset
+        if isinstance(self.volume_orders, Unset):
+            volume_orders = UNSET
+        else:
+            volume_orders = self.volume_orders
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -84,31 +118,94 @@ class PartnerSwapWindow:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        window = d.pop("window", UNSET)
 
-        _from_ = d.pop("from", UNSET)
-        from_: datetime.datetime | Unset
-        if isinstance(_from_, Unset):
-            from_ = UNSET
-        else:
-            from_ = datetime.datetime.fromisoformat(_from_)
+        def _parse_window(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        _to = d.pop("to", UNSET)
-        to: datetime.datetime | Unset
-        if isinstance(_to, Unset):
-            to = UNSET
-        else:
-            to = datetime.datetime.fromisoformat(_to)
+        window = _parse_window(d.pop("window", UNSET))
 
-        builds = d.pop("builds", UNSET)
+        def _parse_from_(data: object) -> datetime.datetime | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                from_type_0 = datetime.datetime.fromisoformat(data)
 
-        submitted = d.pop("submitted", UNSET)
+                return from_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(datetime.datetime | None | Unset, data)
 
-        confirmed = d.pop("confirmed", UNSET)
+        from_ = _parse_from_(d.pop("from", UNSET))
 
-        volume_ada = d.pop("volumeAda", UNSET)
+        def _parse_to(data: object) -> datetime.datetime | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                to_type_0 = datetime.datetime.fromisoformat(data)
 
-        volume_orders = d.pop("volumeOrders", UNSET)
+                return to_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(datetime.datetime | None | Unset, data)
+
+        to = _parse_to(d.pop("to", UNSET))
+
+        def _parse_builds(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        builds = _parse_builds(d.pop("builds", UNSET))
+
+        def _parse_submitted(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        submitted = _parse_submitted(d.pop("submitted", UNSET))
+
+        def _parse_confirmed(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        confirmed = _parse_confirmed(d.pop("confirmed", UNSET))
+
+        def _parse_volume_ada(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
+
+        volume_ada = _parse_volume_ada(d.pop("volumeAda", UNSET))
+
+        def _parse_volume_orders(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        volume_orders = _parse_volume_orders(d.pop("volumeOrders", UNSET))
 
         partner_swap_window = cls(
             window=window,

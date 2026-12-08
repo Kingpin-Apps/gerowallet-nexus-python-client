@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -19,44 +19,78 @@ T = TypeVar("T", bound="QuoteRequest")
 class QuoteRequest:
     """
     Attributes:
-        from_ (str | Unset):
-        to (str | Unset):
-        value (str | Unset):
-        data (str | Unset):
-        nonce (str | Unset):
-        chain_id (int | Unset):
-        fee (FeeChoice | Unset):
-        mode (str | Unset):
+        from_ (None | str | Unset):
+        to (None | str | Unset):
+        value (None | str | Unset):
+        data (None | str | Unset):
+        nonce (None | str | Unset):
+        chain_id (int | None | Unset):
+        fee (FeeChoice | None | Unset):
+        mode (None | str | Unset):
     """
 
-    from_: str | Unset = UNSET
-    to: str | Unset = UNSET
-    value: str | Unset = UNSET
-    data: str | Unset = UNSET
-    nonce: str | Unset = UNSET
-    chain_id: int | Unset = UNSET
-    fee: FeeChoice | Unset = UNSET
-    mode: str | Unset = UNSET
+    from_: None | str | Unset = UNSET
+    to: None | str | Unset = UNSET
+    value: None | str | Unset = UNSET
+    data: None | str | Unset = UNSET
+    nonce: None | str | Unset = UNSET
+    chain_id: int | None | Unset = UNSET
+    fee: FeeChoice | None | Unset = UNSET
+    mode: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        from_ = self.from_
+        from ..models.fee_choice import FeeChoice
 
-        to = self.to
+        from_: None | str | Unset
+        if isinstance(self.from_, Unset):
+            from_ = UNSET
+        else:
+            from_ = self.from_
 
-        value = self.value
+        to: None | str | Unset
+        if isinstance(self.to, Unset):
+            to = UNSET
+        else:
+            to = self.to
 
-        data = self.data
+        value: None | str | Unset
+        if isinstance(self.value, Unset):
+            value = UNSET
+        else:
+            value = self.value
 
-        nonce = self.nonce
+        data: None | str | Unset
+        if isinstance(self.data, Unset):
+            data = UNSET
+        else:
+            data = self.data
 
-        chain_id = self.chain_id
+        nonce: None | str | Unset
+        if isinstance(self.nonce, Unset):
+            nonce = UNSET
+        else:
+            nonce = self.nonce
 
-        fee: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.fee, Unset):
+        chain_id: int | None | Unset
+        if isinstance(self.chain_id, Unset):
+            chain_id = UNSET
+        else:
+            chain_id = self.chain_id
+
+        fee: dict[str, Any] | None | Unset
+        if isinstance(self.fee, Unset):
+            fee = UNSET
+        elif isinstance(self.fee, FeeChoice):
             fee = self.fee.to_dict()
+        else:
+            fee = self.fee
 
-        mode = self.mode
+        mode: None | str | Unset
+        if isinstance(self.mode, Unset):
+            mode = UNSET
+        else:
+            mode = self.mode
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -85,26 +119,86 @@ class QuoteRequest:
         from ..models.fee_choice import FeeChoice
 
         d = dict(src_dict)
-        from_ = d.pop("from", UNSET)
 
-        to = d.pop("to", UNSET)
+        def _parse_from_(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        value = d.pop("value", UNSET)
+        from_ = _parse_from_(d.pop("from", UNSET))
 
-        data = d.pop("data", UNSET)
+        def _parse_to(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        nonce = d.pop("nonce", UNSET)
+        to = _parse_to(d.pop("to", UNSET))
 
-        chain_id = d.pop("chainId", UNSET)
+        def _parse_value(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        _fee = d.pop("fee", UNSET)
-        fee: FeeChoice | Unset
-        if isinstance(_fee, Unset):
-            fee = UNSET
-        else:
-            fee = FeeChoice.from_dict(_fee)
+        value = _parse_value(d.pop("value", UNSET))
 
-        mode = d.pop("mode", UNSET)
+        def _parse_data(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        data = _parse_data(d.pop("data", UNSET))
+
+        def _parse_nonce(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        nonce = _parse_nonce(d.pop("nonce", UNSET))
+
+        def _parse_chain_id(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        chain_id = _parse_chain_id(d.pop("chainId", UNSET))
+
+        def _parse_fee(data: object) -> FeeChoice | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                fee_type_0 = FeeChoice.from_dict(data)
+
+                return fee_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(FeeChoice | None | Unset, data)
+
+        fee = _parse_fee(d.pop("fee", UNSET))
+
+        def _parse_mode(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        mode = _parse_mode(d.pop("mode", UNSET))
 
         quote_request = cls(
             from_=from_,

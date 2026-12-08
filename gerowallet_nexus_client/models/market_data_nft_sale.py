@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -15,62 +15,114 @@ T = TypeVar("T", bound="MarketDataNftSale")
 class MarketDataNftSale:
     """
     Attributes:
-        id (int | Unset):
-        policy_id (str | Unset):
-        asset_name (str | Unset):
-        price_lovelace (int | Unset):
-        seller_address (str | Unset):
-        buyer_address (str | Unset):
-        marketplace (str | Unset):
-        tx_hash (str | Unset):
-        output_index (int | Unset):
-        slot (int | Unset):
-        block_time (int | Unset):
-        nft_name (str | Unset):
-        thumbnail_url (str | Unset):
+        id (int | None | Unset):
+        policy_id (None | str | Unset):
+        asset_name (None | str | Unset):
+        price_lovelace (int | None | Unset):
+        seller_address (None | str | Unset):
+        buyer_address (None | str | Unset):
+        marketplace (None | str | Unset):
+        tx_hash (None | str | Unset):
+        output_index (int | None | Unset):
+        slot (int | None | Unset):
+        block_time (int | None | Unset):
+        nft_name (None | str | Unset):
+        thumbnail_url (None | str | Unset):
     """
 
-    id: int | Unset = UNSET
-    policy_id: str | Unset = UNSET
-    asset_name: str | Unset = UNSET
-    price_lovelace: int | Unset = UNSET
-    seller_address: str | Unset = UNSET
-    buyer_address: str | Unset = UNSET
-    marketplace: str | Unset = UNSET
-    tx_hash: str | Unset = UNSET
-    output_index: int | Unset = UNSET
-    slot: int | Unset = UNSET
-    block_time: int | Unset = UNSET
-    nft_name: str | Unset = UNSET
-    thumbnail_url: str | Unset = UNSET
+    id: int | None | Unset = UNSET
+    policy_id: None | str | Unset = UNSET
+    asset_name: None | str | Unset = UNSET
+    price_lovelace: int | None | Unset = UNSET
+    seller_address: None | str | Unset = UNSET
+    buyer_address: None | str | Unset = UNSET
+    marketplace: None | str | Unset = UNSET
+    tx_hash: None | str | Unset = UNSET
+    output_index: int | None | Unset = UNSET
+    slot: int | None | Unset = UNSET
+    block_time: int | None | Unset = UNSET
+    nft_name: None | str | Unset = UNSET
+    thumbnail_url: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        id = self.id
+        id: int | None | Unset
+        if isinstance(self.id, Unset):
+            id = UNSET
+        else:
+            id = self.id
 
-        policy_id = self.policy_id
+        policy_id: None | str | Unset
+        if isinstance(self.policy_id, Unset):
+            policy_id = UNSET
+        else:
+            policy_id = self.policy_id
 
-        asset_name = self.asset_name
+        asset_name: None | str | Unset
+        if isinstance(self.asset_name, Unset):
+            asset_name = UNSET
+        else:
+            asset_name = self.asset_name
 
-        price_lovelace = self.price_lovelace
+        price_lovelace: int | None | Unset
+        if isinstance(self.price_lovelace, Unset):
+            price_lovelace = UNSET
+        else:
+            price_lovelace = self.price_lovelace
 
-        seller_address = self.seller_address
+        seller_address: None | str | Unset
+        if isinstance(self.seller_address, Unset):
+            seller_address = UNSET
+        else:
+            seller_address = self.seller_address
 
-        buyer_address = self.buyer_address
+        buyer_address: None | str | Unset
+        if isinstance(self.buyer_address, Unset):
+            buyer_address = UNSET
+        else:
+            buyer_address = self.buyer_address
 
-        marketplace = self.marketplace
+        marketplace: None | str | Unset
+        if isinstance(self.marketplace, Unset):
+            marketplace = UNSET
+        else:
+            marketplace = self.marketplace
 
-        tx_hash = self.tx_hash
+        tx_hash: None | str | Unset
+        if isinstance(self.tx_hash, Unset):
+            tx_hash = UNSET
+        else:
+            tx_hash = self.tx_hash
 
-        output_index = self.output_index
+        output_index: int | None | Unset
+        if isinstance(self.output_index, Unset):
+            output_index = UNSET
+        else:
+            output_index = self.output_index
 
-        slot = self.slot
+        slot: int | None | Unset
+        if isinstance(self.slot, Unset):
+            slot = UNSET
+        else:
+            slot = self.slot
 
-        block_time = self.block_time
+        block_time: int | None | Unset
+        if isinstance(self.block_time, Unset):
+            block_time = UNSET
+        else:
+            block_time = self.block_time
 
-        nft_name = self.nft_name
+        nft_name: None | str | Unset
+        if isinstance(self.nft_name, Unset):
+            nft_name = UNSET
+        else:
+            nft_name = self.nft_name
 
-        thumbnail_url = self.thumbnail_url
+        thumbnail_url: None | str | Unset
+        if isinstance(self.thumbnail_url, Unset):
+            thumbnail_url = UNSET
+        else:
+            thumbnail_url = self.thumbnail_url
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -107,31 +159,123 @@ class MarketDataNftSale:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        id = d.pop("id", UNSET)
 
-        policy_id = d.pop("policyId", UNSET)
+        def _parse_id(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
 
-        asset_name = d.pop("assetName", UNSET)
+        id = _parse_id(d.pop("id", UNSET))
 
-        price_lovelace = d.pop("priceLovelace", UNSET)
+        def _parse_policy_id(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        seller_address = d.pop("sellerAddress", UNSET)
+        policy_id = _parse_policy_id(d.pop("policyId", UNSET))
 
-        buyer_address = d.pop("buyerAddress", UNSET)
+        def _parse_asset_name(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        marketplace = d.pop("marketplace", UNSET)
+        asset_name = _parse_asset_name(d.pop("assetName", UNSET))
 
-        tx_hash = d.pop("txHash", UNSET)
+        def _parse_price_lovelace(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
 
-        output_index = d.pop("outputIndex", UNSET)
+        price_lovelace = _parse_price_lovelace(d.pop("priceLovelace", UNSET))
 
-        slot = d.pop("slot", UNSET)
+        def _parse_seller_address(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        block_time = d.pop("blockTime", UNSET)
+        seller_address = _parse_seller_address(d.pop("sellerAddress", UNSET))
 
-        nft_name = d.pop("nftName", UNSET)
+        def _parse_buyer_address(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        thumbnail_url = d.pop("thumbnailUrl", UNSET)
+        buyer_address = _parse_buyer_address(d.pop("buyerAddress", UNSET))
+
+        def _parse_marketplace(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        marketplace = _parse_marketplace(d.pop("marketplace", UNSET))
+
+        def _parse_tx_hash(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        tx_hash = _parse_tx_hash(d.pop("txHash", UNSET))
+
+        def _parse_output_index(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        output_index = _parse_output_index(d.pop("outputIndex", UNSET))
+
+        def _parse_slot(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        slot = _parse_slot(d.pop("slot", UNSET))
+
+        def _parse_block_time(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        block_time = _parse_block_time(d.pop("blockTime", UNSET))
+
+        def _parse_nft_name(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        nft_name = _parse_nft_name(d.pop("nftName", UNSET))
+
+        def _parse_thumbnail_url(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        thumbnail_url = _parse_thumbnail_url(d.pop("thumbnailUrl", UNSET))
 
         market_data_nft_sale = cls(
             id=id,

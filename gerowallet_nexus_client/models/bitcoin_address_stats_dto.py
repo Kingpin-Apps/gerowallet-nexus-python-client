@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -20,26 +20,40 @@ class BitcoinAddressStatsDto:
     """Bitcoin address statistics
 
     Attributes:
-        address (str | Unset): The queried address
-        chain_stats (Stats | Unset): Funded / spent counters for an address
-        mempool_stats (Stats | Unset): Funded / spent counters for an address
+        address (None | str | Unset): The queried address
+        chain_stats (None | Stats | Unset): On-chain stats (confirmed)
+        mempool_stats (None | Stats | Unset): Mempool stats (unconfirmed)
     """
 
-    address: str | Unset = UNSET
-    chain_stats: Stats | Unset = UNSET
-    mempool_stats: Stats | Unset = UNSET
+    address: None | str | Unset = UNSET
+    chain_stats: None | Stats | Unset = UNSET
+    mempool_stats: None | Stats | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        address = self.address
+        from ..models.stats import Stats
 
-        chain_stats: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.chain_stats, Unset):
+        address: None | str | Unset
+        if isinstance(self.address, Unset):
+            address = UNSET
+        else:
+            address = self.address
+
+        chain_stats: dict[str, Any] | None | Unset
+        if isinstance(self.chain_stats, Unset):
+            chain_stats = UNSET
+        elif isinstance(self.chain_stats, Stats):
             chain_stats = self.chain_stats.to_dict()
+        else:
+            chain_stats = self.chain_stats
 
-        mempool_stats: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.mempool_stats, Unset):
+        mempool_stats: dict[str, Any] | None | Unset
+        if isinstance(self.mempool_stats, Unset):
+            mempool_stats = UNSET
+        elif isinstance(self.mempool_stats, Stats):
             mempool_stats = self.mempool_stats.to_dict()
+        else:
+            mempool_stats = self.mempool_stats
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -58,21 +72,49 @@ class BitcoinAddressStatsDto:
         from ..models.stats import Stats
 
         d = dict(src_dict)
-        address = d.pop("address", UNSET)
 
-        _chain_stats = d.pop("chainStats", UNSET)
-        chain_stats: Stats | Unset
-        if isinstance(_chain_stats, Unset):
-            chain_stats = UNSET
-        else:
-            chain_stats = Stats.from_dict(_chain_stats)
+        def _parse_address(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        _mempool_stats = d.pop("mempoolStats", UNSET)
-        mempool_stats: Stats | Unset
-        if isinstance(_mempool_stats, Unset):
-            mempool_stats = UNSET
-        else:
-            mempool_stats = Stats.from_dict(_mempool_stats)
+        address = _parse_address(d.pop("address", UNSET))
+
+        def _parse_chain_stats(data: object) -> None | Stats | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                chain_stats_type_0 = Stats.from_dict(data)
+
+                return chain_stats_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Stats | Unset, data)
+
+        chain_stats = _parse_chain_stats(d.pop("chainStats", UNSET))
+
+        def _parse_mempool_stats(data: object) -> None | Stats | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                mempool_stats_type_0 = Stats.from_dict(data)
+
+                return mempool_stats_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Stats | Unset, data)
+
+        mempool_stats = _parse_mempool_stats(d.pop("mempoolStats", UNSET))
 
         bitcoin_address_stats_dto = cls(
             address=address,

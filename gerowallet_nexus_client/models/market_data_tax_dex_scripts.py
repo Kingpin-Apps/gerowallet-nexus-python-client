@@ -19,24 +19,34 @@ T = TypeVar("T", bound="MarketDataTaxDexScripts")
 class MarketDataTaxDexScripts:
     """
     Attributes:
-        scripts (list[MarketDataTaxDexScript] | Unset):
-        stakeless_order_dexes (list[str] | Unset):
+        scripts (list[MarketDataTaxDexScript] | None | Unset):
+        stakeless_order_dexes (list[str] | None | Unset):
     """
 
-    scripts: list[MarketDataTaxDexScript] | Unset = UNSET
-    stakeless_order_dexes: list[str] | Unset = UNSET
+    scripts: list[MarketDataTaxDexScript] | None | Unset = UNSET
+    stakeless_order_dexes: list[str] | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        scripts: list[dict[str, Any]] | Unset = UNSET
-        if not isinstance(self.scripts, Unset):
+        scripts: list[dict[str, Any]] | None | Unset
+        if isinstance(self.scripts, Unset):
+            scripts = UNSET
+        elif isinstance(self.scripts, list):
             scripts = []
-            for scripts_item_data in self.scripts:
-                scripts_item = scripts_item_data.to_dict()
-                scripts.append(scripts_item)
+            for scripts_type_0_item_data in self.scripts:
+                scripts_type_0_item = scripts_type_0_item_data.to_dict()
+                scripts.append(scripts_type_0_item)
 
-        stakeless_order_dexes: list[str] | Unset = UNSET
-        if not isinstance(self.stakeless_order_dexes, Unset):
+        else:
+            scripts = self.scripts
+
+        stakeless_order_dexes: list[str] | None | Unset
+        if isinstance(self.stakeless_order_dexes, Unset):
+            stakeless_order_dexes = UNSET
+        elif isinstance(self.stakeless_order_dexes, list):
+            stakeless_order_dexes = self.stakeless_order_dexes
+
+        else:
             stakeless_order_dexes = self.stakeless_order_dexes
 
         field_dict: dict[str, Any] = {}
@@ -54,16 +64,45 @@ class MarketDataTaxDexScripts:
         from ..models.market_data_tax_dex_script import MarketDataTaxDexScript
 
         d = dict(src_dict)
-        _scripts = d.pop("scripts", UNSET)
-        scripts: list[MarketDataTaxDexScript] | Unset = UNSET
-        if _scripts is not UNSET:
-            scripts = []
-            for scripts_item_data in _scripts:
-                scripts_item = MarketDataTaxDexScript.from_dict(scripts_item_data)
 
-                scripts.append(scripts_item)
+        def _parse_scripts(data: object) -> list[MarketDataTaxDexScript] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                scripts_type_0 = []
+                _scripts_type_0 = data
+                for scripts_type_0_item_data in _scripts_type_0:
+                    scripts_type_0_item = MarketDataTaxDexScript.from_dict(scripts_type_0_item_data)
 
-        stakeless_order_dexes = cast(list[str], d.pop("stakelessOrderDexes", UNSET))
+                    scripts_type_0.append(scripts_type_0_item)
+
+                return scripts_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[MarketDataTaxDexScript] | None | Unset, data)
+
+        scripts = _parse_scripts(d.pop("scripts", UNSET))
+
+        def _parse_stakeless_order_dexes(data: object) -> list[str] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                stakeless_order_dexes_type_0 = cast(list[str], data)
+
+                return stakeless_order_dexes_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[str] | None | Unset, data)
+
+        stakeless_order_dexes = _parse_stakeless_order_dexes(d.pop("stakelessOrderDexes", UNSET))
 
         market_data_tax_dex_scripts = cls(
             scripts=scripts,

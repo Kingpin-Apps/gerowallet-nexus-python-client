@@ -6,11 +6,11 @@ from typing import Any, TypeVar
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-T = TypeVar("T", bound="UtxoDtoInlineDatumJson")
+T = TypeVar("T", bound="BuildTxRequestMetadataType0")
 
 
 @_attrs_define
-class UtxoDtoInlineDatumJson:
+class BuildTxRequestMetadataType0:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -23,10 +23,10 @@ class UtxoDtoInlineDatumJson:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        utxo_dto_inline_datum_json = cls()
+        build_tx_request_metadata_type_0 = cls()
 
-        utxo_dto_inline_datum_json.additional_properties = d
-        return utxo_dto_inline_datum_json
+        build_tx_request_metadata_type_0.additional_properties = d
+        return build_tx_request_metadata_type_0
 
     @property
     def additional_keys(self) -> list[str]:

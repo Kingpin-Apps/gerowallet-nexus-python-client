@@ -17,17 +17,21 @@ class BitcoinTxBatchRequest:
 
     Attributes:
         txids (list[str]): Transaction ids, max 250 per call
-        include_hex (bool | Unset): Include raw hex per transaction (default false)
+        include_hex (bool | None | Unset): Include raw hex per transaction (default false)
     """
 
     txids: list[str]
-    include_hex: bool | Unset = UNSET
+    include_hex: bool | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         txids = self.txids
 
-        include_hex = self.include_hex
+        include_hex: bool | None | Unset
+        if isinstance(self.include_hex, Unset):
+            include_hex = UNSET
+        else:
+            include_hex = self.include_hex
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -46,7 +50,14 @@ class BitcoinTxBatchRequest:
         d = dict(src_dict)
         txids = cast(list[str], d.pop("txids"))
 
-        include_hex = d.pop("includeHex", UNSET)
+        def _parse_include_hex(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        include_hex = _parse_include_hex(d.pop("includeHex", UNSET))
 
         bitcoin_tx_batch_request = cls(
             txids=txids,

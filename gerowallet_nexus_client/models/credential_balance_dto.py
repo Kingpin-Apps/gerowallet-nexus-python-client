@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -20,29 +20,42 @@ class CredentialBalanceDto:
     """Total holdings of one payment credential
 
     Attributes:
-        credential (str | Unset): The payment credential, as requested Example:
+        credential (None | str | Unset): The payment credential, as requested Example:
             87be75696aea59b41b36415d0b7c8b7a0c21fe3dd5a63939acfbc3a0.
-        lovelace (str | Unset): Total lovelace held. Zero when the credential holds nothing. Example: 4818659.
-        assets (list[AssetBalanceDto] | Unset): Native assets held, one entry per unit, ordered by unit. Empty when the
-            credential holds only ADA.
+        lovelace (None | str | Unset): Total lovelace held. Zero when the credential holds nothing. Example: 4818659.
+        assets (list[AssetBalanceDto] | None | Unset): Native assets held, one entry per unit, ordered by unit. Empty
+            when the credential holds only ADA.
     """
 
-    credential: str | Unset = UNSET
-    lovelace: str | Unset = UNSET
-    assets: list[AssetBalanceDto] | Unset = UNSET
+    credential: None | str | Unset = UNSET
+    lovelace: None | str | Unset = UNSET
+    assets: list[AssetBalanceDto] | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        credential = self.credential
+        credential: None | str | Unset
+        if isinstance(self.credential, Unset):
+            credential = UNSET
+        else:
+            credential = self.credential
 
-        lovelace = self.lovelace
+        lovelace: None | str | Unset
+        if isinstance(self.lovelace, Unset):
+            lovelace = UNSET
+        else:
+            lovelace = self.lovelace
 
-        assets: list[dict[str, Any]] | Unset = UNSET
-        if not isinstance(self.assets, Unset):
+        assets: list[dict[str, Any]] | None | Unset
+        if isinstance(self.assets, Unset):
+            assets = UNSET
+        elif isinstance(self.assets, list):
             assets = []
-            for assets_item_data in self.assets:
-                assets_item = assets_item_data.to_dict()
-                assets.append(assets_item)
+            for assets_type_0_item_data in self.assets:
+                assets_type_0_item = assets_type_0_item_data.to_dict()
+                assets.append(assets_type_0_item)
+
+        else:
+            assets = self.assets
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -61,18 +74,46 @@ class CredentialBalanceDto:
         from ..models.asset_balance_dto import AssetBalanceDto
 
         d = dict(src_dict)
-        credential = d.pop("credential", UNSET)
 
-        lovelace = d.pop("lovelace", UNSET)
+        def _parse_credential(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        _assets = d.pop("assets", UNSET)
-        assets: list[AssetBalanceDto] | Unset = UNSET
-        if _assets is not UNSET:
-            assets = []
-            for assets_item_data in _assets:
-                assets_item = AssetBalanceDto.from_dict(assets_item_data)
+        credential = _parse_credential(d.pop("credential", UNSET))
 
-                assets.append(assets_item)
+        def _parse_lovelace(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        lovelace = _parse_lovelace(d.pop("lovelace", UNSET))
+
+        def _parse_assets(data: object) -> list[AssetBalanceDto] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                assets_type_0 = []
+                _assets_type_0 = data
+                for assets_type_0_item_data in _assets_type_0:
+                    assets_type_0_item = AssetBalanceDto.from_dict(assets_type_0_item_data)
+
+                    assets_type_0.append(assets_type_0_item)
+
+                return assets_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[AssetBalanceDto] | None | Unset, data)
+
+        assets = _parse_assets(d.pop("assets", UNSET))
 
         credential_balance_dto = cls(
             credential=credential,

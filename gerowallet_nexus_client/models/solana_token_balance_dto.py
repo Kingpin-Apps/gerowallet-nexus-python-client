@@ -16,27 +16,35 @@ class SolanaTokenBalanceDto:
     """SPL Token or Token-2022 balance held by an owner
 
     Attributes:
-        mint (str | Unset): Token mint address Example: EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.
-        owner (str | Unset): Wallet that owns the token account
+        mint (None | str | Unset): Token mint address Example: EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.
+        owner (None | str | Unset): Wallet that owns the token account
         token_account (None | str | Unset): Token account address; null when served from the indexer
-        amount (str | Unset): Raw amount in base units, as a decimal string (u64) Example: 2500000.
-        decimals (int | Unset): Mint decimals Example: 6.
+        amount (None | str | Unset): Raw amount in base units, as a decimal string (u64) Example: 2500000.
+        decimals (int | None | Unset): Mint decimals Example: 6.
         program_id (None | str | Unset): Token program: Tokenkeg... (SPL Token) or TokenzQd... (Token-2022); null when
             served from the indexer
     """
 
-    mint: str | Unset = UNSET
-    owner: str | Unset = UNSET
+    mint: None | str | Unset = UNSET
+    owner: None | str | Unset = UNSET
     token_account: None | str | Unset = UNSET
-    amount: str | Unset = UNSET
-    decimals: int | Unset = UNSET
+    amount: None | str | Unset = UNSET
+    decimals: int | None | Unset = UNSET
     program_id: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        mint = self.mint
+        mint: None | str | Unset
+        if isinstance(self.mint, Unset):
+            mint = UNSET
+        else:
+            mint = self.mint
 
-        owner = self.owner
+        owner: None | str | Unset
+        if isinstance(self.owner, Unset):
+            owner = UNSET
+        else:
+            owner = self.owner
 
         token_account: None | str | Unset
         if isinstance(self.token_account, Unset):
@@ -44,9 +52,17 @@ class SolanaTokenBalanceDto:
         else:
             token_account = self.token_account
 
-        amount = self.amount
+        amount: None | str | Unset
+        if isinstance(self.amount, Unset):
+            amount = UNSET
+        else:
+            amount = self.amount
 
-        decimals = self.decimals
+        decimals: int | None | Unset
+        if isinstance(self.decimals, Unset):
+            decimals = UNSET
+        else:
+            decimals = self.decimals
 
         program_id: None | str | Unset
         if isinstance(self.program_id, Unset):
@@ -75,9 +91,24 @@ class SolanaTokenBalanceDto:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        mint = d.pop("mint", UNSET)
 
-        owner = d.pop("owner", UNSET)
+        def _parse_mint(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        mint = _parse_mint(d.pop("mint", UNSET))
+
+        def _parse_owner(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        owner = _parse_owner(d.pop("owner", UNSET))
 
         def _parse_token_account(data: object) -> None | str | Unset:
             if data is None:
@@ -88,9 +119,23 @@ class SolanaTokenBalanceDto:
 
         token_account = _parse_token_account(d.pop("tokenAccount", UNSET))
 
-        amount = d.pop("amount", UNSET)
+        def _parse_amount(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        decimals = d.pop("decimals", UNSET)
+        amount = _parse_amount(d.pop("amount", UNSET))
+
+        def _parse_decimals(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        decimals = _parse_decimals(d.pop("decimals", UNSET))
 
         def _parse_program_id(data: object) -> None | str | Unset:
             if data is None:

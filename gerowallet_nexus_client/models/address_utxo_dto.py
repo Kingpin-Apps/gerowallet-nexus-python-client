@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -21,89 +21,159 @@ T = TypeVar("T", bound="AddressUtxoDto")
 class AddressUtxoDto:
     """
     Attributes:
-        tx_hash (str | Unset):
-        tx_index (int | Unset):
-        address (str | Unset):
-        stake_address (str | Unset):
-        payment_cred (str | Unset):
-        epoch (int | Unset):
-        block_height (int | Unset):
-        block_time (int | Unset):
-        slot (int | Unset):
-        value (str | Unset):
-        datum_hash (str | Unset):
-        inline_datum (InlineDatumDto | Unset):
-        reference_script (ReferenceScriptDto | Unset): CIP-33 reference script carried by the UTxO, encoded identically
-            whichever provider served it. `bytes` is the script exactly as the ledger hashes it, so blake2b-224(language tag
-            || bytes) equals `hash`.
-        assets (list[AssetBalanceDto] | Unset):
-        spent (bool | Unset):
-        block_hash (str | Unset):
-        cbor_hex (str | Unset):
+        tx_hash (None | str | Unset):
+        tx_index (int | None | Unset):
+        address (None | str | Unset):
+        stake_address (None | str | Unset):
+        payment_cred (None | str | Unset):
+        epoch (int | None | Unset):
+        block_height (int | None | Unset):
+        block_time (int | None | Unset):
+        slot (int | None | Unset):
+        value (None | str | Unset):
+        datum_hash (None | str | Unset):
+        inline_datum (InlineDatumDto | None | Unset):
+        reference_script (None | ReferenceScriptDto | Unset):
+        assets (list[AssetBalanceDto] | None | Unset):
+        spent (bool | None | Unset):
+        block_hash (None | str | Unset):
+        cbor_hex (None | str | Unset):
     """
 
-    tx_hash: str | Unset = UNSET
-    tx_index: int | Unset = UNSET
-    address: str | Unset = UNSET
-    stake_address: str | Unset = UNSET
-    payment_cred: str | Unset = UNSET
-    epoch: int | Unset = UNSET
-    block_height: int | Unset = UNSET
-    block_time: int | Unset = UNSET
-    slot: int | Unset = UNSET
-    value: str | Unset = UNSET
-    datum_hash: str | Unset = UNSET
-    inline_datum: InlineDatumDto | Unset = UNSET
-    reference_script: ReferenceScriptDto | Unset = UNSET
-    assets: list[AssetBalanceDto] | Unset = UNSET
-    spent: bool | Unset = UNSET
-    block_hash: str | Unset = UNSET
-    cbor_hex: str | Unset = UNSET
+    tx_hash: None | str | Unset = UNSET
+    tx_index: int | None | Unset = UNSET
+    address: None | str | Unset = UNSET
+    stake_address: None | str | Unset = UNSET
+    payment_cred: None | str | Unset = UNSET
+    epoch: int | None | Unset = UNSET
+    block_height: int | None | Unset = UNSET
+    block_time: int | None | Unset = UNSET
+    slot: int | None | Unset = UNSET
+    value: None | str | Unset = UNSET
+    datum_hash: None | str | Unset = UNSET
+    inline_datum: InlineDatumDto | None | Unset = UNSET
+    reference_script: None | ReferenceScriptDto | Unset = UNSET
+    assets: list[AssetBalanceDto] | None | Unset = UNSET
+    spent: bool | None | Unset = UNSET
+    block_hash: None | str | Unset = UNSET
+    cbor_hex: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        tx_hash = self.tx_hash
+        from ..models.inline_datum_dto import InlineDatumDto
+        from ..models.reference_script_dto import ReferenceScriptDto
 
-        tx_index = self.tx_index
+        tx_hash: None | str | Unset
+        if isinstance(self.tx_hash, Unset):
+            tx_hash = UNSET
+        else:
+            tx_hash = self.tx_hash
 
-        address = self.address
+        tx_index: int | None | Unset
+        if isinstance(self.tx_index, Unset):
+            tx_index = UNSET
+        else:
+            tx_index = self.tx_index
 
-        stake_address = self.stake_address
+        address: None | str | Unset
+        if isinstance(self.address, Unset):
+            address = UNSET
+        else:
+            address = self.address
 
-        payment_cred = self.payment_cred
+        stake_address: None | str | Unset
+        if isinstance(self.stake_address, Unset):
+            stake_address = UNSET
+        else:
+            stake_address = self.stake_address
 
-        epoch = self.epoch
+        payment_cred: None | str | Unset
+        if isinstance(self.payment_cred, Unset):
+            payment_cred = UNSET
+        else:
+            payment_cred = self.payment_cred
 
-        block_height = self.block_height
+        epoch: int | None | Unset
+        if isinstance(self.epoch, Unset):
+            epoch = UNSET
+        else:
+            epoch = self.epoch
 
-        block_time = self.block_time
+        block_height: int | None | Unset
+        if isinstance(self.block_height, Unset):
+            block_height = UNSET
+        else:
+            block_height = self.block_height
 
-        slot = self.slot
+        block_time: int | None | Unset
+        if isinstance(self.block_time, Unset):
+            block_time = UNSET
+        else:
+            block_time = self.block_time
 
-        value = self.value
+        slot: int | None | Unset
+        if isinstance(self.slot, Unset):
+            slot = UNSET
+        else:
+            slot = self.slot
 
-        datum_hash = self.datum_hash
+        value: None | str | Unset
+        if isinstance(self.value, Unset):
+            value = UNSET
+        else:
+            value = self.value
 
-        inline_datum: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.inline_datum, Unset):
+        datum_hash: None | str | Unset
+        if isinstance(self.datum_hash, Unset):
+            datum_hash = UNSET
+        else:
+            datum_hash = self.datum_hash
+
+        inline_datum: dict[str, Any] | None | Unset
+        if isinstance(self.inline_datum, Unset):
+            inline_datum = UNSET
+        elif isinstance(self.inline_datum, InlineDatumDto):
             inline_datum = self.inline_datum.to_dict()
+        else:
+            inline_datum = self.inline_datum
 
-        reference_script: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.reference_script, Unset):
+        reference_script: dict[str, Any] | None | Unset
+        if isinstance(self.reference_script, Unset):
+            reference_script = UNSET
+        elif isinstance(self.reference_script, ReferenceScriptDto):
             reference_script = self.reference_script.to_dict()
+        else:
+            reference_script = self.reference_script
 
-        assets: list[dict[str, Any]] | Unset = UNSET
-        if not isinstance(self.assets, Unset):
+        assets: list[dict[str, Any]] | None | Unset
+        if isinstance(self.assets, Unset):
+            assets = UNSET
+        elif isinstance(self.assets, list):
             assets = []
-            for assets_item_data in self.assets:
-                assets_item = assets_item_data.to_dict()
-                assets.append(assets_item)
+            for assets_type_0_item_data in self.assets:
+                assets_type_0_item = assets_type_0_item_data.to_dict()
+                assets.append(assets_type_0_item)
 
-        spent = self.spent
+        else:
+            assets = self.assets
 
-        block_hash = self.block_hash
+        spent: bool | None | Unset
+        if isinstance(self.spent, Unset):
+            spent = UNSET
+        else:
+            spent = self.spent
 
-        cbor_hex = self.cbor_hex
+        block_hash: None | str | Unset
+        if isinstance(self.block_hash, Unset):
+            block_hash = UNSET
+        else:
+            block_hash = self.block_hash
+
+        cbor_hex: None | str | Unset
+        if isinstance(self.cbor_hex, Unset):
+            cbor_hex = UNSET
+        else:
+            cbor_hex = self.cbor_hex
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -152,56 +222,188 @@ class AddressUtxoDto:
         from ..models.reference_script_dto import ReferenceScriptDto
 
         d = dict(src_dict)
-        tx_hash = d.pop("txHash", UNSET)
 
-        tx_index = d.pop("txIndex", UNSET)
+        def _parse_tx_hash(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        address = d.pop("address", UNSET)
+        tx_hash = _parse_tx_hash(d.pop("txHash", UNSET))
 
-        stake_address = d.pop("stakeAddress", UNSET)
+        def _parse_tx_index(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
 
-        payment_cred = d.pop("paymentCred", UNSET)
+        tx_index = _parse_tx_index(d.pop("txIndex", UNSET))
 
-        epoch = d.pop("epoch", UNSET)
+        def _parse_address(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        block_height = d.pop("blockHeight", UNSET)
+        address = _parse_address(d.pop("address", UNSET))
 
-        block_time = d.pop("blockTime", UNSET)
+        def _parse_stake_address(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        slot = d.pop("slot", UNSET)
+        stake_address = _parse_stake_address(d.pop("stakeAddress", UNSET))
 
-        value = d.pop("value", UNSET)
+        def _parse_payment_cred(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        datum_hash = d.pop("datumHash", UNSET)
+        payment_cred = _parse_payment_cred(d.pop("paymentCred", UNSET))
 
-        _inline_datum = d.pop("inlineDatum", UNSET)
-        inline_datum: InlineDatumDto | Unset
-        if isinstance(_inline_datum, Unset):
-            inline_datum = UNSET
-        else:
-            inline_datum = InlineDatumDto.from_dict(_inline_datum)
+        def _parse_epoch(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
 
-        _reference_script = d.pop("referenceScript", UNSET)
-        reference_script: ReferenceScriptDto | Unset
-        if isinstance(_reference_script, Unset):
-            reference_script = UNSET
-        else:
-            reference_script = ReferenceScriptDto.from_dict(_reference_script)
+        epoch = _parse_epoch(d.pop("epoch", UNSET))
 
-        _assets = d.pop("assets", UNSET)
-        assets: list[AssetBalanceDto] | Unset = UNSET
-        if _assets is not UNSET:
-            assets = []
-            for assets_item_data in _assets:
-                assets_item = AssetBalanceDto.from_dict(assets_item_data)
+        def _parse_block_height(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
 
-                assets.append(assets_item)
+        block_height = _parse_block_height(d.pop("blockHeight", UNSET))
 
-        spent = d.pop("spent", UNSET)
+        def _parse_block_time(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
 
-        block_hash = d.pop("blockHash", UNSET)
+        block_time = _parse_block_time(d.pop("blockTime", UNSET))
 
-        cbor_hex = d.pop("cborHex", UNSET)
+        def _parse_slot(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        slot = _parse_slot(d.pop("slot", UNSET))
+
+        def _parse_value(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        value = _parse_value(d.pop("value", UNSET))
+
+        def _parse_datum_hash(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        datum_hash = _parse_datum_hash(d.pop("datumHash", UNSET))
+
+        def _parse_inline_datum(data: object) -> InlineDatumDto | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                inline_datum_type_0 = InlineDatumDto.from_dict(data)
+
+                return inline_datum_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(InlineDatumDto | None | Unset, data)
+
+        inline_datum = _parse_inline_datum(d.pop("inlineDatum", UNSET))
+
+        def _parse_reference_script(data: object) -> None | ReferenceScriptDto | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                reference_script_type_0 = ReferenceScriptDto.from_dict(data)
+
+                return reference_script_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | ReferenceScriptDto | Unset, data)
+
+        reference_script = _parse_reference_script(d.pop("referenceScript", UNSET))
+
+        def _parse_assets(data: object) -> list[AssetBalanceDto] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                assets_type_0 = []
+                _assets_type_0 = data
+                for assets_type_0_item_data in _assets_type_0:
+                    assets_type_0_item = AssetBalanceDto.from_dict(assets_type_0_item_data)
+
+                    assets_type_0.append(assets_type_0_item)
+
+                return assets_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[AssetBalanceDto] | None | Unset, data)
+
+        assets = _parse_assets(d.pop("assets", UNSET))
+
+        def _parse_spent(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        spent = _parse_spent(d.pop("spent", UNSET))
+
+        def _parse_block_hash(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        block_hash = _parse_block_hash(d.pop("blockHash", UNSET))
+
+        def _parse_cbor_hex(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        cbor_hex = _parse_cbor_hex(d.pop("cborHex", UNSET))
 
         address_utxo_dto = cls(
             tx_hash=tx_hash,

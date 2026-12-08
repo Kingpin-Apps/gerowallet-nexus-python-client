@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -15,62 +15,114 @@ T = TypeVar("T", bound="TokenDto")
 class TokenDto:
     """
     Attributes:
-        token_type (str | Unset):
-        kind (str | Unset):
-        symbol (str | Unset):
-        name (str | Unset):
-        decimals (int | Unset):
-        image_url (str | Unset):
-        image_sha_256 (str | Unset):
-        metadata_source (str | Unset):
-        verified (bool | Unset):
-        issuer_contract (str | Unset):
-        first_seen_block (int | Unset):
-        holders (int | Unset):
-        supply_observed (str | Unset):
+        token_type (None | str | Unset):
+        kind (None | str | Unset):
+        symbol (None | str | Unset):
+        name (None | str | Unset):
+        decimals (int | None | Unset):
+        image_url (None | str | Unset):
+        image_sha_256 (None | str | Unset):
+        metadata_source (None | str | Unset):
+        verified (bool | None | Unset):
+        issuer_contract (None | str | Unset):
+        first_seen_block (int | None | Unset):
+        holders (int | None | Unset):
+        supply_observed (None | str | Unset):
     """
 
-    token_type: str | Unset = UNSET
-    kind: str | Unset = UNSET
-    symbol: str | Unset = UNSET
-    name: str | Unset = UNSET
-    decimals: int | Unset = UNSET
-    image_url: str | Unset = UNSET
-    image_sha_256: str | Unset = UNSET
-    metadata_source: str | Unset = UNSET
-    verified: bool | Unset = UNSET
-    issuer_contract: str | Unset = UNSET
-    first_seen_block: int | Unset = UNSET
-    holders: int | Unset = UNSET
-    supply_observed: str | Unset = UNSET
+    token_type: None | str | Unset = UNSET
+    kind: None | str | Unset = UNSET
+    symbol: None | str | Unset = UNSET
+    name: None | str | Unset = UNSET
+    decimals: int | None | Unset = UNSET
+    image_url: None | str | Unset = UNSET
+    image_sha_256: None | str | Unset = UNSET
+    metadata_source: None | str | Unset = UNSET
+    verified: bool | None | Unset = UNSET
+    issuer_contract: None | str | Unset = UNSET
+    first_seen_block: int | None | Unset = UNSET
+    holders: int | None | Unset = UNSET
+    supply_observed: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        token_type = self.token_type
+        token_type: None | str | Unset
+        if isinstance(self.token_type, Unset):
+            token_type = UNSET
+        else:
+            token_type = self.token_type
 
-        kind = self.kind
+        kind: None | str | Unset
+        if isinstance(self.kind, Unset):
+            kind = UNSET
+        else:
+            kind = self.kind
 
-        symbol = self.symbol
+        symbol: None | str | Unset
+        if isinstance(self.symbol, Unset):
+            symbol = UNSET
+        else:
+            symbol = self.symbol
 
-        name = self.name
+        name: None | str | Unset
+        if isinstance(self.name, Unset):
+            name = UNSET
+        else:
+            name = self.name
 
-        decimals = self.decimals
+        decimals: int | None | Unset
+        if isinstance(self.decimals, Unset):
+            decimals = UNSET
+        else:
+            decimals = self.decimals
 
-        image_url = self.image_url
+        image_url: None | str | Unset
+        if isinstance(self.image_url, Unset):
+            image_url = UNSET
+        else:
+            image_url = self.image_url
 
-        image_sha_256 = self.image_sha_256
+        image_sha_256: None | str | Unset
+        if isinstance(self.image_sha_256, Unset):
+            image_sha_256 = UNSET
+        else:
+            image_sha_256 = self.image_sha_256
 
-        metadata_source = self.metadata_source
+        metadata_source: None | str | Unset
+        if isinstance(self.metadata_source, Unset):
+            metadata_source = UNSET
+        else:
+            metadata_source = self.metadata_source
 
-        verified = self.verified
+        verified: bool | None | Unset
+        if isinstance(self.verified, Unset):
+            verified = UNSET
+        else:
+            verified = self.verified
 
-        issuer_contract = self.issuer_contract
+        issuer_contract: None | str | Unset
+        if isinstance(self.issuer_contract, Unset):
+            issuer_contract = UNSET
+        else:
+            issuer_contract = self.issuer_contract
 
-        first_seen_block = self.first_seen_block
+        first_seen_block: int | None | Unset
+        if isinstance(self.first_seen_block, Unset):
+            first_seen_block = UNSET
+        else:
+            first_seen_block = self.first_seen_block
 
-        holders = self.holders
+        holders: int | None | Unset
+        if isinstance(self.holders, Unset):
+            holders = UNSET
+        else:
+            holders = self.holders
 
-        supply_observed = self.supply_observed
+        supply_observed: None | str | Unset
+        if isinstance(self.supply_observed, Unset):
+            supply_observed = UNSET
+        else:
+            supply_observed = self.supply_observed
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -107,31 +159,123 @@ class TokenDto:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        token_type = d.pop("tokenType", UNSET)
 
-        kind = d.pop("kind", UNSET)
+        def _parse_token_type(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        symbol = d.pop("symbol", UNSET)
+        token_type = _parse_token_type(d.pop("tokenType", UNSET))
 
-        name = d.pop("name", UNSET)
+        def _parse_kind(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        decimals = d.pop("decimals", UNSET)
+        kind = _parse_kind(d.pop("kind", UNSET))
 
-        image_url = d.pop("imageUrl", UNSET)
+        def _parse_symbol(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        image_sha_256 = d.pop("imageSha256", UNSET)
+        symbol = _parse_symbol(d.pop("symbol", UNSET))
 
-        metadata_source = d.pop("metadataSource", UNSET)
+        def _parse_name(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        verified = d.pop("verified", UNSET)
+        name = _parse_name(d.pop("name", UNSET))
 
-        issuer_contract = d.pop("issuerContract", UNSET)
+        def _parse_decimals(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
 
-        first_seen_block = d.pop("firstSeenBlock", UNSET)
+        decimals = _parse_decimals(d.pop("decimals", UNSET))
 
-        holders = d.pop("holders", UNSET)
+        def _parse_image_url(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        supply_observed = d.pop("supplyObserved", UNSET)
+        image_url = _parse_image_url(d.pop("imageUrl", UNSET))
+
+        def _parse_image_sha_256(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        image_sha_256 = _parse_image_sha_256(d.pop("imageSha256", UNSET))
+
+        def _parse_metadata_source(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        metadata_source = _parse_metadata_source(d.pop("metadataSource", UNSET))
+
+        def _parse_verified(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        verified = _parse_verified(d.pop("verified", UNSET))
+
+        def _parse_issuer_contract(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        issuer_contract = _parse_issuer_contract(d.pop("issuerContract", UNSET))
+
+        def _parse_first_seen_block(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        first_seen_block = _parse_first_seen_block(d.pop("firstSeenBlock", UNSET))
+
+        def _parse_holders(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        holders = _parse_holders(d.pop("holders", UNSET))
+
+        def _parse_supply_observed(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        supply_observed = _parse_supply_observed(d.pop("supplyObserved", UNSET))
 
         token_dto = cls(
             token_type=token_type,

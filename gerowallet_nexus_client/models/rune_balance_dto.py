@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -15,30 +15,50 @@ T = TypeVar("T", bound="RuneBalanceDto")
 class RuneBalanceDto:
     """
     Attributes:
-        rune_id (str | Unset):
-        name (str | Unset):
-        amount (int | Unset):
-        divisibility (int | Unset):
-        symbol (str | Unset):
+        rune_id (None | str | Unset):
+        name (None | str | Unset):
+        amount (int | None | Unset):
+        divisibility (int | None | Unset):
+        symbol (None | str | Unset):
     """
 
-    rune_id: str | Unset = UNSET
-    name: str | Unset = UNSET
-    amount: int | Unset = UNSET
-    divisibility: int | Unset = UNSET
-    symbol: str | Unset = UNSET
+    rune_id: None | str | Unset = UNSET
+    name: None | str | Unset = UNSET
+    amount: int | None | Unset = UNSET
+    divisibility: int | None | Unset = UNSET
+    symbol: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        rune_id = self.rune_id
+        rune_id: None | str | Unset
+        if isinstance(self.rune_id, Unset):
+            rune_id = UNSET
+        else:
+            rune_id = self.rune_id
 
-        name = self.name
+        name: None | str | Unset
+        if isinstance(self.name, Unset):
+            name = UNSET
+        else:
+            name = self.name
 
-        amount = self.amount
+        amount: int | None | Unset
+        if isinstance(self.amount, Unset):
+            amount = UNSET
+        else:
+            amount = self.amount
 
-        divisibility = self.divisibility
+        divisibility: int | None | Unset
+        if isinstance(self.divisibility, Unset):
+            divisibility = UNSET
+        else:
+            divisibility = self.divisibility
 
-        symbol = self.symbol
+        symbol: None | str | Unset
+        if isinstance(self.symbol, Unset):
+            symbol = UNSET
+        else:
+            symbol = self.symbol
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -59,15 +79,51 @@ class RuneBalanceDto:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        rune_id = d.pop("runeId", UNSET)
 
-        name = d.pop("name", UNSET)
+        def _parse_rune_id(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        amount = d.pop("amount", UNSET)
+        rune_id = _parse_rune_id(d.pop("runeId", UNSET))
 
-        divisibility = d.pop("divisibility", UNSET)
+        def _parse_name(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        symbol = d.pop("symbol", UNSET)
+        name = _parse_name(d.pop("name", UNSET))
+
+        def _parse_amount(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        amount = _parse_amount(d.pop("amount", UNSET))
+
+        def _parse_divisibility(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        divisibility = _parse_divisibility(d.pop("divisibility", UNSET))
+
+        def _parse_symbol(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        symbol = _parse_symbol(d.pop("symbol", UNSET))
 
         rune_balance_dto = cls(
             rune_id=rune_id,

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -19,31 +19,48 @@ T = TypeVar("T", bound="MarketDataPoolStatsReport")
 class MarketDataPoolStatsReport:
     """
     Attributes:
-        window (str | Unset):
-        from_ (int | Unset):
-        to (int | Unset):
-        pools (list[MarketDataPoolStats] | Unset):
+        window (None | str | Unset):
+        from_ (int | None | Unset):
+        to (int | None | Unset):
+        pools (list[MarketDataPoolStats] | None | Unset):
     """
 
-    window: str | Unset = UNSET
-    from_: int | Unset = UNSET
-    to: int | Unset = UNSET
-    pools: list[MarketDataPoolStats] | Unset = UNSET
+    window: None | str | Unset = UNSET
+    from_: int | None | Unset = UNSET
+    to: int | None | Unset = UNSET
+    pools: list[MarketDataPoolStats] | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        window = self.window
+        window: None | str | Unset
+        if isinstance(self.window, Unset):
+            window = UNSET
+        else:
+            window = self.window
 
-        from_ = self.from_
+        from_: int | None | Unset
+        if isinstance(self.from_, Unset):
+            from_ = UNSET
+        else:
+            from_ = self.from_
 
-        to = self.to
+        to: int | None | Unset
+        if isinstance(self.to, Unset):
+            to = UNSET
+        else:
+            to = self.to
 
-        pools: list[dict[str, Any]] | Unset = UNSET
-        if not isinstance(self.pools, Unset):
+        pools: list[dict[str, Any]] | None | Unset
+        if isinstance(self.pools, Unset):
+            pools = UNSET
+        elif isinstance(self.pools, list):
             pools = []
-            for pools_item_data in self.pools:
-                pools_item = pools_item_data.to_dict()
-                pools.append(pools_item)
+            for pools_type_0_item_data in self.pools:
+                pools_type_0_item = pools_type_0_item_data.to_dict()
+                pools.append(pools_type_0_item)
+
+        else:
+            pools = self.pools
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -64,20 +81,55 @@ class MarketDataPoolStatsReport:
         from ..models.market_data_pool_stats import MarketDataPoolStats
 
         d = dict(src_dict)
-        window = d.pop("window", UNSET)
 
-        from_ = d.pop("from", UNSET)
+        def _parse_window(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        to = d.pop("to", UNSET)
+        window = _parse_window(d.pop("window", UNSET))
 
-        _pools = d.pop("pools", UNSET)
-        pools: list[MarketDataPoolStats] | Unset = UNSET
-        if _pools is not UNSET:
-            pools = []
-            for pools_item_data in _pools:
-                pools_item = MarketDataPoolStats.from_dict(pools_item_data)
+        def _parse_from_(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
 
-                pools.append(pools_item)
+        from_ = _parse_from_(d.pop("from", UNSET))
+
+        def _parse_to(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        to = _parse_to(d.pop("to", UNSET))
+
+        def _parse_pools(data: object) -> list[MarketDataPoolStats] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                pools_type_0 = []
+                _pools_type_0 = data
+                for pools_type_0_item_data in _pools_type_0:
+                    pools_type_0_item = MarketDataPoolStats.from_dict(pools_type_0_item_data)
+
+                    pools_type_0.append(pools_type_0_item)
+
+                return pools_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[MarketDataPoolStats] | None | Unset, data)
+
+        pools = _parse_pools(d.pop("pools", UNSET))
 
         market_data_pool_stats_report = cls(
             window=window,

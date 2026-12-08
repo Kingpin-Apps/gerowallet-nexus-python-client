@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -15,42 +15,74 @@ T = TypeVar("T", bound="MarketDataProtocolStats")
 class MarketDataProtocolStats:
     """
     Attributes:
-        dex (str | Unset):
-        tvl_ada (float | Unset):
-        pools (int | Unset):
-        volume_ada (float | Unset):
-        organic_volume_ada (float | Unset):
-        trades (int | Unset):
-        previous_volume_ada (float | Unset):
-        previous_trades (int | Unset):
+        dex (None | str | Unset):
+        tvl_ada (float | None | Unset):
+        pools (int | None | Unset):
+        volume_ada (float | None | Unset):
+        organic_volume_ada (float | None | Unset):
+        trades (int | None | Unset):
+        previous_volume_ada (float | None | Unset):
+        previous_trades (int | None | Unset):
     """
 
-    dex: str | Unset = UNSET
-    tvl_ada: float | Unset = UNSET
-    pools: int | Unset = UNSET
-    volume_ada: float | Unset = UNSET
-    organic_volume_ada: float | Unset = UNSET
-    trades: int | Unset = UNSET
-    previous_volume_ada: float | Unset = UNSET
-    previous_trades: int | Unset = UNSET
+    dex: None | str | Unset = UNSET
+    tvl_ada: float | None | Unset = UNSET
+    pools: int | None | Unset = UNSET
+    volume_ada: float | None | Unset = UNSET
+    organic_volume_ada: float | None | Unset = UNSET
+    trades: int | None | Unset = UNSET
+    previous_volume_ada: float | None | Unset = UNSET
+    previous_trades: int | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        dex = self.dex
+        dex: None | str | Unset
+        if isinstance(self.dex, Unset):
+            dex = UNSET
+        else:
+            dex = self.dex
 
-        tvl_ada = self.tvl_ada
+        tvl_ada: float | None | Unset
+        if isinstance(self.tvl_ada, Unset):
+            tvl_ada = UNSET
+        else:
+            tvl_ada = self.tvl_ada
 
-        pools = self.pools
+        pools: int | None | Unset
+        if isinstance(self.pools, Unset):
+            pools = UNSET
+        else:
+            pools = self.pools
 
-        volume_ada = self.volume_ada
+        volume_ada: float | None | Unset
+        if isinstance(self.volume_ada, Unset):
+            volume_ada = UNSET
+        else:
+            volume_ada = self.volume_ada
 
-        organic_volume_ada = self.organic_volume_ada
+        organic_volume_ada: float | None | Unset
+        if isinstance(self.organic_volume_ada, Unset):
+            organic_volume_ada = UNSET
+        else:
+            organic_volume_ada = self.organic_volume_ada
 
-        trades = self.trades
+        trades: int | None | Unset
+        if isinstance(self.trades, Unset):
+            trades = UNSET
+        else:
+            trades = self.trades
 
-        previous_volume_ada = self.previous_volume_ada
+        previous_volume_ada: float | None | Unset
+        if isinstance(self.previous_volume_ada, Unset):
+            previous_volume_ada = UNSET
+        else:
+            previous_volume_ada = self.previous_volume_ada
 
-        previous_trades = self.previous_trades
+        previous_trades: int | None | Unset
+        if isinstance(self.previous_trades, Unset):
+            previous_trades = UNSET
+        else:
+            previous_trades = self.previous_trades
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -77,21 +109,78 @@ class MarketDataProtocolStats:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        dex = d.pop("dex", UNSET)
 
-        tvl_ada = d.pop("tvlAda", UNSET)
+        def _parse_dex(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        pools = d.pop("pools", UNSET)
+        dex = _parse_dex(d.pop("dex", UNSET))
 
-        volume_ada = d.pop("volumeAda", UNSET)
+        def _parse_tvl_ada(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
 
-        organic_volume_ada = d.pop("organicVolumeAda", UNSET)
+        tvl_ada = _parse_tvl_ada(d.pop("tvlAda", UNSET))
 
-        trades = d.pop("trades", UNSET)
+        def _parse_pools(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
 
-        previous_volume_ada = d.pop("previousVolumeAda", UNSET)
+        pools = _parse_pools(d.pop("pools", UNSET))
 
-        previous_trades = d.pop("previousTrades", UNSET)
+        def _parse_volume_ada(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
+
+        volume_ada = _parse_volume_ada(d.pop("volumeAda", UNSET))
+
+        def _parse_organic_volume_ada(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
+
+        organic_volume_ada = _parse_organic_volume_ada(d.pop("organicVolumeAda", UNSET))
+
+        def _parse_trades(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        trades = _parse_trades(d.pop("trades", UNSET))
+
+        def _parse_previous_volume_ada(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
+
+        previous_volume_ada = _parse_previous_volume_ada(d.pop("previousVolumeAda", UNSET))
+
+        def _parse_previous_trades(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        previous_trades = _parse_previous_trades(d.pop("previousTrades", UNSET))
 
         market_data_protocol_stats = cls(
             dex=dex,

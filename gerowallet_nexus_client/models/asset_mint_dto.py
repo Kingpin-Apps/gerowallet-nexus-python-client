@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -18,26 +18,26 @@ class AssetMintDto:
 
     Attributes:
         action (AssetMintDtoAction | Unset): Whether the transaction increased or decreased supply Example: MINT.
-        quantity (str | Unset): Signed change in supply. Positive for a mint, negative for a burn. A string to avoid
-            precision loss on large supplies. Example: 76715880000.
-        unit (str | Unset): Asset unit (policy id + hex asset name) the event applies to Example:
+        quantity (None | str | Unset): Signed change in supply. Positive for a mint, negative for a burn. A string to
+            avoid precision loss on large supplies. Example: 76715880000.
+        unit (None | str | Unset): Asset unit (policy id + hex asset name) the event applies to Example:
             279c909f348e533da5808898f87f9a14bb2c3dfbbacccd631d927a3f534e454b.
-        tx_hash (str | Unset): Transaction carrying the mint or burn Example:
+        tx_hash (None | str | Unset): Transaction carrying the mint or burn Example:
             bda114e910c35292c8941a902b0d8854f1998f5c557b3f124ebf15e25d26fadf.
-        slot (int | Unset): Absolute slot of that transaction Example: 90914122.
-        block_height (int | Unset): Height of the block containing the transaction Example: 9384756.
-        block_time (int | Unset): Unix time of that block, in seconds Example: 1700000000.
-        epoch (int | Unset): Epoch of that block Example: 450.
+        slot (int | None | Unset): Absolute slot of that transaction Example: 90914122.
+        block_height (int | None | Unset): Height of the block containing the transaction Example: 9384756.
+        block_time (int | None | Unset): Unix time of that block, in seconds Example: 1700000000.
+        epoch (int | None | Unset): Epoch of that block Example: 450.
     """
 
     action: AssetMintDtoAction | Unset = UNSET
-    quantity: str | Unset = UNSET
-    unit: str | Unset = UNSET
-    tx_hash: str | Unset = UNSET
-    slot: int | Unset = UNSET
-    block_height: int | Unset = UNSET
-    block_time: int | Unset = UNSET
-    epoch: int | Unset = UNSET
+    quantity: None | str | Unset = UNSET
+    unit: None | str | Unset = UNSET
+    tx_hash: None | str | Unset = UNSET
+    slot: int | None | Unset = UNSET
+    block_height: int | None | Unset = UNSET
+    block_time: int | None | Unset = UNSET
+    epoch: int | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -45,19 +45,47 @@ class AssetMintDto:
         if not isinstance(self.action, Unset):
             action = self.action.value
 
-        quantity = self.quantity
+        quantity: None | str | Unset
+        if isinstance(self.quantity, Unset):
+            quantity = UNSET
+        else:
+            quantity = self.quantity
 
-        unit = self.unit
+        unit: None | str | Unset
+        if isinstance(self.unit, Unset):
+            unit = UNSET
+        else:
+            unit = self.unit
 
-        tx_hash = self.tx_hash
+        tx_hash: None | str | Unset
+        if isinstance(self.tx_hash, Unset):
+            tx_hash = UNSET
+        else:
+            tx_hash = self.tx_hash
 
-        slot = self.slot
+        slot: int | None | Unset
+        if isinstance(self.slot, Unset):
+            slot = UNSET
+        else:
+            slot = self.slot
 
-        block_height = self.block_height
+        block_height: int | None | Unset
+        if isinstance(self.block_height, Unset):
+            block_height = UNSET
+        else:
+            block_height = self.block_height
 
-        block_time = self.block_time
+        block_time: int | None | Unset
+        if isinstance(self.block_time, Unset):
+            block_time = UNSET
+        else:
+            block_time = self.block_time
 
-        epoch = self.epoch
+        epoch: int | None | Unset
+        if isinstance(self.epoch, Unset):
+            epoch = UNSET
+        else:
+            epoch = self.epoch
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -91,19 +119,68 @@ class AssetMintDto:
         else:
             action = AssetMintDtoAction(_action)
 
-        quantity = d.pop("quantity", UNSET)
+        def _parse_quantity(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        unit = d.pop("unit", UNSET)
+        quantity = _parse_quantity(d.pop("quantity", UNSET))
 
-        tx_hash = d.pop("txHash", UNSET)
+        def _parse_unit(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        slot = d.pop("slot", UNSET)
+        unit = _parse_unit(d.pop("unit", UNSET))
 
-        block_height = d.pop("blockHeight", UNSET)
+        def _parse_tx_hash(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        block_time = d.pop("blockTime", UNSET)
+        tx_hash = _parse_tx_hash(d.pop("txHash", UNSET))
 
-        epoch = d.pop("epoch", UNSET)
+        def _parse_slot(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        slot = _parse_slot(d.pop("slot", UNSET))
+
+        def _parse_block_height(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        block_height = _parse_block_height(d.pop("blockHeight", UNSET))
+
+        def _parse_block_time(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        block_time = _parse_block_time(d.pop("blockTime", UNSET))
+
+        def _parse_epoch(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        epoch = _parse_epoch(d.pop("epoch", UNSET))
 
         asset_mint_dto = cls(
             action=action,

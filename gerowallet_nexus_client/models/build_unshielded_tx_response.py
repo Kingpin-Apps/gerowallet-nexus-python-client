@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -19,27 +19,40 @@ T = TypeVar("T", bound="BuildUnshieldedTxResponse")
 class BuildUnshieldedTxResponse:
     """
     Attributes:
-        unproven_tx_hex (str | Unset):
-        tx_hash (str | Unset):
-        segments_to_sign (list[SegmentToSign] | Unset):
+        unproven_tx_hex (None | str | Unset):
+        tx_hash (None | str | Unset):
+        segments_to_sign (list[SegmentToSign] | None | Unset):
     """
 
-    unproven_tx_hex: str | Unset = UNSET
-    tx_hash: str | Unset = UNSET
-    segments_to_sign: list[SegmentToSign] | Unset = UNSET
+    unproven_tx_hex: None | str | Unset = UNSET
+    tx_hash: None | str | Unset = UNSET
+    segments_to_sign: list[SegmentToSign] | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        unproven_tx_hex = self.unproven_tx_hex
+        unproven_tx_hex: None | str | Unset
+        if isinstance(self.unproven_tx_hex, Unset):
+            unproven_tx_hex = UNSET
+        else:
+            unproven_tx_hex = self.unproven_tx_hex
 
-        tx_hash = self.tx_hash
+        tx_hash: None | str | Unset
+        if isinstance(self.tx_hash, Unset):
+            tx_hash = UNSET
+        else:
+            tx_hash = self.tx_hash
 
-        segments_to_sign: list[dict[str, Any]] | Unset = UNSET
-        if not isinstance(self.segments_to_sign, Unset):
+        segments_to_sign: list[dict[str, Any]] | None | Unset
+        if isinstance(self.segments_to_sign, Unset):
+            segments_to_sign = UNSET
+        elif isinstance(self.segments_to_sign, list):
             segments_to_sign = []
-            for segments_to_sign_item_data in self.segments_to_sign:
-                segments_to_sign_item = segments_to_sign_item_data.to_dict()
-                segments_to_sign.append(segments_to_sign_item)
+            for segments_to_sign_type_0_item_data in self.segments_to_sign:
+                segments_to_sign_type_0_item = segments_to_sign_type_0_item_data.to_dict()
+                segments_to_sign.append(segments_to_sign_type_0_item)
+
+        else:
+            segments_to_sign = self.segments_to_sign
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -58,18 +71,46 @@ class BuildUnshieldedTxResponse:
         from ..models.segment_to_sign import SegmentToSign
 
         d = dict(src_dict)
-        unproven_tx_hex = d.pop("unprovenTxHex", UNSET)
 
-        tx_hash = d.pop("txHash", UNSET)
+        def _parse_unproven_tx_hex(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        _segments_to_sign = d.pop("segmentsToSign", UNSET)
-        segments_to_sign: list[SegmentToSign] | Unset = UNSET
-        if _segments_to_sign is not UNSET:
-            segments_to_sign = []
-            for segments_to_sign_item_data in _segments_to_sign:
-                segments_to_sign_item = SegmentToSign.from_dict(segments_to_sign_item_data)
+        unproven_tx_hex = _parse_unproven_tx_hex(d.pop("unprovenTxHex", UNSET))
 
-                segments_to_sign.append(segments_to_sign_item)
+        def _parse_tx_hash(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        tx_hash = _parse_tx_hash(d.pop("txHash", UNSET))
+
+        def _parse_segments_to_sign(data: object) -> list[SegmentToSign] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                segments_to_sign_type_0 = []
+                _segments_to_sign_type_0 = data
+                for segments_to_sign_type_0_item_data in _segments_to_sign_type_0:
+                    segments_to_sign_type_0_item = SegmentToSign.from_dict(segments_to_sign_type_0_item_data)
+
+                    segments_to_sign_type_0.append(segments_to_sign_type_0_item)
+
+                return segments_to_sign_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[SegmentToSign] | None | Unset, data)
+
+        segments_to_sign = _parse_segments_to_sign(d.pop("segmentsToSign", UNSET))
 
         build_unshielded_tx_response = cls(
             unproven_tx_hex=unproven_tx_hex,

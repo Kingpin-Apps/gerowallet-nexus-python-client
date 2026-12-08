@@ -16,31 +16,48 @@ class Origin:
     """The request's Origin, and the key's registered origins.
 
     Attributes:
-        presented (str | Unset): The Origin header on this request. Absent when none was sent, and always absent on the
-            dashboard endpoint. Example: https://app.partner.com.
-        registered (bool | Unset): Whether the presented Origin is registered on this key. Null when there was no Origin
-            to check.
-        registered_count (int | Unset): How many origins are registered on the key. The list itself is never returned to
-            a caller who only holds the key. Example: 2.
-        allowed_origins (list[str] | Unset): The registered origins. Returned only to the key's owner over a browser
-            session, never to a caller presenting the key.
+        presented (None | str | Unset): The Origin header on this request. Absent when none was sent, and always absent
+            on the dashboard endpoint. Example: https://app.partner.com.
+        registered (bool | None | Unset): Whether the presented Origin is registered on this key. Null when there was no
+            Origin to check.
+        registered_count (int | None | Unset): How many origins are registered on the key. The list itself is never
+            returned to a caller who only holds the key. Example: 2.
+        allowed_origins (list[str] | None | Unset): The registered origins. Returned only to the key's owner over a
+            browser session, never to a caller presenting the key.
     """
 
-    presented: str | Unset = UNSET
-    registered: bool | Unset = UNSET
-    registered_count: int | Unset = UNSET
-    allowed_origins: list[str] | Unset = UNSET
+    presented: None | str | Unset = UNSET
+    registered: bool | None | Unset = UNSET
+    registered_count: int | None | Unset = UNSET
+    allowed_origins: list[str] | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        presented = self.presented
+        presented: None | str | Unset
+        if isinstance(self.presented, Unset):
+            presented = UNSET
+        else:
+            presented = self.presented
 
-        registered = self.registered
+        registered: bool | None | Unset
+        if isinstance(self.registered, Unset):
+            registered = UNSET
+        else:
+            registered = self.registered
 
-        registered_count = self.registered_count
+        registered_count: int | None | Unset
+        if isinstance(self.registered_count, Unset):
+            registered_count = UNSET
+        else:
+            registered_count = self.registered_count
 
-        allowed_origins: list[str] | Unset = UNSET
-        if not isinstance(self.allowed_origins, Unset):
+        allowed_origins: list[str] | None | Unset
+        if isinstance(self.allowed_origins, Unset):
+            allowed_origins = UNSET
+        elif isinstance(self.allowed_origins, list):
+            allowed_origins = self.allowed_origins
+
+        else:
             allowed_origins = self.allowed_origins
 
         field_dict: dict[str, Any] = {}
@@ -60,13 +77,50 @@ class Origin:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        presented = d.pop("presented", UNSET)
 
-        registered = d.pop("registered", UNSET)
+        def _parse_presented(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        registered_count = d.pop("registeredCount", UNSET)
+        presented = _parse_presented(d.pop("presented", UNSET))
 
-        allowed_origins = cast(list[str], d.pop("allowedOrigins", UNSET))
+        def _parse_registered(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        registered = _parse_registered(d.pop("registered", UNSET))
+
+        def _parse_registered_count(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        registered_count = _parse_registered_count(d.pop("registeredCount", UNSET))
+
+        def _parse_allowed_origins(data: object) -> list[str] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                allowed_origins_type_0 = cast(list[str], data)
+
+                return allowed_origins_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[str] | None | Unset, data)
+
+        allowed_origins = _parse_allowed_origins(d.pop("allowedOrigins", UNSET))
 
         origin = cls(
             presented=presented,

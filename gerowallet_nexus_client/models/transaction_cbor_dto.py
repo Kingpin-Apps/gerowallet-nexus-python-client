@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -15,38 +15,66 @@ T = TypeVar("T", bound="TransactionCborDto")
 class TransactionCborDto:
     """
     Attributes:
-        tx_hash (str | Unset):
-        block_hash (str | Unset):
-        block_height (int | Unset):
-        epoch_no (int | Unset):
-        absolute_slot (int | Unset):
-        tx_timestamp (str | Unset):
-        cbor (str | Unset):
+        tx_hash (None | str | Unset):
+        block_hash (None | str | Unset):
+        block_height (int | None | Unset):
+        epoch_no (int | None | Unset):
+        absolute_slot (int | None | Unset):
+        tx_timestamp (None | str | Unset):
+        cbor (None | str | Unset):
     """
 
-    tx_hash: str | Unset = UNSET
-    block_hash: str | Unset = UNSET
-    block_height: int | Unset = UNSET
-    epoch_no: int | Unset = UNSET
-    absolute_slot: int | Unset = UNSET
-    tx_timestamp: str | Unset = UNSET
-    cbor: str | Unset = UNSET
+    tx_hash: None | str | Unset = UNSET
+    block_hash: None | str | Unset = UNSET
+    block_height: int | None | Unset = UNSET
+    epoch_no: int | None | Unset = UNSET
+    absolute_slot: int | None | Unset = UNSET
+    tx_timestamp: None | str | Unset = UNSET
+    cbor: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        tx_hash = self.tx_hash
+        tx_hash: None | str | Unset
+        if isinstance(self.tx_hash, Unset):
+            tx_hash = UNSET
+        else:
+            tx_hash = self.tx_hash
 
-        block_hash = self.block_hash
+        block_hash: None | str | Unset
+        if isinstance(self.block_hash, Unset):
+            block_hash = UNSET
+        else:
+            block_hash = self.block_hash
 
-        block_height = self.block_height
+        block_height: int | None | Unset
+        if isinstance(self.block_height, Unset):
+            block_height = UNSET
+        else:
+            block_height = self.block_height
 
-        epoch_no = self.epoch_no
+        epoch_no: int | None | Unset
+        if isinstance(self.epoch_no, Unset):
+            epoch_no = UNSET
+        else:
+            epoch_no = self.epoch_no
 
-        absolute_slot = self.absolute_slot
+        absolute_slot: int | None | Unset
+        if isinstance(self.absolute_slot, Unset):
+            absolute_slot = UNSET
+        else:
+            absolute_slot = self.absolute_slot
 
-        tx_timestamp = self.tx_timestamp
+        tx_timestamp: None | str | Unset
+        if isinstance(self.tx_timestamp, Unset):
+            tx_timestamp = UNSET
+        else:
+            tx_timestamp = self.tx_timestamp
 
-        cbor = self.cbor
+        cbor: None | str | Unset
+        if isinstance(self.cbor, Unset):
+            cbor = UNSET
+        else:
+            cbor = self.cbor
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -71,19 +99,69 @@ class TransactionCborDto:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        tx_hash = d.pop("txHash", UNSET)
 
-        block_hash = d.pop("blockHash", UNSET)
+        def _parse_tx_hash(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        block_height = d.pop("blockHeight", UNSET)
+        tx_hash = _parse_tx_hash(d.pop("txHash", UNSET))
 
-        epoch_no = d.pop("epochNo", UNSET)
+        def _parse_block_hash(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        absolute_slot = d.pop("absoluteSlot", UNSET)
+        block_hash = _parse_block_hash(d.pop("blockHash", UNSET))
 
-        tx_timestamp = d.pop("txTimestamp", UNSET)
+        def _parse_block_height(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
 
-        cbor = d.pop("cbor", UNSET)
+        block_height = _parse_block_height(d.pop("blockHeight", UNSET))
+
+        def _parse_epoch_no(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        epoch_no = _parse_epoch_no(d.pop("epochNo", UNSET))
+
+        def _parse_absolute_slot(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        absolute_slot = _parse_absolute_slot(d.pop("absoluteSlot", UNSET))
+
+        def _parse_tx_timestamp(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        tx_timestamp = _parse_tx_timestamp(d.pop("txTimestamp", UNSET))
+
+        def _parse_cbor(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        cbor = _parse_cbor(d.pop("cbor", UNSET))
 
         transaction_cbor_dto = cls(
             tx_hash=tx_hash,

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -19,20 +19,30 @@ T = TypeVar("T", bound="FeeChoice")
 class FeeChoice:
     """
     Attributes:
-        tier (str | Unset):
-        custom (CustomFee | Unset):
+        tier (None | str | Unset):
+        custom (CustomFee | None | Unset):
     """
 
-    tier: str | Unset = UNSET
-    custom: CustomFee | Unset = UNSET
+    tier: None | str | Unset = UNSET
+    custom: CustomFee | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        tier = self.tier
+        from ..models.custom_fee import CustomFee
 
-        custom: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.custom, Unset):
+        tier: None | str | Unset
+        if isinstance(self.tier, Unset):
+            tier = UNSET
+        else:
+            tier = self.tier
+
+        custom: dict[str, Any] | None | Unset
+        if isinstance(self.custom, Unset):
+            custom = UNSET
+        elif isinstance(self.custom, CustomFee):
             custom = self.custom.to_dict()
+        else:
+            custom = self.custom
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -49,14 +59,32 @@ class FeeChoice:
         from ..models.custom_fee import CustomFee
 
         d = dict(src_dict)
-        tier = d.pop("tier", UNSET)
 
-        _custom = d.pop("custom", UNSET)
-        custom: CustomFee | Unset
-        if isinstance(_custom, Unset):
-            custom = UNSET
-        else:
-            custom = CustomFee.from_dict(_custom)
+        def _parse_tier(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        tier = _parse_tier(d.pop("tier", UNSET))
+
+        def _parse_custom(data: object) -> CustomFee | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                custom_type_0 = CustomFee.from_dict(data)
+
+                return custom_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(CustomFee | None | Unset, data)
+
+        custom = _parse_custom(d.pop("custom", UNSET))
 
         fee_choice = cls(
             tier=tier,

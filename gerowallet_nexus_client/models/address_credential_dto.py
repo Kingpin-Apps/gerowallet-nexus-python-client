@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -18,12 +18,12 @@ class AddressCredentialDto:
 
     Attributes:
         kind (AddressCredentialDtoKind | Unset): Credential kind Example: key.
-        hash_ (str | Unset): Hex-encoded 28-byte credential hash Example:
+        hash_ (None | str | Unset): Hex-encoded 28-byte credential hash Example:
             9493315cd92eb5d8c4304e67b7e16ae36d61d34502694657811a2c8e.
     """
 
     kind: AddressCredentialDtoKind | Unset = UNSET
-    hash_: str | Unset = UNSET
+    hash_: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -31,7 +31,11 @@ class AddressCredentialDto:
         if not isinstance(self.kind, Unset):
             kind = self.kind.value
 
-        hash_ = self.hash_
+        hash_: None | str | Unset
+        if isinstance(self.hash_, Unset):
+            hash_ = UNSET
+        else:
+            hash_ = self.hash_
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -53,7 +57,14 @@ class AddressCredentialDto:
         else:
             kind = AddressCredentialDtoKind(_kind)
 
-        hash_ = d.pop("hash", UNSET)
+        def _parse_hash_(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        hash_ = _parse_hash_(d.pop("hash", UNSET))
 
         address_credential_dto = cls(
             kind=kind,

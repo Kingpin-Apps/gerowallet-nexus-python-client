@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -21,12 +21,12 @@ class TxOutputRequest:
     Attributes:
         address (str):
         lovelace (str):
-        assets (list[TxAssetRequest] | Unset):
+        assets (list[TxAssetRequest] | None | Unset):
     """
 
     address: str
     lovelace: str
-    assets: list[TxAssetRequest] | Unset = UNSET
+    assets: list[TxAssetRequest] | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -34,12 +34,17 @@ class TxOutputRequest:
 
         lovelace = self.lovelace
 
-        assets: list[dict[str, Any]] | Unset = UNSET
-        if not isinstance(self.assets, Unset):
+        assets: list[dict[str, Any]] | None | Unset
+        if isinstance(self.assets, Unset):
+            assets = UNSET
+        elif isinstance(self.assets, list):
             assets = []
-            for assets_item_data in self.assets:
-                assets_item = assets_item_data.to_dict()
-                assets.append(assets_item)
+            for assets_type_0_item_data in self.assets:
+                assets_type_0_item = assets_type_0_item_data.to_dict()
+                assets.append(assets_type_0_item)
+
+        else:
+            assets = self.assets
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -63,14 +68,27 @@ class TxOutputRequest:
 
         lovelace = d.pop("lovelace")
 
-        _assets = d.pop("assets", UNSET)
-        assets: list[TxAssetRequest] | Unset = UNSET
-        if _assets is not UNSET:
-            assets = []
-            for assets_item_data in _assets:
-                assets_item = TxAssetRequest.from_dict(assets_item_data)
+        def _parse_assets(data: object) -> list[TxAssetRequest] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                assets_type_0 = []
+                _assets_type_0 = data
+                for assets_type_0_item_data in _assets_type_0:
+                    assets_type_0_item = TxAssetRequest.from_dict(assets_type_0_item_data)
 
-                assets.append(assets_item)
+                    assets_type_0.append(assets_type_0_item)
+
+                return assets_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[TxAssetRequest] | None | Unset, data)
+
+        assets = _parse_assets(d.pop("assets", UNSET))
 
         tx_output_request = cls(
             address=address,

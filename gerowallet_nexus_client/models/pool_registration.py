@@ -19,101 +19,187 @@ T = TypeVar("T", bound="PoolRegistration")
 class PoolRegistration:
     """
     Attributes:
-        block_number (int | Unset):
-        block_time (int | Unset):
-        tx_hash (str | Unset):
-        cert_index (int | Unset):
-        tx_index (int | Unset):
-        pool_id (str | Unset):
-        vrf_key_hash (str | Unset):
-        pledge (int | Unset):
-        cost (int | Unset):
-        margin (float | Unset):
-        margin_numerator (int | Unset):
-        margin_denominator (int | Unset):
-        reward_account (str | Unset):
-        pool_owners (list[str] | Unset):
-        relays (list[RelayUiDto] | Unset):
-        metadata_url (str | Unset):
-        metadata_hash (str | Unset):
-        epoch (int | Unset):
-        slot (int | Unset):
-        block_hash (str | Unset):
-        pool_id_bech_32 (str | Unset):
+        block_number (int | None | Unset):
+        block_time (int | None | Unset):
+        tx_hash (None | str | Unset):
+        cert_index (int | None | Unset):
+        tx_index (int | None | Unset):
+        pool_id (None | str | Unset):
+        vrf_key_hash (None | str | Unset):
+        pledge (int | None | Unset):
+        cost (int | None | Unset):
+        margin (float | None | Unset):
+        margin_numerator (int | None | Unset):
+        margin_denominator (int | None | Unset):
+        reward_account (None | str | Unset):
+        pool_owners (list[str] | None | Unset):
+        relays (list[RelayUiDto] | None | Unset):
+        metadata_url (None | str | Unset):
+        metadata_hash (None | str | Unset):
+        epoch (int | None | Unset):
+        slot (int | None | Unset):
+        block_hash (None | str | Unset):
+        pool_id_bech_32 (None | str | Unset):
     """
 
-    block_number: int | Unset = UNSET
-    block_time: int | Unset = UNSET
-    tx_hash: str | Unset = UNSET
-    cert_index: int | Unset = UNSET
-    tx_index: int | Unset = UNSET
-    pool_id: str | Unset = UNSET
-    vrf_key_hash: str | Unset = UNSET
-    pledge: int | Unset = UNSET
-    cost: int | Unset = UNSET
-    margin: float | Unset = UNSET
-    margin_numerator: int | Unset = UNSET
-    margin_denominator: int | Unset = UNSET
-    reward_account: str | Unset = UNSET
-    pool_owners: list[str] | Unset = UNSET
-    relays: list[RelayUiDto] | Unset = UNSET
-    metadata_url: str | Unset = UNSET
-    metadata_hash: str | Unset = UNSET
-    epoch: int | Unset = UNSET
-    slot: int | Unset = UNSET
-    block_hash: str | Unset = UNSET
-    pool_id_bech_32: str | Unset = UNSET
+    block_number: int | None | Unset = UNSET
+    block_time: int | None | Unset = UNSET
+    tx_hash: None | str | Unset = UNSET
+    cert_index: int | None | Unset = UNSET
+    tx_index: int | None | Unset = UNSET
+    pool_id: None | str | Unset = UNSET
+    vrf_key_hash: None | str | Unset = UNSET
+    pledge: int | None | Unset = UNSET
+    cost: int | None | Unset = UNSET
+    margin: float | None | Unset = UNSET
+    margin_numerator: int | None | Unset = UNSET
+    margin_denominator: int | None | Unset = UNSET
+    reward_account: None | str | Unset = UNSET
+    pool_owners: list[str] | None | Unset = UNSET
+    relays: list[RelayUiDto] | None | Unset = UNSET
+    metadata_url: None | str | Unset = UNSET
+    metadata_hash: None | str | Unset = UNSET
+    epoch: int | None | Unset = UNSET
+    slot: int | None | Unset = UNSET
+    block_hash: None | str | Unset = UNSET
+    pool_id_bech_32: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        block_number = self.block_number
+        block_number: int | None | Unset
+        if isinstance(self.block_number, Unset):
+            block_number = UNSET
+        else:
+            block_number = self.block_number
 
-        block_time = self.block_time
+        block_time: int | None | Unset
+        if isinstance(self.block_time, Unset):
+            block_time = UNSET
+        else:
+            block_time = self.block_time
 
-        tx_hash = self.tx_hash
+        tx_hash: None | str | Unset
+        if isinstance(self.tx_hash, Unset):
+            tx_hash = UNSET
+        else:
+            tx_hash = self.tx_hash
 
-        cert_index = self.cert_index
+        cert_index: int | None | Unset
+        if isinstance(self.cert_index, Unset):
+            cert_index = UNSET
+        else:
+            cert_index = self.cert_index
 
-        tx_index = self.tx_index
+        tx_index: int | None | Unset
+        if isinstance(self.tx_index, Unset):
+            tx_index = UNSET
+        else:
+            tx_index = self.tx_index
 
-        pool_id = self.pool_id
+        pool_id: None | str | Unset
+        if isinstance(self.pool_id, Unset):
+            pool_id = UNSET
+        else:
+            pool_id = self.pool_id
 
-        vrf_key_hash = self.vrf_key_hash
+        vrf_key_hash: None | str | Unset
+        if isinstance(self.vrf_key_hash, Unset):
+            vrf_key_hash = UNSET
+        else:
+            vrf_key_hash = self.vrf_key_hash
 
-        pledge = self.pledge
+        pledge: int | None | Unset
+        if isinstance(self.pledge, Unset):
+            pledge = UNSET
+        else:
+            pledge = self.pledge
 
-        cost = self.cost
+        cost: int | None | Unset
+        if isinstance(self.cost, Unset):
+            cost = UNSET
+        else:
+            cost = self.cost
 
-        margin = self.margin
+        margin: float | None | Unset
+        if isinstance(self.margin, Unset):
+            margin = UNSET
+        else:
+            margin = self.margin
 
-        margin_numerator = self.margin_numerator
+        margin_numerator: int | None | Unset
+        if isinstance(self.margin_numerator, Unset):
+            margin_numerator = UNSET
+        else:
+            margin_numerator = self.margin_numerator
 
-        margin_denominator = self.margin_denominator
+        margin_denominator: int | None | Unset
+        if isinstance(self.margin_denominator, Unset):
+            margin_denominator = UNSET
+        else:
+            margin_denominator = self.margin_denominator
 
-        reward_account = self.reward_account
+        reward_account: None | str | Unset
+        if isinstance(self.reward_account, Unset):
+            reward_account = UNSET
+        else:
+            reward_account = self.reward_account
 
-        pool_owners: list[str] | Unset = UNSET
-        if not isinstance(self.pool_owners, Unset):
+        pool_owners: list[str] | None | Unset
+        if isinstance(self.pool_owners, Unset):
+            pool_owners = UNSET
+        elif isinstance(self.pool_owners, list):
             pool_owners = self.pool_owners
 
-        relays: list[dict[str, Any]] | Unset = UNSET
-        if not isinstance(self.relays, Unset):
+        else:
+            pool_owners = self.pool_owners
+
+        relays: list[dict[str, Any]] | None | Unset
+        if isinstance(self.relays, Unset):
+            relays = UNSET
+        elif isinstance(self.relays, list):
             relays = []
-            for relays_item_data in self.relays:
-                relays_item = relays_item_data.to_dict()
-                relays.append(relays_item)
+            for relays_type_0_item_data in self.relays:
+                relays_type_0_item = relays_type_0_item_data.to_dict()
+                relays.append(relays_type_0_item)
 
-        metadata_url = self.metadata_url
+        else:
+            relays = self.relays
 
-        metadata_hash = self.metadata_hash
+        metadata_url: None | str | Unset
+        if isinstance(self.metadata_url, Unset):
+            metadata_url = UNSET
+        else:
+            metadata_url = self.metadata_url
 
-        epoch = self.epoch
+        metadata_hash: None | str | Unset
+        if isinstance(self.metadata_hash, Unset):
+            metadata_hash = UNSET
+        else:
+            metadata_hash = self.metadata_hash
 
-        slot = self.slot
+        epoch: int | None | Unset
+        if isinstance(self.epoch, Unset):
+            epoch = UNSET
+        else:
+            epoch = self.epoch
 
-        block_hash = self.block_hash
+        slot: int | None | Unset
+        if isinstance(self.slot, Unset):
+            slot = UNSET
+        else:
+            slot = self.slot
 
-        pool_id_bech_32 = self.pool_id_bech_32
+        block_hash: None | str | Unset
+        if isinstance(self.block_hash, Unset):
+            block_hash = UNSET
+        else:
+            block_hash = self.block_hash
+
+        pool_id_bech_32: None | str | Unset
+        if isinstance(self.pool_id_bech_32, Unset):
+            pool_id_bech_32 = UNSET
+        else:
+            pool_id_bech_32 = self.pool_id_bech_32
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -168,54 +254,216 @@ class PoolRegistration:
         from ..models.relay_ui_dto import RelayUiDto
 
         d = dict(src_dict)
-        block_number = d.pop("blockNumber", UNSET)
 
-        block_time = d.pop("blockTime", UNSET)
+        def _parse_block_number(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
 
-        tx_hash = d.pop("txHash", UNSET)
+        block_number = _parse_block_number(d.pop("blockNumber", UNSET))
 
-        cert_index = d.pop("certIndex", UNSET)
+        def _parse_block_time(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
 
-        tx_index = d.pop("txIndex", UNSET)
+        block_time = _parse_block_time(d.pop("blockTime", UNSET))
 
-        pool_id = d.pop("poolId", UNSET)
+        def _parse_tx_hash(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        vrf_key_hash = d.pop("vrfKeyHash", UNSET)
+        tx_hash = _parse_tx_hash(d.pop("txHash", UNSET))
 
-        pledge = d.pop("pledge", UNSET)
+        def _parse_cert_index(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
 
-        cost = d.pop("cost", UNSET)
+        cert_index = _parse_cert_index(d.pop("certIndex", UNSET))
 
-        margin = d.pop("margin", UNSET)
+        def _parse_tx_index(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
 
-        margin_numerator = d.pop("marginNumerator", UNSET)
+        tx_index = _parse_tx_index(d.pop("txIndex", UNSET))
 
-        margin_denominator = d.pop("marginDenominator", UNSET)
+        def _parse_pool_id(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        reward_account = d.pop("rewardAccount", UNSET)
+        pool_id = _parse_pool_id(d.pop("poolId", UNSET))
 
-        pool_owners = cast(list[str], d.pop("poolOwners", UNSET))
+        def _parse_vrf_key_hash(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        _relays = d.pop("relays", UNSET)
-        relays: list[RelayUiDto] | Unset = UNSET
-        if _relays is not UNSET:
-            relays = []
-            for relays_item_data in _relays:
-                relays_item = RelayUiDto.from_dict(relays_item_data)
+        vrf_key_hash = _parse_vrf_key_hash(d.pop("vrfKeyHash", UNSET))
 
-                relays.append(relays_item)
+        def _parse_pledge(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
 
-        metadata_url = d.pop("metadataUrl", UNSET)
+        pledge = _parse_pledge(d.pop("pledge", UNSET))
 
-        metadata_hash = d.pop("metadataHash", UNSET)
+        def _parse_cost(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
 
-        epoch = d.pop("epoch", UNSET)
+        cost = _parse_cost(d.pop("cost", UNSET))
 
-        slot = d.pop("slot", UNSET)
+        def _parse_margin(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
 
-        block_hash = d.pop("blockHash", UNSET)
+        margin = _parse_margin(d.pop("margin", UNSET))
 
-        pool_id_bech_32 = d.pop("poolIdBech32", UNSET)
+        def _parse_margin_numerator(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        margin_numerator = _parse_margin_numerator(d.pop("marginNumerator", UNSET))
+
+        def _parse_margin_denominator(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        margin_denominator = _parse_margin_denominator(d.pop("marginDenominator", UNSET))
+
+        def _parse_reward_account(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        reward_account = _parse_reward_account(d.pop("rewardAccount", UNSET))
+
+        def _parse_pool_owners(data: object) -> list[str] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                pool_owners_type_0 = cast(list[str], data)
+
+                return pool_owners_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[str] | None | Unset, data)
+
+        pool_owners = _parse_pool_owners(d.pop("poolOwners", UNSET))
+
+        def _parse_relays(data: object) -> list[RelayUiDto] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                relays_type_0 = []
+                _relays_type_0 = data
+                for relays_type_0_item_data in _relays_type_0:
+                    relays_type_0_item = RelayUiDto.from_dict(relays_type_0_item_data)
+
+                    relays_type_0.append(relays_type_0_item)
+
+                return relays_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[RelayUiDto] | None | Unset, data)
+
+        relays = _parse_relays(d.pop("relays", UNSET))
+
+        def _parse_metadata_url(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        metadata_url = _parse_metadata_url(d.pop("metadataUrl", UNSET))
+
+        def _parse_metadata_hash(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        metadata_hash = _parse_metadata_hash(d.pop("metadataHash", UNSET))
+
+        def _parse_epoch(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        epoch = _parse_epoch(d.pop("epoch", UNSET))
+
+        def _parse_slot(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        slot = _parse_slot(d.pop("slot", UNSET))
+
+        def _parse_block_hash(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        block_hash = _parse_block_hash(d.pop("blockHash", UNSET))
+
+        def _parse_pool_id_bech_32(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        pool_id_bech_32 = _parse_pool_id_bech_32(d.pop("poolIdBech32", UNSET))
 
         pool_registration = cls(
             block_number=block_number,

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -15,82 +15,154 @@ T = TypeVar("T", bound="Quote")
 class Quote:
     """
     Attributes:
-        quote_id (str | Unset):
-        network (str | Unset):
-        chain_id (int | Unset):
-        block_number (int | Unset):
-        block_hash (str | Unset):
-        expires_at (str | Unset):
-        gas_limit (str | Unset):
-        max_fee_per_gas (str | Unset):
-        max_priority_fee_per_gas (str | Unset):
-        base_fee (str | Unset):
-        execution_fee_cap (str | Unset):
-        execution_fee_estimate (str | Unset):
-        l_1_data_fee_estimate (str | Unset):
-        l_1_data_fee_upper_bound (str | Unset):
-        l_1_data_fee_reserve (str | Unset):
-        total_reserve (str | Unset):
-        total_estimate (str | Unset):
-        candidate_hash (str | Unset):
+        quote_id (None | str | Unset):
+        network (None | str | Unset):
+        chain_id (int | None | Unset):
+        block_number (int | None | Unset):
+        block_hash (None | str | Unset):
+        expires_at (None | str | Unset):
+        gas_limit (None | str | Unset):
+        max_fee_per_gas (None | str | Unset):
+        max_priority_fee_per_gas (None | str | Unset):
+        base_fee (None | str | Unset):
+        execution_fee_cap (None | str | Unset):
+        execution_fee_estimate (None | str | Unset):
+        l_1_data_fee_estimate (None | str | Unset):
+        l_1_data_fee_upper_bound (None | str | Unset):
+        l_1_data_fee_reserve (None | str | Unset):
+        total_reserve (None | str | Unset):
+        total_estimate (None | str | Unset):
+        candidate_hash (None | str | Unset):
     """
 
-    quote_id: str | Unset = UNSET
-    network: str | Unset = UNSET
-    chain_id: int | Unset = UNSET
-    block_number: int | Unset = UNSET
-    block_hash: str | Unset = UNSET
-    expires_at: str | Unset = UNSET
-    gas_limit: str | Unset = UNSET
-    max_fee_per_gas: str | Unset = UNSET
-    max_priority_fee_per_gas: str | Unset = UNSET
-    base_fee: str | Unset = UNSET
-    execution_fee_cap: str | Unset = UNSET
-    execution_fee_estimate: str | Unset = UNSET
-    l_1_data_fee_estimate: str | Unset = UNSET
-    l_1_data_fee_upper_bound: str | Unset = UNSET
-    l_1_data_fee_reserve: str | Unset = UNSET
-    total_reserve: str | Unset = UNSET
-    total_estimate: str | Unset = UNSET
-    candidate_hash: str | Unset = UNSET
+    quote_id: None | str | Unset = UNSET
+    network: None | str | Unset = UNSET
+    chain_id: int | None | Unset = UNSET
+    block_number: int | None | Unset = UNSET
+    block_hash: None | str | Unset = UNSET
+    expires_at: None | str | Unset = UNSET
+    gas_limit: None | str | Unset = UNSET
+    max_fee_per_gas: None | str | Unset = UNSET
+    max_priority_fee_per_gas: None | str | Unset = UNSET
+    base_fee: None | str | Unset = UNSET
+    execution_fee_cap: None | str | Unset = UNSET
+    execution_fee_estimate: None | str | Unset = UNSET
+    l_1_data_fee_estimate: None | str | Unset = UNSET
+    l_1_data_fee_upper_bound: None | str | Unset = UNSET
+    l_1_data_fee_reserve: None | str | Unset = UNSET
+    total_reserve: None | str | Unset = UNSET
+    total_estimate: None | str | Unset = UNSET
+    candidate_hash: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        quote_id = self.quote_id
+        quote_id: None | str | Unset
+        if isinstance(self.quote_id, Unset):
+            quote_id = UNSET
+        else:
+            quote_id = self.quote_id
 
-        network = self.network
+        network: None | str | Unset
+        if isinstance(self.network, Unset):
+            network = UNSET
+        else:
+            network = self.network
 
-        chain_id = self.chain_id
+        chain_id: int | None | Unset
+        if isinstance(self.chain_id, Unset):
+            chain_id = UNSET
+        else:
+            chain_id = self.chain_id
 
-        block_number = self.block_number
+        block_number: int | None | Unset
+        if isinstance(self.block_number, Unset):
+            block_number = UNSET
+        else:
+            block_number = self.block_number
 
-        block_hash = self.block_hash
+        block_hash: None | str | Unset
+        if isinstance(self.block_hash, Unset):
+            block_hash = UNSET
+        else:
+            block_hash = self.block_hash
 
-        expires_at = self.expires_at
+        expires_at: None | str | Unset
+        if isinstance(self.expires_at, Unset):
+            expires_at = UNSET
+        else:
+            expires_at = self.expires_at
 
-        gas_limit = self.gas_limit
+        gas_limit: None | str | Unset
+        if isinstance(self.gas_limit, Unset):
+            gas_limit = UNSET
+        else:
+            gas_limit = self.gas_limit
 
-        max_fee_per_gas = self.max_fee_per_gas
+        max_fee_per_gas: None | str | Unset
+        if isinstance(self.max_fee_per_gas, Unset):
+            max_fee_per_gas = UNSET
+        else:
+            max_fee_per_gas = self.max_fee_per_gas
 
-        max_priority_fee_per_gas = self.max_priority_fee_per_gas
+        max_priority_fee_per_gas: None | str | Unset
+        if isinstance(self.max_priority_fee_per_gas, Unset):
+            max_priority_fee_per_gas = UNSET
+        else:
+            max_priority_fee_per_gas = self.max_priority_fee_per_gas
 
-        base_fee = self.base_fee
+        base_fee: None | str | Unset
+        if isinstance(self.base_fee, Unset):
+            base_fee = UNSET
+        else:
+            base_fee = self.base_fee
 
-        execution_fee_cap = self.execution_fee_cap
+        execution_fee_cap: None | str | Unset
+        if isinstance(self.execution_fee_cap, Unset):
+            execution_fee_cap = UNSET
+        else:
+            execution_fee_cap = self.execution_fee_cap
 
-        execution_fee_estimate = self.execution_fee_estimate
+        execution_fee_estimate: None | str | Unset
+        if isinstance(self.execution_fee_estimate, Unset):
+            execution_fee_estimate = UNSET
+        else:
+            execution_fee_estimate = self.execution_fee_estimate
 
-        l_1_data_fee_estimate = self.l_1_data_fee_estimate
+        l_1_data_fee_estimate: None | str | Unset
+        if isinstance(self.l_1_data_fee_estimate, Unset):
+            l_1_data_fee_estimate = UNSET
+        else:
+            l_1_data_fee_estimate = self.l_1_data_fee_estimate
 
-        l_1_data_fee_upper_bound = self.l_1_data_fee_upper_bound
+        l_1_data_fee_upper_bound: None | str | Unset
+        if isinstance(self.l_1_data_fee_upper_bound, Unset):
+            l_1_data_fee_upper_bound = UNSET
+        else:
+            l_1_data_fee_upper_bound = self.l_1_data_fee_upper_bound
 
-        l_1_data_fee_reserve = self.l_1_data_fee_reserve
+        l_1_data_fee_reserve: None | str | Unset
+        if isinstance(self.l_1_data_fee_reserve, Unset):
+            l_1_data_fee_reserve = UNSET
+        else:
+            l_1_data_fee_reserve = self.l_1_data_fee_reserve
 
-        total_reserve = self.total_reserve
+        total_reserve: None | str | Unset
+        if isinstance(self.total_reserve, Unset):
+            total_reserve = UNSET
+        else:
+            total_reserve = self.total_reserve
 
-        total_estimate = self.total_estimate
+        total_estimate: None | str | Unset
+        if isinstance(self.total_estimate, Unset):
+            total_estimate = UNSET
+        else:
+            total_estimate = self.total_estimate
 
-        candidate_hash = self.candidate_hash
+        candidate_hash: None | str | Unset
+        if isinstance(self.candidate_hash, Unset):
+            candidate_hash = UNSET
+        else:
+            candidate_hash = self.candidate_hash
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -137,41 +209,168 @@ class Quote:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        quote_id = d.pop("quoteId", UNSET)
 
-        network = d.pop("network", UNSET)
+        def _parse_quote_id(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        chain_id = d.pop("chainId", UNSET)
+        quote_id = _parse_quote_id(d.pop("quoteId", UNSET))
 
-        block_number = d.pop("blockNumber", UNSET)
+        def _parse_network(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        block_hash = d.pop("blockHash", UNSET)
+        network = _parse_network(d.pop("network", UNSET))
 
-        expires_at = d.pop("expiresAt", UNSET)
+        def _parse_chain_id(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
 
-        gas_limit = d.pop("gasLimit", UNSET)
+        chain_id = _parse_chain_id(d.pop("chainId", UNSET))
 
-        max_fee_per_gas = d.pop("maxFeePerGas", UNSET)
+        def _parse_block_number(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
 
-        max_priority_fee_per_gas = d.pop("maxPriorityFeePerGas", UNSET)
+        block_number = _parse_block_number(d.pop("blockNumber", UNSET))
 
-        base_fee = d.pop("baseFee", UNSET)
+        def _parse_block_hash(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        execution_fee_cap = d.pop("executionFeeCap", UNSET)
+        block_hash = _parse_block_hash(d.pop("blockHash", UNSET))
 
-        execution_fee_estimate = d.pop("executionFeeEstimate", UNSET)
+        def _parse_expires_at(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        l_1_data_fee_estimate = d.pop("l1DataFeeEstimate", UNSET)
+        expires_at = _parse_expires_at(d.pop("expiresAt", UNSET))
 
-        l_1_data_fee_upper_bound = d.pop("l1DataFeeUpperBound", UNSET)
+        def _parse_gas_limit(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        l_1_data_fee_reserve = d.pop("l1DataFeeReserve", UNSET)
+        gas_limit = _parse_gas_limit(d.pop("gasLimit", UNSET))
 
-        total_reserve = d.pop("totalReserve", UNSET)
+        def _parse_max_fee_per_gas(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        total_estimate = d.pop("totalEstimate", UNSET)
+        max_fee_per_gas = _parse_max_fee_per_gas(d.pop("maxFeePerGas", UNSET))
 
-        candidate_hash = d.pop("candidateHash", UNSET)
+        def _parse_max_priority_fee_per_gas(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        max_priority_fee_per_gas = _parse_max_priority_fee_per_gas(d.pop("maxPriorityFeePerGas", UNSET))
+
+        def _parse_base_fee(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        base_fee = _parse_base_fee(d.pop("baseFee", UNSET))
+
+        def _parse_execution_fee_cap(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        execution_fee_cap = _parse_execution_fee_cap(d.pop("executionFeeCap", UNSET))
+
+        def _parse_execution_fee_estimate(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        execution_fee_estimate = _parse_execution_fee_estimate(d.pop("executionFeeEstimate", UNSET))
+
+        def _parse_l_1_data_fee_estimate(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        l_1_data_fee_estimate = _parse_l_1_data_fee_estimate(d.pop("l1DataFeeEstimate", UNSET))
+
+        def _parse_l_1_data_fee_upper_bound(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        l_1_data_fee_upper_bound = _parse_l_1_data_fee_upper_bound(d.pop("l1DataFeeUpperBound", UNSET))
+
+        def _parse_l_1_data_fee_reserve(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        l_1_data_fee_reserve = _parse_l_1_data_fee_reserve(d.pop("l1DataFeeReserve", UNSET))
+
+        def _parse_total_reserve(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        total_reserve = _parse_total_reserve(d.pop("totalReserve", UNSET))
+
+        def _parse_total_estimate(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        total_estimate = _parse_total_estimate(d.pop("totalEstimate", UNSET))
+
+        def _parse_candidate_hash(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        candidate_hash = _parse_candidate_hash(d.pop("candidateHash", UNSET))
 
         quote = cls(
             quote_id=quote_id,

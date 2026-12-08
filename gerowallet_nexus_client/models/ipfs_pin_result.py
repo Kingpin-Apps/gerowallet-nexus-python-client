@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -15,22 +15,34 @@ T = TypeVar("T", bound="IpfsPinResult")
 class IpfsPinResult:
     """
     Attributes:
-        cid (str | Unset):
-        pinned (bool | Unset):
-        size_bytes (int | Unset):
+        cid (None | str | Unset):
+        pinned (bool | None | Unset):
+        size_bytes (int | None | Unset):
     """
 
-    cid: str | Unset = UNSET
-    pinned: bool | Unset = UNSET
-    size_bytes: int | Unset = UNSET
+    cid: None | str | Unset = UNSET
+    pinned: bool | None | Unset = UNSET
+    size_bytes: int | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        cid = self.cid
+        cid: None | str | Unset
+        if isinstance(self.cid, Unset):
+            cid = UNSET
+        else:
+            cid = self.cid
 
-        pinned = self.pinned
+        pinned: bool | None | Unset
+        if isinstance(self.pinned, Unset):
+            pinned = UNSET
+        else:
+            pinned = self.pinned
 
-        size_bytes = self.size_bytes
+        size_bytes: int | None | Unset
+        if isinstance(self.size_bytes, Unset):
+            size_bytes = UNSET
+        else:
+            size_bytes = self.size_bytes
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -47,11 +59,33 @@ class IpfsPinResult:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        cid = d.pop("cid", UNSET)
 
-        pinned = d.pop("pinned", UNSET)
+        def _parse_cid(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        size_bytes = d.pop("sizeBytes", UNSET)
+        cid = _parse_cid(d.pop("cid", UNSET))
+
+        def _parse_pinned(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        pinned = _parse_pinned(d.pop("pinned", UNSET))
+
+        def _parse_size_bytes(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        size_bytes = _parse_size_bytes(d.pop("sizeBytes", UNSET))
 
         ipfs_pin_result = cls(
             cid=cid,

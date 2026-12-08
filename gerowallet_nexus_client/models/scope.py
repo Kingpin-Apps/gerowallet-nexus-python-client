@@ -16,21 +16,31 @@ class Scope:
     """The endpoint allowlist stored on the key.
 
     Attributes:
-        allowed_paths (list[str] | Unset): The Ant patterns the key may reach. Null for an unscoped key.
-        surface_complete (bool | Unset): True when the stored allowlist is the current partner gateway surface. False
-            means the key was issued before the surface last grew and missed the backfill, which refuses the widget's reads.
+        allowed_paths (list[str] | None | Unset): The Ant patterns the key may reach. Null for an unscoped key.
+        surface_complete (bool | None | Unset): True when the stored allowlist is the current partner gateway surface.
+            False means the key was issued before the surface last grew and missed the backfill, which refuses the widget's
+            reads.
     """
 
-    allowed_paths: list[str] | Unset = UNSET
-    surface_complete: bool | Unset = UNSET
+    allowed_paths: list[str] | None | Unset = UNSET
+    surface_complete: bool | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        allowed_paths: list[str] | Unset = UNSET
-        if not isinstance(self.allowed_paths, Unset):
+        allowed_paths: list[str] | None | Unset
+        if isinstance(self.allowed_paths, Unset):
+            allowed_paths = UNSET
+        elif isinstance(self.allowed_paths, list):
             allowed_paths = self.allowed_paths
 
-        surface_complete = self.surface_complete
+        else:
+            allowed_paths = self.allowed_paths
+
+        surface_complete: bool | None | Unset
+        if isinstance(self.surface_complete, Unset):
+            surface_complete = UNSET
+        else:
+            surface_complete = self.surface_complete
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -45,9 +55,32 @@ class Scope:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        allowed_paths = cast(list[str], d.pop("allowedPaths", UNSET))
 
-        surface_complete = d.pop("surfaceComplete", UNSET)
+        def _parse_allowed_paths(data: object) -> list[str] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                allowed_paths_type_0 = cast(list[str], data)
+
+                return allowed_paths_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[str] | None | Unset, data)
+
+        allowed_paths = _parse_allowed_paths(d.pop("allowedPaths", UNSET))
+
+        def _parse_surface_complete(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        surface_complete = _parse_surface_complete(d.pop("surfaceComplete", UNSET))
 
         scope = cls(
             allowed_paths=allowed_paths,

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -16,31 +16,51 @@ class Key:
     """Which key this is. Never the key itself, only its public prefix.
 
     Attributes:
-        prefix (str | Unset): The key's public prefix, the same value the dashboard shows. Example: nxs_ab12cd34.
-        public_partner (bool | Unset): True when this is a public partner key (widget surface, origin-bound). False for
-            an ordinary API key.
-        preview (bool | Unset): True for an ephemeral dashboard widget-preview token.
-        enabled (bool | Unset): False when the key has been revoked or suspended.
-        network (str | Unset): The network the key is scoped to. Example: CARDANO_MAINNET.
+        prefix (None | str | Unset): The key's public prefix, the same value the dashboard shows. Example: nxs_ab12cd34.
+        public_partner (bool | None | Unset): True when this is a public partner key (widget surface, origin-bound).
+            False for an ordinary API key.
+        preview (bool | None | Unset): True for an ephemeral dashboard widget-preview token.
+        enabled (bool | None | Unset): False when the key has been revoked or suspended.
+        network (None | str | Unset): The network the key is scoped to. Example: CARDANO_MAINNET.
     """
 
-    prefix: str | Unset = UNSET
-    public_partner: bool | Unset = UNSET
-    preview: bool | Unset = UNSET
-    enabled: bool | Unset = UNSET
-    network: str | Unset = UNSET
+    prefix: None | str | Unset = UNSET
+    public_partner: bool | None | Unset = UNSET
+    preview: bool | None | Unset = UNSET
+    enabled: bool | None | Unset = UNSET
+    network: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        prefix = self.prefix
+        prefix: None | str | Unset
+        if isinstance(self.prefix, Unset):
+            prefix = UNSET
+        else:
+            prefix = self.prefix
 
-        public_partner = self.public_partner
+        public_partner: bool | None | Unset
+        if isinstance(self.public_partner, Unset):
+            public_partner = UNSET
+        else:
+            public_partner = self.public_partner
 
-        preview = self.preview
+        preview: bool | None | Unset
+        if isinstance(self.preview, Unset):
+            preview = UNSET
+        else:
+            preview = self.preview
 
-        enabled = self.enabled
+        enabled: bool | None | Unset
+        if isinstance(self.enabled, Unset):
+            enabled = UNSET
+        else:
+            enabled = self.enabled
 
-        network = self.network
+        network: None | str | Unset
+        if isinstance(self.network, Unset):
+            network = UNSET
+        else:
+            network = self.network
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -61,15 +81,51 @@ class Key:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        prefix = d.pop("prefix", UNSET)
 
-        public_partner = d.pop("publicPartner", UNSET)
+        def _parse_prefix(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        preview = d.pop("preview", UNSET)
+        prefix = _parse_prefix(d.pop("prefix", UNSET))
 
-        enabled = d.pop("enabled", UNSET)
+        def _parse_public_partner(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
 
-        network = d.pop("network", UNSET)
+        public_partner = _parse_public_partner(d.pop("publicPartner", UNSET))
+
+        def _parse_preview(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        preview = _parse_preview(d.pop("preview", UNSET))
+
+        def _parse_enabled(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        enabled = _parse_enabled(d.pop("enabled", UNSET))
+
+        def _parse_network(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        network = _parse_network(d.pop("network", UNSET))
 
         key = cls(
             prefix=prefix,

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -15,66 +15,122 @@ T = TypeVar("T", bound="GovProposalDto")
 class GovProposalDto:
     """
     Attributes:
-        gov_action_id (str | Unset):
-        gov_action_id_cip_129 (str | Unset):
-        tx_hash (str | Unset):
-        index (int | Unset):
-        slot (int | Unset):
-        type_ (str | Unset):
-        status (str | Unset):
-        deposit (int | Unset):
-        return_address (str | Unset):
-        anchor_url (str | Unset):
-        anchor_hash (str | Unset):
-        title (str | Unset):
-        submitted_epoch (int | Unset):
-        expires_epoch (int | Unset):
+        gov_action_id (None | str | Unset):
+        gov_action_id_cip_129 (None | str | Unset):
+        tx_hash (None | str | Unset):
+        index (int | None | Unset):
+        slot (int | None | Unset):
+        type_ (None | str | Unset):
+        status (None | str | Unset):
+        deposit (int | None | Unset):
+        return_address (None | str | Unset):
+        anchor_url (None | str | Unset):
+        anchor_hash (None | str | Unset):
+        title (None | str | Unset):
+        submitted_epoch (int | None | Unset):
+        expires_epoch (int | None | Unset):
     """
 
-    gov_action_id: str | Unset = UNSET
-    gov_action_id_cip_129: str | Unset = UNSET
-    tx_hash: str | Unset = UNSET
-    index: int | Unset = UNSET
-    slot: int | Unset = UNSET
-    type_: str | Unset = UNSET
-    status: str | Unset = UNSET
-    deposit: int | Unset = UNSET
-    return_address: str | Unset = UNSET
-    anchor_url: str | Unset = UNSET
-    anchor_hash: str | Unset = UNSET
-    title: str | Unset = UNSET
-    submitted_epoch: int | Unset = UNSET
-    expires_epoch: int | Unset = UNSET
+    gov_action_id: None | str | Unset = UNSET
+    gov_action_id_cip_129: None | str | Unset = UNSET
+    tx_hash: None | str | Unset = UNSET
+    index: int | None | Unset = UNSET
+    slot: int | None | Unset = UNSET
+    type_: None | str | Unset = UNSET
+    status: None | str | Unset = UNSET
+    deposit: int | None | Unset = UNSET
+    return_address: None | str | Unset = UNSET
+    anchor_url: None | str | Unset = UNSET
+    anchor_hash: None | str | Unset = UNSET
+    title: None | str | Unset = UNSET
+    submitted_epoch: int | None | Unset = UNSET
+    expires_epoch: int | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        gov_action_id = self.gov_action_id
+        gov_action_id: None | str | Unset
+        if isinstance(self.gov_action_id, Unset):
+            gov_action_id = UNSET
+        else:
+            gov_action_id = self.gov_action_id
 
-        gov_action_id_cip_129 = self.gov_action_id_cip_129
+        gov_action_id_cip_129: None | str | Unset
+        if isinstance(self.gov_action_id_cip_129, Unset):
+            gov_action_id_cip_129 = UNSET
+        else:
+            gov_action_id_cip_129 = self.gov_action_id_cip_129
 
-        tx_hash = self.tx_hash
+        tx_hash: None | str | Unset
+        if isinstance(self.tx_hash, Unset):
+            tx_hash = UNSET
+        else:
+            tx_hash = self.tx_hash
 
-        index = self.index
+        index: int | None | Unset
+        if isinstance(self.index, Unset):
+            index = UNSET
+        else:
+            index = self.index
 
-        slot = self.slot
+        slot: int | None | Unset
+        if isinstance(self.slot, Unset):
+            slot = UNSET
+        else:
+            slot = self.slot
 
-        type_ = self.type_
+        type_: None | str | Unset
+        if isinstance(self.type_, Unset):
+            type_ = UNSET
+        else:
+            type_ = self.type_
 
-        status = self.status
+        status: None | str | Unset
+        if isinstance(self.status, Unset):
+            status = UNSET
+        else:
+            status = self.status
 
-        deposit = self.deposit
+        deposit: int | None | Unset
+        if isinstance(self.deposit, Unset):
+            deposit = UNSET
+        else:
+            deposit = self.deposit
 
-        return_address = self.return_address
+        return_address: None | str | Unset
+        if isinstance(self.return_address, Unset):
+            return_address = UNSET
+        else:
+            return_address = self.return_address
 
-        anchor_url = self.anchor_url
+        anchor_url: None | str | Unset
+        if isinstance(self.anchor_url, Unset):
+            anchor_url = UNSET
+        else:
+            anchor_url = self.anchor_url
 
-        anchor_hash = self.anchor_hash
+        anchor_hash: None | str | Unset
+        if isinstance(self.anchor_hash, Unset):
+            anchor_hash = UNSET
+        else:
+            anchor_hash = self.anchor_hash
 
-        title = self.title
+        title: None | str | Unset
+        if isinstance(self.title, Unset):
+            title = UNSET
+        else:
+            title = self.title
 
-        submitted_epoch = self.submitted_epoch
+        submitted_epoch: int | None | Unset
+        if isinstance(self.submitted_epoch, Unset):
+            submitted_epoch = UNSET
+        else:
+            submitted_epoch = self.submitted_epoch
 
-        expires_epoch = self.expires_epoch
+        expires_epoch: int | None | Unset
+        if isinstance(self.expires_epoch, Unset):
+            expires_epoch = UNSET
+        else:
+            expires_epoch = self.expires_epoch
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -113,33 +169,132 @@ class GovProposalDto:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        gov_action_id = d.pop("govActionId", UNSET)
 
-        gov_action_id_cip_129 = d.pop("govActionIdCip129", UNSET)
+        def _parse_gov_action_id(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        tx_hash = d.pop("txHash", UNSET)
+        gov_action_id = _parse_gov_action_id(d.pop("govActionId", UNSET))
 
-        index = d.pop("index", UNSET)
+        def _parse_gov_action_id_cip_129(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        slot = d.pop("slot", UNSET)
+        gov_action_id_cip_129 = _parse_gov_action_id_cip_129(d.pop("govActionIdCip129", UNSET))
 
-        type_ = d.pop("type", UNSET)
+        def _parse_tx_hash(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        status = d.pop("status", UNSET)
+        tx_hash = _parse_tx_hash(d.pop("txHash", UNSET))
 
-        deposit = d.pop("deposit", UNSET)
+        def _parse_index(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
 
-        return_address = d.pop("returnAddress", UNSET)
+        index = _parse_index(d.pop("index", UNSET))
 
-        anchor_url = d.pop("anchorUrl", UNSET)
+        def _parse_slot(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
 
-        anchor_hash = d.pop("anchorHash", UNSET)
+        slot = _parse_slot(d.pop("slot", UNSET))
 
-        title = d.pop("title", UNSET)
+        def _parse_type_(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        submitted_epoch = d.pop("submittedEpoch", UNSET)
+        type_ = _parse_type_(d.pop("type", UNSET))
 
-        expires_epoch = d.pop("expiresEpoch", UNSET)
+        def _parse_status(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        status = _parse_status(d.pop("status", UNSET))
+
+        def _parse_deposit(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        deposit = _parse_deposit(d.pop("deposit", UNSET))
+
+        def _parse_return_address(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        return_address = _parse_return_address(d.pop("returnAddress", UNSET))
+
+        def _parse_anchor_url(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        anchor_url = _parse_anchor_url(d.pop("anchorUrl", UNSET))
+
+        def _parse_anchor_hash(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        anchor_hash = _parse_anchor_hash(d.pop("anchorHash", UNSET))
+
+        def _parse_title(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        title = _parse_title(d.pop("title", UNSET))
+
+        def _parse_submitted_epoch(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        submitted_epoch = _parse_submitted_epoch(d.pop("submittedEpoch", UNSET))
+
+        def _parse_expires_epoch(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        expires_epoch = _parse_expires_epoch(d.pop("expiresEpoch", UNSET))
 
         gov_proposal_dto = cls(
             gov_action_id=gov_action_id,

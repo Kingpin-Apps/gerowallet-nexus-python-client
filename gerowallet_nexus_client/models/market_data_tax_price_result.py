@@ -15,39 +15,68 @@ T = TypeVar("T", bound="MarketDataTaxPriceResult")
 class MarketDataTaxPriceResult:
     """
     Attributes:
-        unit (str | Unset):
-        time (int | Unset):
-        price_ada (str | Unset):
-        price_time (int | Unset):
-        ada_usd (str | Unset):
-        ada_usd_sample_time (int | Unset):
-        missing (list[str] | Unset):
+        unit (None | str | Unset):
+        time (int | None | Unset):
+        price_ada (None | str | Unset):
+        price_time (int | None | Unset):
+        ada_usd (None | str | Unset):
+        ada_usd_sample_time (int | None | Unset):
+        missing (list[str] | None | Unset):
     """
 
-    unit: str | Unset = UNSET
-    time: int | Unset = UNSET
-    price_ada: str | Unset = UNSET
-    price_time: int | Unset = UNSET
-    ada_usd: str | Unset = UNSET
-    ada_usd_sample_time: int | Unset = UNSET
-    missing: list[str] | Unset = UNSET
+    unit: None | str | Unset = UNSET
+    time: int | None | Unset = UNSET
+    price_ada: None | str | Unset = UNSET
+    price_time: int | None | Unset = UNSET
+    ada_usd: None | str | Unset = UNSET
+    ada_usd_sample_time: int | None | Unset = UNSET
+    missing: list[str] | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        unit = self.unit
+        unit: None | str | Unset
+        if isinstance(self.unit, Unset):
+            unit = UNSET
+        else:
+            unit = self.unit
 
-        time = self.time
+        time: int | None | Unset
+        if isinstance(self.time, Unset):
+            time = UNSET
+        else:
+            time = self.time
 
-        price_ada = self.price_ada
+        price_ada: None | str | Unset
+        if isinstance(self.price_ada, Unset):
+            price_ada = UNSET
+        else:
+            price_ada = self.price_ada
 
-        price_time = self.price_time
+        price_time: int | None | Unset
+        if isinstance(self.price_time, Unset):
+            price_time = UNSET
+        else:
+            price_time = self.price_time
 
-        ada_usd = self.ada_usd
+        ada_usd: None | str | Unset
+        if isinstance(self.ada_usd, Unset):
+            ada_usd = UNSET
+        else:
+            ada_usd = self.ada_usd
 
-        ada_usd_sample_time = self.ada_usd_sample_time
+        ada_usd_sample_time: int | None | Unset
+        if isinstance(self.ada_usd_sample_time, Unset):
+            ada_usd_sample_time = UNSET
+        else:
+            ada_usd_sample_time = self.ada_usd_sample_time
 
-        missing: list[str] | Unset = UNSET
-        if not isinstance(self.missing, Unset):
+        missing: list[str] | None | Unset
+        if isinstance(self.missing, Unset):
+            missing = UNSET
+        elif isinstance(self.missing, list):
+            missing = self.missing
+
+        else:
             missing = self.missing
 
         field_dict: dict[str, Any] = {}
@@ -73,19 +102,77 @@ class MarketDataTaxPriceResult:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        unit = d.pop("unit", UNSET)
 
-        time = d.pop("time", UNSET)
+        def _parse_unit(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        price_ada = d.pop("priceAda", UNSET)
+        unit = _parse_unit(d.pop("unit", UNSET))
 
-        price_time = d.pop("priceTime", UNSET)
+        def _parse_time(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
 
-        ada_usd = d.pop("adaUsd", UNSET)
+        time = _parse_time(d.pop("time", UNSET))
 
-        ada_usd_sample_time = d.pop("adaUsdSampleTime", UNSET)
+        def _parse_price_ada(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        missing = cast(list[str], d.pop("missing", UNSET))
+        price_ada = _parse_price_ada(d.pop("priceAda", UNSET))
+
+        def _parse_price_time(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        price_time = _parse_price_time(d.pop("priceTime", UNSET))
+
+        def _parse_ada_usd(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        ada_usd = _parse_ada_usd(d.pop("adaUsd", UNSET))
+
+        def _parse_ada_usd_sample_time(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        ada_usd_sample_time = _parse_ada_usd_sample_time(d.pop("adaUsdSampleTime", UNSET))
+
+        def _parse_missing(data: object) -> list[str] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                missing_type_0 = cast(list[str], data)
+
+                return missing_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[str] | None | Unset, data)
+
+        missing = _parse_missing(d.pop("missing", UNSET))
 
         market_data_tax_price_result = cls(
             unit=unit,

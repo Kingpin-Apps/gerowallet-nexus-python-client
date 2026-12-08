@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -16,30 +16,50 @@ class RealFiPosition:
     """A wallet's staked RealFi position
 
     Attributes:
-        total_sus_dr (str | Unset): sUSDr held, smallest unit Example: 12106421500.
-        total_us_dr_value (str | Unset): Current USDr value of that sUSDr, smallest unit Example: 12482143672.
-        principal (str | Unset): USDr originally staked, smallest unit Example: 12100000000.
-        earned (str | Unset): Yield accrued, smallest unit Example: 382143672.
-        yield_percent (float | Unset): Yield to date as a percent (3.16 means 3.16%). NOT an APY. Example: 3.16.
+        total_sus_dr (None | str | Unset): sUSDr held, smallest unit Example: 12106421500.
+        total_us_dr_value (None | str | Unset): Current USDr value of that sUSDr, smallest unit Example: 12482143672.
+        principal (None | str | Unset): USDr originally staked, smallest unit Example: 12100000000.
+        earned (None | str | Unset): Yield accrued, smallest unit Example: 382143672.
+        yield_percent (float | None | Unset): Yield to date as a percent (3.16 means 3.16%). NOT an APY. Example: 3.16.
     """
 
-    total_sus_dr: str | Unset = UNSET
-    total_us_dr_value: str | Unset = UNSET
-    principal: str | Unset = UNSET
-    earned: str | Unset = UNSET
-    yield_percent: float | Unset = UNSET
+    total_sus_dr: None | str | Unset = UNSET
+    total_us_dr_value: None | str | Unset = UNSET
+    principal: None | str | Unset = UNSET
+    earned: None | str | Unset = UNSET
+    yield_percent: float | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        total_sus_dr = self.total_sus_dr
+        total_sus_dr: None | str | Unset
+        if isinstance(self.total_sus_dr, Unset):
+            total_sus_dr = UNSET
+        else:
+            total_sus_dr = self.total_sus_dr
 
-        total_us_dr_value = self.total_us_dr_value
+        total_us_dr_value: None | str | Unset
+        if isinstance(self.total_us_dr_value, Unset):
+            total_us_dr_value = UNSET
+        else:
+            total_us_dr_value = self.total_us_dr_value
 
-        principal = self.principal
+        principal: None | str | Unset
+        if isinstance(self.principal, Unset):
+            principal = UNSET
+        else:
+            principal = self.principal
 
-        earned = self.earned
+        earned: None | str | Unset
+        if isinstance(self.earned, Unset):
+            earned = UNSET
+        else:
+            earned = self.earned
 
-        yield_percent = self.yield_percent
+        yield_percent: float | None | Unset
+        if isinstance(self.yield_percent, Unset):
+            yield_percent = UNSET
+        else:
+            yield_percent = self.yield_percent
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -60,15 +80,51 @@ class RealFiPosition:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        total_sus_dr = d.pop("totalSUSDr", UNSET)
 
-        total_us_dr_value = d.pop("totalUSDrValue", UNSET)
+        def _parse_total_sus_dr(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        principal = d.pop("principal", UNSET)
+        total_sus_dr = _parse_total_sus_dr(d.pop("totalSUSDr", UNSET))
 
-        earned = d.pop("earned", UNSET)
+        def _parse_total_us_dr_value(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        yield_percent = d.pop("yieldPercent", UNSET)
+        total_us_dr_value = _parse_total_us_dr_value(d.pop("totalUSDrValue", UNSET))
+
+        def _parse_principal(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        principal = _parse_principal(d.pop("principal", UNSET))
+
+        def _parse_earned(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        earned = _parse_earned(d.pop("earned", UNSET))
+
+        def _parse_yield_percent(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
+
+        yield_percent = _parse_yield_percent(d.pop("yieldPercent", UNSET))
 
         real_fi_position = cls(
             total_sus_dr=total_sus_dr,

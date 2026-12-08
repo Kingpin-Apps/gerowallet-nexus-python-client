@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -15,30 +15,50 @@ T = TypeVar("T", bound="MarketDataFlowBucket")
 class MarketDataFlowBucket:
     """
     Attributes:
-        bucket (str | Unset):
-        buy_volume_ada (float | Unset):
-        sell_volume_ada (float | Unset):
-        net_flow_ada (float | Unset):
-        trades (int | Unset):
+        bucket (None | str | Unset):
+        buy_volume_ada (float | None | Unset):
+        sell_volume_ada (float | None | Unset):
+        net_flow_ada (float | None | Unset):
+        trades (int | None | Unset):
     """
 
-    bucket: str | Unset = UNSET
-    buy_volume_ada: float | Unset = UNSET
-    sell_volume_ada: float | Unset = UNSET
-    net_flow_ada: float | Unset = UNSET
-    trades: int | Unset = UNSET
+    bucket: None | str | Unset = UNSET
+    buy_volume_ada: float | None | Unset = UNSET
+    sell_volume_ada: float | None | Unset = UNSET
+    net_flow_ada: float | None | Unset = UNSET
+    trades: int | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        bucket = self.bucket
+        bucket: None | str | Unset
+        if isinstance(self.bucket, Unset):
+            bucket = UNSET
+        else:
+            bucket = self.bucket
 
-        buy_volume_ada = self.buy_volume_ada
+        buy_volume_ada: float | None | Unset
+        if isinstance(self.buy_volume_ada, Unset):
+            buy_volume_ada = UNSET
+        else:
+            buy_volume_ada = self.buy_volume_ada
 
-        sell_volume_ada = self.sell_volume_ada
+        sell_volume_ada: float | None | Unset
+        if isinstance(self.sell_volume_ada, Unset):
+            sell_volume_ada = UNSET
+        else:
+            sell_volume_ada = self.sell_volume_ada
 
-        net_flow_ada = self.net_flow_ada
+        net_flow_ada: float | None | Unset
+        if isinstance(self.net_flow_ada, Unset):
+            net_flow_ada = UNSET
+        else:
+            net_flow_ada = self.net_flow_ada
 
-        trades = self.trades
+        trades: int | None | Unset
+        if isinstance(self.trades, Unset):
+            trades = UNSET
+        else:
+            trades = self.trades
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -59,15 +79,51 @@ class MarketDataFlowBucket:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        bucket = d.pop("bucket", UNSET)
 
-        buy_volume_ada = d.pop("buyVolumeAda", UNSET)
+        def _parse_bucket(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        sell_volume_ada = d.pop("sellVolumeAda", UNSET)
+        bucket = _parse_bucket(d.pop("bucket", UNSET))
 
-        net_flow_ada = d.pop("netFlowAda", UNSET)
+        def _parse_buy_volume_ada(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
 
-        trades = d.pop("trades", UNSET)
+        buy_volume_ada = _parse_buy_volume_ada(d.pop("buyVolumeAda", UNSET))
+
+        def _parse_sell_volume_ada(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
+
+        sell_volume_ada = _parse_sell_volume_ada(d.pop("sellVolumeAda", UNSET))
+
+        def _parse_net_flow_ada(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
+
+        net_flow_ada = _parse_net_flow_ada(d.pop("netFlowAda", UNSET))
+
+        def _parse_trades(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        trades = _parse_trades(d.pop("trades", UNSET))
 
         market_data_flow_bucket = cls(
             bucket=bucket,

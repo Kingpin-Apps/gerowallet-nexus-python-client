@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -17,12 +17,12 @@ class BuildDustRegistrationTxRequest:
     Attributes:
         cardano_address (str):
         dust_address_hex (str):
-        payment_key_hash_hex (str | Unset):
+        payment_key_hash_hex (None | str | Unset):
     """
 
     cardano_address: str
     dust_address_hex: str
-    payment_key_hash_hex: str | Unset = UNSET
+    payment_key_hash_hex: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -30,7 +30,11 @@ class BuildDustRegistrationTxRequest:
 
         dust_address_hex = self.dust_address_hex
 
-        payment_key_hash_hex = self.payment_key_hash_hex
+        payment_key_hash_hex: None | str | Unset
+        if isinstance(self.payment_key_hash_hex, Unset):
+            payment_key_hash_hex = UNSET
+        else:
+            payment_key_hash_hex = self.payment_key_hash_hex
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -52,7 +56,14 @@ class BuildDustRegistrationTxRequest:
 
         dust_address_hex = d.pop("dust_address_hex")
 
-        payment_key_hash_hex = d.pop("payment_key_hash_hex", UNSET)
+        def _parse_payment_key_hash_hex(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        payment_key_hash_hex = _parse_payment_key_hash_hex(d.pop("payment_key_hash_hex", UNSET))
 
         build_dust_registration_tx_request = cls(
             cardano_address=cardano_address,

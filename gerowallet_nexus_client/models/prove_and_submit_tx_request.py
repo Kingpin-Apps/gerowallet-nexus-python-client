@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -16,17 +16,21 @@ class ProveAndSubmitTxRequest:
     """
     Attributes:
         signed_tx_hex (str):
-        wait_for (str | Unset):
+        wait_for (None | str | Unset):
     """
 
     signed_tx_hex: str
-    wait_for: str | Unset = UNSET
+    wait_for: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         signed_tx_hex = self.signed_tx_hex
 
-        wait_for = self.wait_for
+        wait_for: None | str | Unset
+        if isinstance(self.wait_for, Unset):
+            wait_for = UNSET
+        else:
+            wait_for = self.wait_for
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -45,7 +49,14 @@ class ProveAndSubmitTxRequest:
         d = dict(src_dict)
         signed_tx_hex = d.pop("signedTxHex")
 
-        wait_for = d.pop("waitFor", UNSET)
+        def _parse_wait_for(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        wait_for = _parse_wait_for(d.pop("waitFor", UNSET))
 
         prove_and_submit_tx_request = cls(
             signed_tx_hex=signed_tx_hex,

@@ -19,43 +19,70 @@ T = TypeVar("T", bound="AddressOrdinalsDto")
 class AddressOrdinalsDto:
     """
     Attributes:
-        address (str | Unset):
-        inscriptions (list[str] | Unset):
-        outputs (list[str] | Unset):
-        runes_balances (list[RuneBalanceDto] | Unset):
-        sat_balance (int | Unset):
-        source (str | Unset):
+        address (None | str | Unset):
+        inscriptions (list[str] | None | Unset):
+        outputs (list[str] | None | Unset):
+        runes_balances (list[RuneBalanceDto] | None | Unset):
+        sat_balance (int | None | Unset):
+        source (None | str | Unset):
     """
 
-    address: str | Unset = UNSET
-    inscriptions: list[str] | Unset = UNSET
-    outputs: list[str] | Unset = UNSET
-    runes_balances: list[RuneBalanceDto] | Unset = UNSET
-    sat_balance: int | Unset = UNSET
-    source: str | Unset = UNSET
+    address: None | str | Unset = UNSET
+    inscriptions: list[str] | None | Unset = UNSET
+    outputs: list[str] | None | Unset = UNSET
+    runes_balances: list[RuneBalanceDto] | None | Unset = UNSET
+    sat_balance: int | None | Unset = UNSET
+    source: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        address = self.address
+        address: None | str | Unset
+        if isinstance(self.address, Unset):
+            address = UNSET
+        else:
+            address = self.address
 
-        inscriptions: list[str] | Unset = UNSET
-        if not isinstance(self.inscriptions, Unset):
+        inscriptions: list[str] | None | Unset
+        if isinstance(self.inscriptions, Unset):
+            inscriptions = UNSET
+        elif isinstance(self.inscriptions, list):
             inscriptions = self.inscriptions
 
-        outputs: list[str] | Unset = UNSET
-        if not isinstance(self.outputs, Unset):
+        else:
+            inscriptions = self.inscriptions
+
+        outputs: list[str] | None | Unset
+        if isinstance(self.outputs, Unset):
+            outputs = UNSET
+        elif isinstance(self.outputs, list):
             outputs = self.outputs
 
-        runes_balances: list[dict[str, Any]] | Unset = UNSET
-        if not isinstance(self.runes_balances, Unset):
+        else:
+            outputs = self.outputs
+
+        runes_balances: list[dict[str, Any]] | None | Unset
+        if isinstance(self.runes_balances, Unset):
+            runes_balances = UNSET
+        elif isinstance(self.runes_balances, list):
             runes_balances = []
-            for runes_balances_item_data in self.runes_balances:
-                runes_balances_item = runes_balances_item_data.to_dict()
-                runes_balances.append(runes_balances_item)
+            for runes_balances_type_0_item_data in self.runes_balances:
+                runes_balances_type_0_item = runes_balances_type_0_item_data.to_dict()
+                runes_balances.append(runes_balances_type_0_item)
 
-        sat_balance = self.sat_balance
+        else:
+            runes_balances = self.runes_balances
 
-        source = self.source
+        sat_balance: int | None | Unset
+        if isinstance(self.sat_balance, Unset):
+            sat_balance = UNSET
+        else:
+            sat_balance = self.sat_balance
+
+        source: None | str | Unset
+        if isinstance(self.source, Unset):
+            source = UNSET
+        else:
+            source = self.source
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -80,24 +107,89 @@ class AddressOrdinalsDto:
         from ..models.rune_balance_dto import RuneBalanceDto
 
         d = dict(src_dict)
-        address = d.pop("address", UNSET)
 
-        inscriptions = cast(list[str], d.pop("inscriptions", UNSET))
+        def _parse_address(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        outputs = cast(list[str], d.pop("outputs", UNSET))
+        address = _parse_address(d.pop("address", UNSET))
 
-        _runes_balances = d.pop("runesBalances", UNSET)
-        runes_balances: list[RuneBalanceDto] | Unset = UNSET
-        if _runes_balances is not UNSET:
-            runes_balances = []
-            for runes_balances_item_data in _runes_balances:
-                runes_balances_item = RuneBalanceDto.from_dict(runes_balances_item_data)
+        def _parse_inscriptions(data: object) -> list[str] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                inscriptions_type_0 = cast(list[str], data)
 
-                runes_balances.append(runes_balances_item)
+                return inscriptions_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[str] | None | Unset, data)
 
-        sat_balance = d.pop("satBalance", UNSET)
+        inscriptions = _parse_inscriptions(d.pop("inscriptions", UNSET))
 
-        source = d.pop("source", UNSET)
+        def _parse_outputs(data: object) -> list[str] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                outputs_type_0 = cast(list[str], data)
+
+                return outputs_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[str] | None | Unset, data)
+
+        outputs = _parse_outputs(d.pop("outputs", UNSET))
+
+        def _parse_runes_balances(data: object) -> list[RuneBalanceDto] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                runes_balances_type_0 = []
+                _runes_balances_type_0 = data
+                for runes_balances_type_0_item_data in _runes_balances_type_0:
+                    runes_balances_type_0_item = RuneBalanceDto.from_dict(runes_balances_type_0_item_data)
+
+                    runes_balances_type_0.append(runes_balances_type_0_item)
+
+                return runes_balances_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[RuneBalanceDto] | None | Unset, data)
+
+        runes_balances = _parse_runes_balances(d.pop("runesBalances", UNSET))
+
+        def _parse_sat_balance(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        sat_balance = _parse_sat_balance(d.pop("satBalance", UNSET))
+
+        def _parse_source(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        source = _parse_source(d.pop("source", UNSET))
 
         address_ordinals_dto = cls(
             address=address,

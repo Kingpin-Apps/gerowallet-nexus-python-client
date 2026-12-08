@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -15,22 +15,34 @@ T = TypeVar("T", bound="CustomFee")
 class CustomFee:
     """
     Attributes:
-        max_fee_per_gas (str | Unset):
-        max_priority_fee_per_gas (str | Unset):
-        gas_limit (str | Unset):
+        max_fee_per_gas (None | str | Unset):
+        max_priority_fee_per_gas (None | str | Unset):
+        gas_limit (None | str | Unset):
     """
 
-    max_fee_per_gas: str | Unset = UNSET
-    max_priority_fee_per_gas: str | Unset = UNSET
-    gas_limit: str | Unset = UNSET
+    max_fee_per_gas: None | str | Unset = UNSET
+    max_priority_fee_per_gas: None | str | Unset = UNSET
+    gas_limit: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        max_fee_per_gas = self.max_fee_per_gas
+        max_fee_per_gas: None | str | Unset
+        if isinstance(self.max_fee_per_gas, Unset):
+            max_fee_per_gas = UNSET
+        else:
+            max_fee_per_gas = self.max_fee_per_gas
 
-        max_priority_fee_per_gas = self.max_priority_fee_per_gas
+        max_priority_fee_per_gas: None | str | Unset
+        if isinstance(self.max_priority_fee_per_gas, Unset):
+            max_priority_fee_per_gas = UNSET
+        else:
+            max_priority_fee_per_gas = self.max_priority_fee_per_gas
 
-        gas_limit = self.gas_limit
+        gas_limit: None | str | Unset
+        if isinstance(self.gas_limit, Unset):
+            gas_limit = UNSET
+        else:
+            gas_limit = self.gas_limit
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -47,11 +59,33 @@ class CustomFee:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        max_fee_per_gas = d.pop("maxFeePerGas", UNSET)
 
-        max_priority_fee_per_gas = d.pop("maxPriorityFeePerGas", UNSET)
+        def _parse_max_fee_per_gas(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        gas_limit = d.pop("gasLimit", UNSET)
+        max_fee_per_gas = _parse_max_fee_per_gas(d.pop("maxFeePerGas", UNSET))
+
+        def _parse_max_priority_fee_per_gas(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        max_priority_fee_per_gas = _parse_max_priority_fee_per_gas(d.pop("maxPriorityFeePerGas", UNSET))
+
+        def _parse_gas_limit(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        gas_limit = _parse_gas_limit(d.pop("gasLimit", UNSET))
 
         custom_fee = cls(
             max_fee_per_gas=max_fee_per_gas,

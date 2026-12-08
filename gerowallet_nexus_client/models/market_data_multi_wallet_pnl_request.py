@@ -15,15 +15,20 @@ T = TypeVar("T", bound="MarketDataMultiWalletPnlRequest")
 class MarketDataMultiWalletPnlRequest:
     """
     Attributes:
-        stake_addresses (list[str] | Unset):
+        stake_addresses (list[str] | None | Unset):
     """
 
-    stake_addresses: list[str] | Unset = UNSET
+    stake_addresses: list[str] | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        stake_addresses: list[str] | Unset = UNSET
-        if not isinstance(self.stake_addresses, Unset):
+        stake_addresses: list[str] | None | Unset
+        if isinstance(self.stake_addresses, Unset):
+            stake_addresses = UNSET
+        elif isinstance(self.stake_addresses, list):
+            stake_addresses = self.stake_addresses
+
+        else:
             stake_addresses = self.stake_addresses
 
         field_dict: dict[str, Any] = {}
@@ -37,7 +42,23 @@ class MarketDataMultiWalletPnlRequest:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        stake_addresses = cast(list[str], d.pop("stakeAddresses", UNSET))
+
+        def _parse_stake_addresses(data: object) -> list[str] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                stake_addresses_type_0 = cast(list[str], data)
+
+                return stake_addresses_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[str] | None | Unset, data)
+
+        stake_addresses = _parse_stake_addresses(d.pop("stakeAddresses", UNSET))
 
         market_data_multi_wallet_pnl_request = cls(
             stake_addresses=stake_addresses,
