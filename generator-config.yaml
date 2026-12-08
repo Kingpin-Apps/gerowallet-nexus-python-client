@@ -1,0 +1,10 @@
+package_name_override: gerowallet_nexus_client
+project_name_override: gerowallet-nexus-client
+content_type_overrides:
+  '*/*': application/json
+  application/cbor: application/octet-stream
+  text/plain: application/json
+# Run from the project root with its ruff settings, so regenerated code passes `just lint`.
+post_hooks:
+  - ruff check --fix-only .
+  - ruff format .

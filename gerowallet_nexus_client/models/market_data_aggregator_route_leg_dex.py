@@ -1,0 +1,23 @@
+from enum import StrEnum
+
+
+class MarketDataAggregatorRouteLegDex(StrEnum):
+    CSWAP = "CSWAP"
+    GENIUS_YIELD = "GENIUS_YIELD"
+    MINSWAP_V1 = "MINSWAP_V1"
+    MINSWAP_V2 = "MINSWAP_V2"
+    MUESLISWAP = "MUESLISWAP"
+    SATURN_SWAP = "SATURN_SWAP"
+    SHADOWBOOK = "SHADOWBOOK"
+    SNEKFUN = "SNEKFUN"
+    SPLASH = "SPLASH"
+    SUNDAESWAP_V1 = "SUNDAESWAP_V1"
+    SUNDAESWAP_V3 = "SUNDAESWAP_V3"
+    SUNDAESWAP_V4 = "SUNDAESWAP_V4"
+    TEDDY_SWAP = "TEDDY_SWAP"
+    VYFI = "VYFI"
+    WINGRIDERS_V1 = "WINGRIDERS_V1"
+    WINGRIDERS_V2 = "WINGRIDERS_V2"
+
+    def __str__(self) -> str:
+        return str(self.value)
