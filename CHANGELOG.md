@@ -1,3 +1,9 @@
+## v0.1.2 (2026-12-11)
+
+### Docs
+
+- drop personal secret-manager setup from live tests
+
 ## v0.1.1 (2026-12-08)
 
 ### Docs
