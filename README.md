@@ -48,10 +48,13 @@ Review the diff after regenerating: newer generators can rename fields.
 ## Live tests
 
 ```bash
+export NEXUS_API_KEY=nxs_...          # mainnet
+export NEXUS_API_KEY_PREPROD=nxs_...  # optional
+export NEXUS_API_KEY_PREVIEW=nxs_...  # optional
 just live-test
 ```
 
-`op run` gets `NEXUS_API_KEY`, `NEXUS_API_KEY_PREPROD` and `NEXUS_API_KEY_PREVIEW` from 1Password for that command only. Each network runs only when its key is set. The live tests read the tip, a block, network info, era summaries, the latest epoch and its parameters, and a funded address's UTxOs. They also check that a key used with another network's `network` value gets a 400, and that a bad key gets a 401. They only read: they never submit a transaction. Without `NEXUS_LIVE_TESTS=1` they are skipped, so `just test` makes no network requests.
+Each network runs only when its key is set. The live tests read the tip, a block, network info, era summaries, the latest epoch and its parameters, and a funded address's UTxOs. They also check that a key used with another network's `network` value gets a 400, and that a bad key gets a 401. They only read: they never submit a transaction. Without `NEXUS_LIVE_TESTS=1` they are skipped, so `just test` makes no network requests.
 
 ## Development
 

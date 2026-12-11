@@ -91,6 +91,6 @@ clean:
 fix-spec:
     python3 scripts/fix-openapi.py scripts/upstream-openapi.json openapi.json
 
-# Run the read-only live tests on every network whose key is in 1Password
+# Run the read-only live tests on every network whose key is set (NEXUS_API_KEY, NEXUS_API_KEY_PREPROD, NEXUS_API_KEY_PREVIEW)
 live-test *args:
-    op run --env-file ~/.secrets.env -- env NEXUS_LIVE_TESTS=1 uv run pytest tests/test_live.py -v {{args}}
+    NEXUS_LIVE_TESTS=1 uv run pytest tests/test_live.py -v {{args}}

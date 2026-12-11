@@ -2,8 +2,7 @@
 
 They run only when ``NEXUS_LIVE_TESTS=1``. Each network runs only when its key
 is set: ``NEXUS_API_KEY`` (mainnet), ``NEXUS_API_KEY_PREPROD`` and
-``NEXUS_API_KEY_PREVIEW``. ``pytest`` stays offline by default. Keys come from
-1Password::
+``NEXUS_API_KEY_PREVIEW``. ``pytest`` stays offline by default. To run them::
 
     just live-test
 
